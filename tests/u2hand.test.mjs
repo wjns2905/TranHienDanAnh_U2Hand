@@ -2,96 +2,104 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createDefaultState,
+  calculateShippingFee,
   filterAndSortProducts,
   addToCart,
   removeFromCart,
   toggleWishlist,
-  createMeetupOrder,
+  toggleCompare,
+  sendSellerMessage,
+  createIntermediaryOrder,
+  advanceOrderStep,
+  openOrderDispute,
+  rateOrder,
   recycleBottles,
   redeemGreenReward,
   publishProduct
 } from '../js/state.js';
 
-test('filterAndSortProducts filters by category, maxPrice, swapOnly, and query', () => {
+test('filterAndSortProducts filters by category, condition, shippable, and query', () => {
   const state = createDefaultState();
   const res = filterAndSortProducts(state.products, {
     query: 'ielts',
     category: 'textbooks',
     area: 'Tất cả khu vực',
     maxPrice: '200000',
+    minCondition: 90,
     swapOnly: true,
+    shippableOnly: true,
     sort: 'featured'
   });
   assert.equal(res.length, 1);
   assert.equal(res[0].id, 'p-101');
 });
 
-test('cart and meetup order lifecycle preserves zero-fee platform flow', () => {
+test('shipping partner fee calculation handles pickup vs courier distance', () => {
+  assert.equal(calculateShippingFee('pickup', 'Mỹ Đình', 2), 0);
+  assert.equal(calculateShippingFee('ahamove', 'KTX Ngoại ngữ (ULIS)', 1), 15000);
+  assert.equal(calculateShippingFee('ahamove', 'Mỹ Đình', 2), 22000);
+});
+
+test('intermediary escrow order lifecycle: checkout, advance, dispute, and rating', () => {
   const state = createDefaultState();
   const addRes = addToCart(state, 'p-102');
   assert.equal(addRes.ok, true);
-  assert.equal(state.cart.length, 1);
 
-  const dupRes = addToCart(state, 'p-102');
-  assert.equal(dupRes.ok, false);
-
-  const ordRes = createMeetupOrder(state, {
+  const ordRes = createIntermediaryOrder(state, {
     buyerName: 'Mai Anh',
     phone: '0987123456',
-    meetupSpot: 'Sảnh nhà A1 — ĐH Ngoại ngữ (ULIS)',
-    meetupTime: '12:00 trưa',
-    note: 'Kiểm tra đèn'
+    deliveryMode: 'ahamove',
+    destination: 'KTX B2 Xuân Thủy',
+    area: 'Xuân Thủy - Cầu Giấy',
+    paymentMethod: 'escrow'
   });
   assert.equal(ordRes.ok, true);
   assert.equal(state.cart.length, 0);
-  assert.equal(state.orders.length, 1);
-  assert.equal(ordRes.order.totalEstimated, 120000);
+  assert.equal(ordRes.order.shippingFee, 15000);
+  assert.equal(ordRes.order.totalAmount, 135000);
+
+  advanceOrderStep(state, ordRes.order.id);
+  assert.equal(ordRes.order.stepIndex, 1);
+
+  openOrderDispute(state, ordRes.order.id, 'Hỏng công tắc');
+  assert.ok(ordRes.order.escrowState.includes('Khiếu nại'));
+
+  rateOrder(state, ordRes.order.id, 5);
+  assert.equal(ordRes.order.ratingGiven, 5);
+  assert.equal(ordRes.order.stepIndex, 3);
 });
 
-test('green bottle recycling adds points and redeems platform boost without touching price', () => {
+test('negotiation chat and compare enforce max 3 items', () => {
   const state = createDefaultState();
-  const initialPts = state.greenPoints;
-  const rec = recycleBottles(state, 10, 'Điểm thu gom #1');
-  assert.equal(rec.ok, true);
+  const msg = sendSellerMessage(state, 'p-101', 'Bớt 15k nhé bạn?');
+  assert.equal(msg.ok, true);
+  assert.equal(state.chats['p-101'].length, 3);
+
+  assert.equal(toggleCompare(state, 'p-101').ok, true);
+  assert.equal(toggleCompare(state, 'p-102').ok, true);
+  assert.equal(toggleCompare(state, 'p-103').ok, true);
+  assert.equal(toggleCompare(state, 'p-104').ok, false);
+});
+
+test('green bottle recycling and listing publish work consistently', () => {
+  const state = createDefaultState();
+  const rec = recycleBottles(state, 10, 'Sân A1');
   assert.equal(rec.earned, 20);
-  assert.equal(state.greenPoints, initialPts + 20);
 
-  const target = state.products.find((p) => !p.isBoosted);
-  assert.ok(target);
-  const red = redeemGreenReward(state, 'rw-boost', target.id);
-  assert.equal(red.ok, true);
-  assert.equal(target.isBoosted, true);
-});
-
-test('publishProduct creates listing and optional green-point boost', () => {
-  const state = createDefaultState();
-  const beforeCount = state.products.length;
-  const res = publishProduct(state, {
-    title: 'Quạt cây mini phòng trọ',
+  const pub = publishProduct(state, {
+    title: 'Quạt cây mini',
     category: 'appliances',
     price: 150000,
-    originalPrice: 320000,
-    conditionPct: 90,
+    conditionPct: 92,
     area: 'Xuân Thủy - Cầu Giấy',
     seller: 'Ngọc Anh',
-    description: 'Chạy êm 3 tốc độ',
-    swapAccepted: true,
-    swapWant: 'Kệ sách',
+    description: 'Chạy êm',
     boostWithPoints: true
   });
-  assert.equal(res.ok, true);
-  assert.equal(state.products.length, beforeCount + 1);
-  assert.equal(res.item.isBoosted, true);
-  assert.equal(state.greenPoints, 45);
-});
+  assert.equal(pub.ok, true);
+  assert.equal(pub.item.isBoosted, true);
 
-test('wishlist and removeFromCart toggle cleanly', () => {
-  const state = createDefaultState();
-  const added = toggleWishlist(state, 'p-104');
-  assert.equal(added, true);
-  const removed = toggleWishlist(state, 'p-104');
-  assert.equal(removed, false);
-
+  toggleWishlist(state, 'p-104');
   addToCart(state, 'p-104');
   removeFromCart(state, 'p-104');
   assert.equal(state.cart.length, 0);

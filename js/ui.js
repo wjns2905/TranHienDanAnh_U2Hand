@@ -1,5 +1,6 @@
 /**
- * U2hand UI Renderers (Market, Swap, Green Points, Shop Portal & Project Hub, Modals, Drawers)
+ * U2hand UI Renderers
+ * Editorial Commerce Views, Shipping Partners Estimator, Escrow Tracker, Negotiation Chat, Compare
  */
 
 import {
@@ -7,9 +8,15 @@ import {
   GREEN_BINS,
   GREEN_REWARDS,
   LEADERBOARD,
-  MEETUP_SPOTS
+  MEETUP_SPOTS,
+  SHIPPING_PARTNERS,
+  PAYMENT_METHODS
 } from './data.js';
-import { formatVND, filterAndSortProducts } from './state.js';
+import {
+  formatVND,
+  filterAndSortProducts,
+  calculateShippingFee
+} from './state.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -24,7 +31,7 @@ export function showToast(message) {
   if (!stack) return;
   const el = document.createElement('div');
   el.className = 'toast';
-  el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+  el.textContent = message;
   stack.appendChild(el);
   setTimeout(() => {
     el.style.opacity = '0';
@@ -32,6 +39,29 @@ export function showToast(message) {
     el.style.transition = 'all 180ms ease';
     setTimeout(() => el.remove(), 200);
   }, 2800);
+}
+
+export function renderHeroSpotlight(state) {
+  const el = document.getElementById('hero-spotlight');
+  if (!el) return;
+  const featured = state.products.find((p) => p.isBoosted && !p.sold) || state.products[0];
+  if (!featured) return;
+
+  el.innerHTML = `
+    <img src="${escapeHtml(featured.image)}" alt="${escapeHtml(featured.title)}" class="spotlight-img">
+    <div style="min-width:0;">
+      <div class="spotlight-label">Tuyển chọn nổi bật · ${escapeHtml(featured.area)}</div>
+      <h3 class="spotlight-title">${escapeHtml(featured.title)}</h3>
+      <div style="display:flex;align-items:baseline;gap:0.45rem;">
+        <span class="mono-num" style="font-weight:700;font-size:1rem;">${formatVND(featured.price)}</span>
+        ${featured.originalPrice ? `<span class="mono-num" style="font-size:0.76rem;color:var(--text-muted);text-decoration:line-through;">${formatVND(featured.originalPrice)}</span>` : ''}
+      </div>
+      <div class="spotlight-foot">
+        <span style="font-size:0.75rem;color:var(--accent-text);">${featured.shippable ? 'Hỗ trợ ship từ 15k' : 'Hẹn ULIS 0đ'}</span>
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-detail" data-id="${featured.id}">Xem chi tiết</button>
+      </div>
+    </div>
+  `;
 }
 
 export function renderCategoryStrip(state) {
@@ -49,47 +79,50 @@ export function renderMarketGrid(state) {
   if (!grid || !countEl) return;
 
   const list = filterAndSortProducts(state.products, state.filters);
-  countEl.textContent = `Hiển thị ${list.length} / ${state.products.length} sản phẩm`;
+  countEl.textContent = `${list.length} sản phẩm phù hợp (trên tổng ${state.products.length} tin)`;
 
   if (list.length === 0) {
     grid.innerHTML = `
       <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3 style="margin:0 0 0.4rem;">Không tìm thấy sản phẩm phù hợp</h3>
-        <p style="margin:0 0 1rem;">Thử nới rộng bộ lọc khu vực hoặc khoảng giá, hoặc đăng tin tìm mua nhé.</p>
+        <h3 style="margin:0 0 0.4rem;">Không tìm thấy món đồ phù hợp</h3>
+        <p style="margin:0 0 1rem;">Thử nới rộng bộ lọc khu vực, độ mới hoặc mức giá nhé.</p>
         <button type="button" class="btn btn-secondary" id="reset-filters-btn">Đặt lại bộ lọc</button>
       </div>
     `;
+    renderRecentlyViewed(state);
     return;
   }
 
   grid.innerHTML = list.map((item) => {
     const liked = state.wishlist.includes(item.id);
     const inCart = state.cart.some((c) => c.productId === item.id);
+    const inCompare = state.compareIds.includes(item.id);
     const discountPct = item.originalPrice && item.price > 0
       ? Math.round((1 - item.price / item.originalPrice) * 100)
       : 0;
 
+    let cornerTag = '';
+    if (item.sold) cornerTag = '<span class="card-corner-tag">Đã bán</span>';
+    else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag">Shop 2hand</span>';
+    else if (item.isBoosted) cornerTag = '<span class="card-corner-tag is-eco">Ưu tiên Xanh</span>';
+
     return `
-      <article class="product-card ${item.isBoosted ? 'is-boosted' : ''}" data-id="${item.id}">
+      <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
         <div class="card-media" data-action="open-detail" data-id="${item.id}">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
-          <div class="card-badges">
-            ${item.isBoosted ? '<span class="badge badge-green">Đẩy tin Xanh</span>' : ''}
-            ${item.isShop2hand ? '<span class="badge badge-info">Shop 2hand</span>' : ''}
-            ${item.swapAccepted ? '<span class="badge badge-warn">Nhận đổi đồ</span>' : ''}
-          </div>
+          ${cornerTag}
           <button type="button"
                   class="wishlist-btn ${liked ? 'is-liked' : ''}"
                   data-action="toggle-wish"
                   data-id="${item.id}"
                   aria-label="Lưu tin yêu thích">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
           </button>
         </div>
         <div class="card-body">
-          <div class="card-meta-top">
+          <div class="card-meta-line">
             <span>Mới ${item.conditionPct}%</span>
             <span>${escapeHtml(item.area)}</span>
           </div>
@@ -97,7 +130,11 @@ export function renderMarketGrid(state) {
           <div class="card-price-row">
             <span class="card-price">${formatVND(item.price)}</span>
             ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
-            ${discountPct > 0 ? `<span class="badge badge-neutral">-${discountPct}%</span>` : ''}
+            ${discountPct > 0 ? `<span class="tag tag-neutral">-${discountPct}%</span>` : ''}
+          </div>
+          <div class="card-ship-line">
+            <span>${item.shippable ? 'Hẹn ULIS 0đ · Ship từ 15k' : 'Hẹn kiểm tra trực tiếp 0đ'}</span>
+            ${item.swapAccepted ? '<span>· Nhận đổi đồ</span>' : ''}
           </div>
           <div class="card-seller">
             <span>${escapeHtml(item.seller)}</span>
@@ -107,8 +144,9 @@ export function renderMarketGrid(state) {
             <button type="button"
                     class="btn ${inCart ? 'btn-soft' : 'btn-primary'} btn-sm"
                     data-action="add-cart"
-                    data-id="${item.id}">
-              ${inCart ? 'Đã trong giỏ hẹn' : 'Thêm vào giỏ hẹn'}
+                    data-id="${item.id}"
+                    ${item.sold ? 'disabled' : ''}>
+              ${item.sold ? 'Đã bán' : (inCart ? 'Trong giỏ' : 'Mua / Giữ')}
             </button>
             <button type="button"
                     class="btn btn-secondary btn-sm"
@@ -116,9 +154,192 @@ export function renderMarketGrid(state) {
                     data-id="${item.id}">
               Chi tiết
             </button>
+            <button type="button"
+                    class="btn ${inCompare ? 'btn-soft' : 'btn-secondary'} btn-sm"
+                    data-action="toggle-compare"
+                    data-id="${item.id}"
+                    title="So sánh sản phẩm"
+                    aria-label="So sánh sản phẩm">
+              ⇄
+            </button>
           </div>
         </div>
       </article>
+    `;
+  }).join('');
+
+  renderRecentlyViewed(state);
+}
+
+export function renderRecentlyViewed(state) {
+  const wrap = document.getElementById('recently-viewed-wrap');
+  const grid = document.getElementById('recently-viewed-grid');
+  if (!wrap || !grid) return;
+
+  const items = state.recentlyViewed
+    .map((id) => state.products.find((p) => p.id === id))
+    .filter(Boolean);
+
+  if (items.length === 0) {
+    wrap.style.display = 'none';
+    return;
+  }
+
+  wrap.style.display = 'block';
+  grid.innerHTML = items.map((p) => `
+    <button type="button"
+            class="surface-card"
+            data-action="open-detail"
+            data-id="${p.id}"
+            style="padding:0.6rem;display:flex;gap:0.65rem;align-items:center;text-align:left;width:100%;">
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+      <div style="min-width:0;">
+        <div style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+        <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">${formatVND(p.price)}</div>
+      </div>
+    </button>
+  `).join('');
+}
+
+export function renderCompareBar(state) {
+  const bar = document.getElementById('compare-bar');
+  const text = document.getElementById('compare-bar-text');
+  if (!bar || !text) return;
+  if (state.compareIds.length === 0) {
+    bar.classList.remove('is-visible');
+    return;
+  }
+  bar.classList.add('is-visible');
+  text.textContent = `Đang chọn ${state.compareIds.length}/3 sản phẩm để so sánh`;
+}
+
+export function renderCompareModal(state) {
+  const body = document.getElementById('compare-modal-body');
+  if (!body) return;
+  const items = state.compareIds.map((id) => state.products.find((p) => p.id === id)).filter(Boolean);
+  if (items.length === 0) {
+    body.innerHTML = '<p style="margin:0;">Chưa có sản phẩm nào được chọn để so sánh.</p>';
+    return;
+  }
+
+  body.innerHTML = `
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            ${items.map((p) => `<th>${escapeHtml(p.title)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hình ảnh</strong></td>
+            ${items.map((p) => `<td><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:96px;height:72px;object-fit:cover;border-radius:6px;"></td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Giá bán</strong></td>
+            ${items.map((p) => `<td class="mono-num" style="font-weight:700;">${formatVND(p.price)}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Độ mới</strong></td>
+            ${items.map((p) => `<td class="mono-num">${p.conditionPct}%</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Khu vực</strong></td>
+            ${items.map((p) => `<td>${escapeHtml(p.area)}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Vận chuyển</strong></td>
+            ${items.map((p) => `<td>${p.shippable ? 'Hẹn ULIS 0đ / Ship từ 15k' : 'Hẹn trực tiếp ULIS'}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Nhận đổi đồ</strong></td>
+            ${items.map((p) => `<td>${p.swapAccepted ? escapeHtml(p.swapWant || 'Có') : 'Chỉ bán'}</td>`).join('')}
+          </tr>
+          <tr>
+            <td><strong>Thao tác</strong></td>
+            ${items.map((p) => `<td><button type="button" class="btn btn-primary btn-sm" data-action="add-cart" data-id="${p.id}">Thêm vào giỏ</button></td>`).join('')}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+export function renderOrdersView(state) {
+  const listEl = document.getElementById('orders-list');
+  if (!listEl) return;
+
+  const steps = ['Chờ xác nhận', 'Đã bàn giao', 'Đang vận chuyển', 'Hoàn tất'];
+
+  if (state.orders.length === 0) {
+    listEl.innerHTML = `<div class="empty-state"><p style="margin:0;">Bạn chưa có đơn trung gian hay lịch hẹn nào.</p></div>`;
+    return;
+  }
+
+  listEl.innerHTML = state.orders.map((ord) => `
+    <article class="panel-box" style="display:flex;flex-direction:column;gap:0.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div>
+          <strong class="mono-num" style="font-size:0.98rem;">Đơn #${escapeHtml(ord.id)}</strong>
+          <span class="tag tag-neutral mono-num" style="margin-left:0.4rem;">Mã vận đơn: ${escapeHtml(ord.trackingCode)}</span>
+        </div>
+        <span class="tag ${ord.escrowState.includes('Khiếu nại') ? 'tag-warn' : 'tag-eco'}">${escapeHtml(ord.escrowState)}</span>
+      </div>
+
+      <div class="pipeline">
+        ${steps.map((label, idx) => `
+          <div class="pipe-step ${idx <= ord.stepIndex ? 'is-done' : ''}">${idx + 1}. ${label}</div>
+        `).join('')}
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;font-size:0.84rem;background:var(--bg-subtle);padding:0.75rem;border-radius:var(--radius-sm);">
+        <div>
+          <div style="color:var(--text-muted);font-size:0.76rem;">Hình thức nhận hàng</div>
+          <strong>${escapeHtml(ord.deliveryName)}</strong>
+          <div style="color:var(--text-secondary);">${escapeHtml(ord.destination)}</div>
+        </div>
+        <div>
+          <div style="color:var(--text-muted);font-size:0.76rem;">Thanh toán trung gian</div>
+          <strong>${escapeHtml(ord.paymentName)}</strong>
+          <div class="mono-num">Tiền hàng: ${formatVND(ord.itemsSubtotal)} · Ship: ${formatVND(ord.shippingFee)}</div>
+        </div>
+        <div>
+          <div style="color:var(--text-muted);font-size:0.76rem;">Tổng thanh toán</div>
+          <strong class="mono-num" style="font-size:1.05rem;color:var(--accent-text);">${formatVND(ord.totalAmount)}</strong>
+        </div>
+      </div>
+
+      <div style="font-size:0.84rem;">
+        Sản phẩm: <strong>${ord.items.map((i) => escapeHtml(i.title)).join(', ')}</strong>
+      </div>
+      ${ord.disputeReason ? `<div class="tag tag-warn">Lý do khiếu nại: ${escapeHtml(ord.disputeReason)}</div>` : ''}
+      ${ord.ratingGiven ? `<div class="tag tag-eco">Đã đánh giá người bán: ${ord.ratingGiven}★</div>` : ''}
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        ${ord.stepIndex < 3 ? `<button type="button" class="btn btn-secondary btn-sm" data-action="advance-order" data-id="${ord.id}">Cập nhật trạng thái vận chuyển</button>` : ''}
+        ${!ord.ratingGiven ? `<button type="button" class="btn btn-primary btn-sm" data-action="confirm-receipt" data-id="${ord.id}">Đã nhận đúng mô tả (5★)</button>` : ''}
+        ${!ord.disputeReason && ord.stepIndex < 3 ? `<button type="button" class="btn btn-ghost btn-sm" data-action="dispute-order" data-id="${ord.id}">Yêu cầu bảo vệ / Trả hàng</button>` : ''}
+      </div>
+    </article>
+  `).join('');
+}
+
+export function renderShippingEstimatorResult(area, partnerId) {
+  const el = document.getElementById('ship-estimate-list');
+  if (!el) return;
+  el.innerHTML = SHIPPING_PARTNERS.map((sp) => {
+    const fee = calculateShippingFee(sp.id, area, 1);
+    const active = sp.id === partnerId;
+    return `
+      <div class="surface-card" style="padding:0.85rem;border-color:${active ? 'var(--text-primary)' : 'var(--border-subtle)'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <strong style="font-size:0.9rem;">${escapeHtml(sp.name)}</strong>
+          <span class="mono-num" style="font-weight:700;color:${fee === 0 ? 'var(--accent-text)' : 'var(--text-primary)'};">${fee === 0 ? '0đ' : formatVND(fee)}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin:0.2rem 0;">Dự kiến: ${escapeHtml(sp.eta)} · ${escapeHtml(sp.tag)}</div>
+        <div style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(sp.desc)}</div>
+      </div>
     `;
   }).join('');
 }
@@ -127,21 +348,21 @@ export function renderSwapView(state) {
   const listEl = document.getElementById('swap-list');
   if (!listEl) return;
   listEl.innerHTML = state.swaps.map((sw) => `
-    <article class="panel-box" style="display:flex;flex-direction:column;gap:0.65rem;">
+    <article class="panel-box" style="display:flex;flex-direction:column;gap:0.6rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-        <span class="badge badge-green">${escapeHtml(sw.status)}</span>
-        <span class="mono-num" style="font-size:0.8rem;color:var(--text-muted);">Chuyển trọ: ${escapeHtml(sw.moveDate)}</span>
+        <span class="tag tag-eco">${escapeHtml(sw.status)}</span>
+        <span class="mono-num" style="font-size:0.78rem;color:var(--text-muted);">Chuyển trọ: ${escapeHtml(sw.moveDate)}</span>
       </div>
       <div>
-        <div style="font-size:0.78rem;color:var(--text-muted);">Đồ hiện có</div>
-        <h4 style="margin:0.15rem 0 0;font-family:var(--font-display);font-size:1rem;">${escapeHtml(sw.haveItem)}</h4>
+        <div style="font-size:0.76rem;color:var(--text-muted);">Đồ hiện có</div>
+        <h4 style="margin:0.15rem 0 0;font-family:var(--font-display);font-size:0.98rem;">${escapeHtml(sw.haveItem)}</h4>
       </div>
       <div>
-        <div style="font-size:0.78rem;color:var(--text-muted);">Muốn đổi lấy</div>
+        <div style="font-size:0.76rem;color:var(--text-muted);">Muốn đổi lấy</div>
         <div style="font-weight:600;color:var(--accent-text);">${escapeHtml(sw.wantItem)}</div>
       </div>
-      <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">${escapeHtml(sw.note)}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.6rem;border-top:1px solid var(--border-subtle);font-size:0.82rem;color:var(--text-secondary);">
+      <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(sw.note)}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.55rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-secondary);">
         <span>${escapeHtml(sw.owner)} · ${escapeHtml(sw.area)}</span>
         <button type="button" class="btn btn-secondary btn-sm" data-action="propose-swap" data-id="${sw.id}">Đề nghị đổi</button>
       </div>
@@ -164,11 +385,11 @@ export function renderGreenView(state) {
     binsEl.innerHTML = GREEN_BINS.map((b) => `
       <div class="surface-card" style="padding:1rem;display:flex;flex-direction:column;gap:0.35rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <strong style="font-size:0.95rem;">${escapeHtml(b.name)}</strong>
-          <span class="badge badge-green">${escapeHtml(b.code)}</span>
+          <strong style="font-size:0.92rem;">${escapeHtml(b.name)}</strong>
+          <span class="tag tag-eco">${escapeHtml(b.code)}</span>
         </div>
-        <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(b.hours)}</div>
-        <div class="mono-num" style="font-size:0.82rem;color:var(--accent-text);">Hôm nay đã thu gom: ${b.bottlesToday} chai nhựa</div>
+        <div style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(b.hours)}</div>
+        <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">Hôm nay đã thu gom: ${b.bottlesToday} chai nhựa</div>
       </div>
     `).join('');
   }
@@ -180,14 +401,14 @@ export function renderGreenView(state) {
       return `
         <div class="surface-card" style="padding:1rem;display:flex;flex-direction:column;gap:0.55rem;justify-content:space-between;">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
-              <strong style="font-size:0.96rem;">${escapeHtml(r.title)}</strong>
-              <span class="badge badge-green mono-num">${r.cost} điểm</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
+              <strong style="font-size:0.94rem;">${escapeHtml(r.title)}</strong>
+              <span class="tag tag-eco mono-num">${r.cost} điểm</span>
             </div>
-            <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(r.desc)}</p>
+            <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(r.desc)}</p>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding-top:0.4rem;">
-            <span style="font-size:0.76rem;color:var(--text-muted);">${r.type === 'platform' ? 'Quyền lợi số trên nền tảng' : 'Quà hiện vật Top 5 tháng'}</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);">${r.type === 'platform' ? 'Quyền lợi số trên U2hand' : 'Quà hiện vật Top 5 tháng'}</span>
             <button type="button" class="btn ${unlocked ? 'btn-soft' : 'btn-primary'} btn-sm" data-action="redeem-reward" data-id="${r.id}" ${unlocked ? 'disabled' : ''}>
               ${unlocked ? 'Đang sở hữu' : 'Đổi quyền lợi'}
             </button>
@@ -202,10 +423,10 @@ export function renderGreenView(state) {
     lbEl.innerHTML = LEADERBOARD.map((row) => `
       <tr>
         <td class="mono-num" style="font-weight:700;">#${row.rank}</td>
-        <td><strong>${escapeHtml(row.name)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(row.faculty)}</div></td>
+        <td><strong>${escapeHtml(row.name)}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(row.faculty)}</div></td>
         <td class="mono-num">${row.bottles} chai</td>
         <td class="mono-num" style="font-weight:600;color:var(--accent-text);">${row.points} điểm</td>
-        <td><span class="badge badge-green">${escapeHtml(row.badge)}</span></td>
+        <td><span class="tag tag-eco">${escapeHtml(row.badge)}</span></td>
       </tr>
     `).join('');
   }
@@ -213,10 +434,10 @@ export function renderGreenView(state) {
   const histEl = document.getElementById('green-history-list');
   if (histEl) {
     histEl.innerHTML = state.pointHistory.slice(0, 8).map((h) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.55rem 0;border-bottom:1px solid var(--border-subtle);font-size:0.86rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.55rem 0;border-bottom:1px solid var(--border-subtle);font-size:0.84rem;">
         <div>
           <div>${escapeHtml(h.action)}</div>
-          <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(h.time)}</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(h.time)}</div>
         </div>
         <span class="mono-num" style="font-weight:700;color:${h.delta >= 0 ? 'var(--accent-text)' : 'var(--status-warn-text)'};">
           ${h.delta >= 0 ? '+' : ''}${h.delta}đ
@@ -226,40 +447,37 @@ export function renderGreenView(state) {
   }
 }
 
-export function renderShopsAndProjectView(state) {
+export function renderShopsView(state) {
   const shopsEl = document.getElementById('shops-list');
-  if (shopsEl) {
-    shopsEl.innerHTML = state.shops.map((s) => `
-      <div class="panel-box" style="display:flex;flex-direction:column;gap:0.5rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <h4 style="margin:0;font-family:var(--font-display);font-size:1.05rem;">${escapeHtml(s.name)}</h4>
-          <span class="badge ${s.status.includes('Đã duyệt') ? 'badge-green' : 'badge-warn'}">${escapeHtml(s.status)}</span>
-        </div>
-        <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(s.specialty)}</div>
-        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);padding-top:0.5rem;border-top:1px solid var(--border-subtle);">
-          <span>Chủ shop: ${escapeHtml(s.owner)} · ${escapeHtml(s.area)}</span>
-          <span class="mono-num">${s.itemsCount} sản phẩm</span>
-        </div>
+  if (!shopsEl) return;
+  shopsEl.innerHTML = state.shops.map((s) => `
+    <div class="panel-box" style="display:flex;flex-direction:column;gap:0.45rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h4 style="margin:0;font-family:var(--font-display);font-size:1rem;">${escapeHtml(s.name)}</h4>
+        <span class="tag ${s.status.includes('Đã duyệt') ? 'tag-eco' : 'tag-warn'}">${escapeHtml(s.status)}</span>
       </div>
-    `).join('');
-  }
+      <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(s.specialty)}</div>
+      <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);padding-top:0.45rem;border-top:1px solid var(--border-subtle);">
+        <span>Chủ shop: ${escapeHtml(s.owner)} · ${escapeHtml(s.area)}</span>
+        <span class="mono-num">${s.itemsCount} sản phẩm</span>
+      </div>
+    </div>
+  `).join('');
 }
 
 export function renderHeaderCounters(state) {
   const cartBadge = document.getElementById('cart-count');
   const wishBadge = document.getElementById('wish-count');
   const ptsHeader = document.getElementById('header-green-points');
-  const metricListing = document.getElementById('metric-listings');
-  const metricBottles = document.getElementById('metric-bottles');
+  const ordersBadge = document.getElementById('orders-count-badge');
 
   if (cartBadge) cartBadge.textContent = state.cart.length;
   if (wishBadge) wishBadge.textContent = state.wishlist.length;
   if (ptsHeader) ptsHeader.textContent = `${state.greenPoints} điểm`;
-  if (metricListing) metricListing.textContent = state.products.length;
-  if (metricBottles) metricBottles.textContent = `${458 + state.bottlesRecycled}`;
+  if (ordersBadge) ordersBadge.textContent = state.orders.length;
 }
 
-export function renderCartDrawer(state, activeTab = 'cart') {
+export function renderCartDrawer(state, activeTab = 'cart', selectedShip = 'pickup') {
   const body = document.getElementById('drawer-body');
   if (!body) return;
 
@@ -270,148 +488,198 @@ export function renderCartDrawer(state, activeTab = 'cart') {
       return;
     }
     body.innerHTML = likedItems.map((p) => `
-      <div class="surface-card" style="padding:0.75rem;display:flex;gap:0.75rem;align-items:center;margin-bottom:0.65rem;">
-        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:64px;height:52px;object-fit:cover;border-radius:8px;">
+      <div class="surface-card" style="padding:0.75rem;display:flex;gap:0.75rem;align-items:center;margin-bottom:0.6rem;">
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:6px;">
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:600;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
-          <div class="mono-num" style="font-size:0.84rem;color:var(--accent-text);">${formatVND(p.price)}</div>
+          <div style="font-weight:600;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+          <div class="mono-num" style="font-size:0.82rem;color:var(--accent-text);">${formatVND(p.price)}</div>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" data-action="add-cart" data-id="${p.id}">Hẹn mua</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="add-cart" data-id="${p.id}">Thêm giỏ</button>
       </div>
     `).join('');
     return;
   }
 
-  if (activeTab === 'orders') {
-    if (state.orders.length === 0) {
-      body.innerHTML = `<div class="empty-state"><p style="margin:0;">Chưa có lịch hẹn giao dịch nào. Hãy chọn món đồ và đặt lịch hẹn xem trực tiếp tại ULIS.</p></div>`;
+  if (activeTab === 'mine') {
+    const myItems = state.products.filter((p) => p.isMine);
+    if (myItems.length === 0) {
+      body.innerHTML = `<div class="empty-state"><p style="margin:0 0 0.75rem;">Bạn chưa đăng tin bán nào.</p><button type="button" class="btn btn-primary btn-sm" id="drawer-open-sell">Đăng tin ngay</button></div>`;
       return;
     }
-    body.innerHTML = state.orders.map((ord) => `
-      <div class="surface-card" style="padding:0.9rem;margin-bottom:0.75rem;display:flex;flex-direction:column;gap:0.4rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong class="mono-num" style="font-size:0.85rem;">${escapeHtml(ord.id)}</strong>
-          <span class="badge badge-green">${escapeHtml(ord.status)}</span>
+    body.innerHTML = myItems.map((p) => `
+      <div class="surface-card" style="padding:0.75rem;display:flex;gap:0.75rem;align-items:center;margin-bottom:0.6rem;">
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:6px;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+          <div class="mono-num" style="font-size:0.82rem;">${formatVND(p.price)} · ${p.sold ? 'Đã bán' : 'Đang bán'}</div>
         </div>
-        <div style="font-size:0.82rem;color:var(--text-secondary);">Điểm hẹn: ${escapeHtml(ord.meetupSpot)} (${escapeHtml(ord.meetupTime)})</div>
-        <div style="font-size:0.82rem;">${ord.items.map((i) => escapeHtml(i.title)).join(', ')}</div>
-        <div class="mono-num" style="font-weight:700;color:var(--accent-text);">Dự kiến thỏa thuận: ${formatVND(ord.totalEstimated)}</div>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-sold" data-id="${p.id}">${p.sold ? 'Mở lại' : 'Đã bán'}</button>
       </div>
     `).join('');
     return;
   }
 
-  const cartItems = state.cart
-    .map((c) => state.products.find((p) => p.id === c.productId))
-    .filter(Boolean);
+  const cartItems = state.cart.map((c) => state.products.find((p) => p.id === c.productId)).filter(Boolean);
 
   if (cartItems.length === 0) {
     body.innerHTML = `
       <div class="empty-state">
-        <p style="margin:0 0 0.5rem;"><strong>Giỏ hẹn mua đang trống</strong></p>
-        <p style="margin:0;font-size:0.84rem;">Thêm món đồ cần mua để đặt lịch hẹn kiểm tra & thỏa thuận giá trực tiếp tại ULIS.</p>
+        <p style="margin:0 0 0.45rem;"><strong>Giỏ hàng đang trống</strong></p>
+        <p style="margin:0;font-size:0.84rem;">Thêm món đồ để đặt giao qua đối tác ship (Ahamove / GHTK / GrabExpress) hoặc hẹn gặp trực tiếp tại ULIS.</p>
       </div>
     `;
     return;
   }
 
-  const total = cartItems.reduce((s, i) => s + i.price, 0);
+  const subtotal = cartItems.reduce((s, i) => s + i.price, 0);
+  const shipFee = calculateShippingFee(selectedShip, cartItems[0]?.area, cartItems.length);
+  const total = subtotal + shipFee;
+
   body.innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:1.25rem;">
+    <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem;">
       ${cartItems.map((p) => `
-        <div class="surface-card" style="padding:0.75rem;display:flex;gap:0.75rem;align-items:center;">
-          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:64px;height:52px;object-fit:cover;border-radius:8px;">
+        <div class="surface-card" style="padding:0.7rem;display:flex;gap:0.7rem;align-items:center;">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:6px;">
           <div style="flex:1;min-width:0;">
-            <div style="font-weight:600;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
-            <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(p.seller)}</div>
-            <div class="mono-num" style="font-size:0.86rem;font-weight:700;color:var(--accent-text);">${formatVND(p.price)}</div>
+            <div style="font-weight:600;font-size:0.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(p.seller)}</div>
+            <div class="mono-num" style="font-size:0.84rem;font-weight:700;">${formatVND(p.price)}</div>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="remove-cart" data-id="${p.id}" aria-label="Xóa">Xóa</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="remove-cart" data-id="${p.id}">Xóa</button>
         </div>
       `).join('')}
     </div>
 
-    <div class="surface-card" style="padding:1rem;background:var(--bg-subtle);margin-bottom:1rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-        <span style="font-size:0.86rem;color:var(--text-secondary);">Tổng giá tham khảo (${cartItems.length} món)</span>
-        <strong class="mono-num" style="font-size:1.08rem;color:var(--accent-text);">${formatVND(total)}</strong>
-      </div>
-      <div style="font-size:0.76rem;color:var(--text-muted);">
-        Lưu ý theo quy chế U2hand: Nền tảng kết nối 2 bên tự thỏa thuận giá và thanh toán trực tiếp khi nhận đồ, không thu phí trung gian.
-      </div>
-    </div>
-
-    <form id="meetup-order-form" style="display:flex;flex-direction:column;gap:0.75rem;">
+    <form id="intermediary-checkout-form" style="display:flex;flex-direction:column;gap:0.75rem;">
       <div class="field">
-        <label for="ord-name">Họ tên sinh viên</label>
-        <input id="ord-name" class="input" required placeholder="VD: Nguyễn Mai Anh">
-      </div>
-      <div class="field">
-        <label for="ord-phone">SĐT / Zalo liên hệ</label>
-        <input id="ord-phone" class="input" required placeholder="VD: 0987xxxxxx">
-      </div>
-      <div class="field">
-        <label for="ord-spot">Điểm hẹn giao dịch an toàn tại trường</label>
-        <select id="ord-spot" class="select">
-          ${MEETUP_SPOTS.map((sp) => `<option value="${escapeHtml(sp)}">${escapeHtml(sp)}</option>`).join('')}
+        <label for="chk-ship-partner">Đối tác giao nhận &amp; vận chuyển</label>
+        <select id="chk-ship-partner" class="select">
+          ${SHIPPING_PARTNERS.map((sp) => {
+            const fee = calculateShippingFee(sp.id, cartItems[0]?.area, cartItems.length);
+            return `<option value="${sp.id}" ${sp.id === selectedShip ? 'selected' : ''}>${escapeHtml(sp.name)} (${fee === 0 ? '0đ' : formatVND(fee)})</option>`;
+          }).join('')}
         </select>
       </div>
+
       <div class="field">
-        <label for="ord-time">Khung giờ dự kiến</label>
-        <input id="ord-time" class="input" required value="12:00 trưa mai (giờ nghỉ trưa)">
+        <label for="chk-payment">Phương thức thanh toán trung gian</label>
+        <select id="chk-payment" class="select">
+          ${PAYMENT_METHODS.map((pm) => `<option value="${pm.id}">${escapeHtml(pm.name)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="chk-name">Họ tên người nhận</label>
+        <input id="chk-name" class="input" required placeholder="VD: Nguyễn Mai Anh">
       </div>
       <div class="field">
-        <label for="ord-note">Lời nhắn thỏa thuận giá / kiểm tra đồ</label>
-        <textarea id="ord-note" class="textarea" placeholder="VD: Mình muốn xem kỹ đèn trước khi chốt tại sảnh A1..."></textarea>
+        <label for="chk-phone">SĐT / Zalo liên hệ</label>
+        <input id="chk-phone" class="input" required placeholder="VD: 0987xxxxxx">
       </div>
-      <button type="submit" class="btn btn-primary">Xác nhận đặt lịch hẹn gặp</button>
+      <div class="field">
+        <label for="chk-dest">${selectedShip === 'pickup' ? 'Điểm hẹn tại ULIS' : 'Địa chỉ phòng trọ / KTX nhận hàng'}</label>
+        <input id="chk-dest" class="input" required value="${selectedShip === 'pickup' ? MEETUP_SPOTS[0] : 'Phòng 205 KTX Ngoại ngữ, Xuân Thủy'}">
+      </div>
+      <div class="field">
+        <label for="chk-note">Ghi chú cho người bán / shipper</label>
+        <input id="chk-note" class="input" placeholder="VD: Gọi trước 10 phút khi tới cổng...">
+      </div>
+
+      <div class="surface-card" style="padding:0.9rem;background:var(--bg-subtle);display:flex;flex-direction:column;gap:0.3rem;font-size:0.84rem;">
+        <div style="display:flex;justify-content:space-between;"><span>Tiền hàng (${cartItems.length} món)</span><span class="mono-num">${formatVND(subtotal)}</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Phí vận chuyển đối tác</span><span class="mono-num" id="chk-ship-fee">${shipFee === 0 ? '0đ' : formatVND(shipFee)}</span></div>
+        <div style="display:flex;justify-content:space-between;padding-top:0.35rem;border-top:1px solid var(--border-subtle);font-weight:700;font-size:0.98rem;">
+          <span>Tổng thanh toán</span>
+          <span class="mono-num" style="color:var(--accent-text);" id="chk-total-amount">${formatVND(total)}</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Đặt đơn qua trung gian U2hand</button>
     </form>
   `;
 }
 
-export function renderProductDetailModal(product) {
+export function renderProductDetailModal(state, productId) {
   const body = document.getElementById('detail-modal-body');
+  const product = state.products.find((p) => p.id === productId);
   if (!body || !product) return;
 
+  const thread = state.chats[productId] || [
+    { sender: 'seller', text: `Chào bạn, mình là ${product.seller}. Bạn cần xem thêm ảnh thật hay thương lượng giá thì nhắn mình nhé!`, time: 'Đang hoạt động' }
+  ];
+
   body.innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;align-items:start;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;align-items:start;">
       <div>
-        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--border-subtle);">
-        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem;">
-          <span class="badge badge-neutral">Độ mới ${product.conditionPct}%</span>
-          <span class="badge badge-neutral">${escapeHtml(product.area)}</span>
-          ${product.isBoosted ? '<span class="badge badge-green">Đẩy tin Xanh</span>' : ''}
-          ${product.isShop2hand ? '<span class="badge badge-info">Shop 2hand Đối tác</span>' : ''}
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);">
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.7rem;">
+          <span class="tag tag-neutral">Mới ${product.conditionPct}%</span>
+          <span class="tag tag-neutral">${escapeHtml(product.area)}</span>
+          ${product.isBoosted ? '<span class="tag tag-eco">Ưu tiên Xanh</span>' : ''}
+          ${product.isShop2hand ? '<span class="tag tag-info">Shop 2hand</span>' : ''}
+        </div>
+
+        <!-- In-App Negotiation Chat -->
+        <div class="surface-card" style="margin-top:1rem;padding:0.85rem;background:var(--bg-subtle);">
+          <div style="font-weight:600;font-size:0.86rem;margin-bottom:0.5rem;">Thương lượng trực tiếp với ${escapeHtml(product.seller)}</div>
+          <div id="seller-chat-log" style="max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.55rem;">
+            ${thread.map((m) => `
+              <div style="align-self:${m.sender === 'buyer' ? 'flex-end' : 'flex-start'};background:${m.sender === 'buyer' ? 'var(--action-primary-bg)' : 'var(--bg-surface)'};color:${m.sender === 'buyer' ? 'var(--action-primary-text)' : 'var(--text-primary)'};padding:0.42rem 0.65rem;border-radius:8px;font-size:0.8rem;max-width:88%;border:1px solid var(--border-subtle);">
+                ${escapeHtml(m.text)}
+              </div>
+            `).join('')}
+          </div>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <button type="button" class="chat-chip" data-quick-offer="Còn hàng không bạn?" data-id="${product.id}">Còn hàng không?</button>
+            <button type="button" class="chat-chip" data-quick-offer="Bớt 15k cho sinh viên lấy ngay nhé?" data-id="${product.id}">Trả giá -15k</button>
+            <button type="button" class="chat-chip" data-quick-offer="Hỗ trợ ship Ahamove được không?" data-id="${product.id}">Hỏi ship nhanh</button>
+          </div>
+          <form id="seller-chat-form" data-id="${product.id}" style="display:flex;gap:0.4rem;">
+            <input id="seller-chat-input" class="input" placeholder="Nhắn hỏi người bán..." style="padding:0.38rem 0.65rem;font-size:0.82rem;">
+            <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+          </form>
         </div>
       </div>
+
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
-        <h2 style="margin:0;font-family:var(--font-display);font-size:1.35rem;line-height:1.25;">${escapeHtml(product.title)}</h2>
-        <div style="display:flex;align-items:baseline;gap:0.65rem;">
-          <span class="mono-num" style="font-size:1.5rem;font-weight:700;color:var(--accent-text);">${formatVND(product.price)}</span>
-          ${product.originalPrice ? `<span class="mono-num" style="font-size:0.9rem;color:var(--text-muted);text-decoration:line-through;">${formatVND(product.originalPrice)}</span>` : ''}
+        <h2 style="margin:0;font-family:var(--font-display);font-size:1.3rem;line-height:1.25;">${escapeHtml(product.title)}</h2>
+        <div style="display:flex;align-items:baseline;gap:0.6rem;">
+          <span class="mono-num" style="font-size:1.45rem;font-weight:700;">${formatVND(product.price)}</span>
+          ${product.originalPrice ? `<span class="mono-num" style="font-size:0.88rem;color:var(--text-muted);text-decoration:line-through;">${formatVND(product.originalPrice)}</span>` : ''}
         </div>
-        <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">${escapeHtml(product.description)}</p>
+        <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(product.description)}</p>
+
         ${product.swapAccepted ? `
-          <div class="surface-card" style="padding:0.75rem;background:var(--status-warn-bg);border-color:transparent;">
-            <div style="font-size:0.8rem;font-weight:600;color:var(--status-warn-text);">Hỗ trợ Trao đổi đồ khi chuyển trọ</div>
-            <div style="font-size:0.85rem;margin-top:0.15rem;">Người bán nhận đổi lấy: <strong>${escapeHtml(product.swapWant || 'Đồ dùng sinh viên tương đương')}</strong></div>
+          <div class="surface-card" style="padding:0.7rem;background:var(--status-warn-bg);border-color:transparent;">
+            <div style="font-size:0.78rem;font-weight:600;color:var(--status-warn-text);">Hỗ trợ Trao đổi đồ khi chuyển trọ</div>
+            <div style="font-size:0.84rem;margin-top:0.15rem;">Nhận đổi lấy: <strong>${escapeHtml(product.swapWant || 'Đồ dùng sinh viên tương đương')}</strong></div>
           </div>
         ` : ''}
-        <div class="surface-card" style="padding:0.85rem;background:var(--bg-subtle);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <div style="font-weight:600;font-size:0.92rem;">${escapeHtml(product.seller)}</div>
-              <div style="font-size:0.78rem;color:var(--accent-text);">${escapeHtml(product.sellerBadge)} · ★ ${product.rating.toFixed(1)}</div>
-            </div>
-            <button type="button" class="btn btn-secondary btn-sm" id="detail-contact-btn">Nhắn Zalo / SĐT</button>
+
+        <!-- Shipping Partner Options inside Product Detail -->
+        <div class="surface-card" style="padding:0.8rem;background:var(--bg-subtle);">
+          <div style="font-size:0.8rem;font-weight:600;margin-bottom:0.45rem;">Tùy chọn giao nhận &amp; Đối tác ship</div>
+          <div style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.81rem;">
+            ${SHIPPING_PARTNERS.filter((sp) => product.shippable || sp.id === 'pickup').map((sp) => {
+              const fee = calculateShippingFee(sp.id, product.area, 1);
+              return `<div style="display:flex;justify-content:space-between;"><span>${escapeHtml(sp.name)}</span><strong class="mono-num">${fee === 0 ? '0đ' : formatVND(fee)}</strong></div>`;
+            }).join('')}
           </div>
         </div>
-        <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.45;">
-          Miễn trừ trách nhiệm: U2hand là nền tảng kết nối sinh viên. Hai bên tự kiểm tra tình trạng món đồ và thỏa thuận giá trực tiếp tại điểm hẹn an toàn trong trường.
+
+        <div class="surface-card" style="padding:0.75rem;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">${escapeHtml(product.seller)}</div>
+            <div style="font-size:0.76rem;color:var(--accent-text);">${escapeHtml(product.sellerBadge)} · ★ ${product.rating.toFixed(1)}</div>
+          </div>
+          <span class="tag tag-eco">Bảo vệ thanh toán 24h</span>
         </div>
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;padding-top:0.25rem;">
-          <button type="button" class="btn btn-primary" data-action="add-cart" data-id="${product.id}">Thêm vào giỏ hẹn mua</button>
-          <button type="button" class="btn btn-soft" id="detail-boost-btn" data-id="${product.id}">Dùng 20 Điểm xanh đẩy tin</button>
+
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;padding-top:0.2rem;">
+          <button type="button" class="btn btn-primary" data-action="add-cart" data-id="${product.id}" ${product.sold ? 'disabled' : ''}>
+            ${product.sold ? 'Đã bán' : 'Thêm vào giỏ & Chọn Ship'}
+          </button>
+          <button type="button" class="btn btn-soft" id="detail-boost-btn" data-id="${product.id}">Đẩy tin (20 Điểm xanh)</button>
         </div>
       </div>
     </div>

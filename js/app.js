@@ -2,24 +2,36 @@
  * U2hand Application Controller
  */
 
-import { AREAS, CATEGORIES, GREEN_BINS } from './data.js';
+import { AREAS, CATEGORIES, GREEN_BINS, SHIPPING_PARTNERS } from './data.js';
 import {
   loadState,
   saveState,
   addToCart,
   removeFromCart,
   toggleWishlist,
-  createMeetupOrder,
+  toggleCompare,
+  trackRecentlyViewed,
+  sendSellerMessage,
+  createIntermediaryOrder,
+  advanceOrderStep,
+  openOrderDispute,
+  rateOrder,
   recycleBottles,
   redeemGreenReward,
-  publishProduct
+  publishProduct,
+  toggleProductSold
 } from './state.js';
 import {
+  renderHeroSpotlight,
   renderCategoryStrip,
   renderMarketGrid,
+  renderCompareBar,
+  renderCompareModal,
+  renderOrdersView,
+  renderShippingEstimatorResult,
   renderSwapView,
   renderGreenView,
-  renderShopsAndProjectView,
+  renderShopsView,
   renderHeaderCounters,
   renderCartDrawer,
   renderProductDetailModal,
@@ -30,6 +42,7 @@ import { initChatbot } from './chatbot.js';
 
 let state = loadState();
 let currentDrawerTab = 'cart';
+let selectedCheckoutShip = 'pickup';
 
 function syncTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -37,8 +50,8 @@ function syncTheme() {
   if (btn) {
     btn.setAttribute('aria-label', state.theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
     btn.innerHTML = state.theme === 'dark'
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   }
 }
 
@@ -55,19 +68,28 @@ function switchView(viewId) {
 
   if (viewId === 'swap') renderSwapView(state);
   if (viewId === 'green') renderGreenView(state);
-  if (viewId === 'shops') renderShopsAndProjectView(state);
+  if (viewId === 'orders') {
+    renderOrdersView(state);
+    const estArea = document.getElementById('est-area')?.value || 'KTX Ngoại ngữ (ULIS)';
+    const estPartner = document.getElementById('est-partner')?.value || 'ahamove';
+    renderShippingEstimatorResult(estArea, estPartner);
+  }
+  if (viewId === 'shops') renderShopsView(state);
 }
 
 function renderAll() {
   syncTheme();
   renderHeaderCounters(state);
+  renderHeroSpotlight(state);
   renderCategoryStrip(state);
   renderMarketGrid(state);
+  renderCompareBar(state);
+  renderOrdersView(state);
   renderSwapView(state);
   renderGreenView(state);
-  renderShopsAndProjectView(state);
+  renderShopsView(state);
   if (document.getElementById('cart-drawer')?.classList.contains('is-open')) {
-    renderCartDrawer(state, currentDrawerTab);
+    renderCartDrawer(state, currentDrawerTab, selectedCheckoutShip);
   }
 }
 
@@ -79,6 +101,7 @@ function closeAllOverlays() {
   document.getElementById('backdrop')?.classList.remove('is-open');
   document.getElementById('detail-modal')?.classList.remove('is-open');
   document.getElementById('sell-modal')?.classList.remove('is-open');
+  document.getElementById('compare-modal')?.classList.remove('is-open');
   document.getElementById('cart-drawer')?.classList.remove('is-open');
 }
 
@@ -88,15 +111,16 @@ function openDrawer(tab = 'cart') {
     btn.classList.toggle('btn-primary', btn.dataset.drawerTab === tab);
     btn.classList.toggle('btn-secondary', btn.dataset.drawerTab !== tab);
   });
-  renderCartDrawer(state, tab);
+  renderCartDrawer(state, tab, selectedCheckoutShip);
   openBackdrop();
   document.getElementById('cart-drawer')?.classList.add('is-open');
 }
 
 function openDetailModal(productId) {
-  const product = state.products.find((p) => p.id === productId);
-  if (!product) return;
-  renderProductDetailModal(product);
+  trackRecentlyViewed(state, productId);
+  saveState(state);
+  renderMarketGrid(state);
+  renderProductDetailModal(state, productId);
   openBackdrop();
   document.getElementById('detail-modal')?.classList.add('is-open');
 }
@@ -106,25 +130,30 @@ function openSellModal() {
   document.getElementById('sell-modal')?.classList.add('is-open');
 }
 
+function openCompareModal() {
+  renderCompareModal(state);
+  openBackdrop();
+  document.getElementById('compare-modal')?.classList.add('is-open');
+}
+
 function populateSelects() {
-  const heroArea = document.getElementById('hero-area-select');
+  const sidebarArea = document.getElementById('sidebar-area');
   const sellArea = document.getElementById('sell-area');
   const sellCat = document.getElementById('sell-category');
   const swapArea = document.getElementById('swap-area');
   const binSelect = document.getElementById('bin-select');
+  const estArea = document.getElementById('est-area');
+  const estPartner = document.getElementById('est-partner');
 
-  if (heroArea) {
-    heroArea.innerHTML = AREAS.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
-    heroArea.value = state.filters.area;
+  if (sidebarArea) {
+    sidebarArea.innerHTML = AREAS.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+    sidebarArea.value = state.filters.area;
   }
-  if (sellArea) {
-    sellArea.innerHTML = AREAS.filter((a) => a !== 'Tất cả khu vực')
-      .map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
-  }
-  if (swapArea) {
-    swapArea.innerHTML = AREAS.filter((a) => a !== 'Tất cả khu vực')
-      .map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
-  }
+  const areasNoAll = AREAS.filter((a) => a !== 'Tất cả khu vực');
+  if (sellArea) sellArea.innerHTML = areasNoAll.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+  if (swapArea) swapArea.innerHTML = areasNoAll.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+  if (estArea) estArea.innerHTML = areasNoAll.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+  if (estPartner) estPartner.innerHTML = SHIPPING_PARTNERS.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
   if (sellCat) {
     sellCat.innerHTML = CATEGORIES.filter((c) => c.id !== 'all')
       .map((c) => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
@@ -141,10 +170,9 @@ function drawQRCanvas() {
   const size = 144;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = '#111827';
+  ctx.fillStyle = '#141413';
   const cell = 6;
   const grid = size / cell;
-  // Deterministic clean QR-like matrix for U2hand landing page demo
   const seed = 'U2HAND-ULIS-2026-GREEN-MARKET';
   for (let r = 0; r < grid; r++) {
     for (let c = 0; c < grid; c++) {
@@ -165,10 +193,46 @@ function drawQRCanvas() {
   }
 }
 
+function syncSearchInputs(val) {
+  state.filters.query = val;
+  const h = document.getElementById('header-search-input');
+  const m = document.getElementById('mobile-search-input');
+  if (h && h.value !== val) h.value = val;
+  if (m && m.value !== val) m.value = val;
+  saveState(state);
+  renderMarketGrid(state);
+}
+
+function resetAllFilters() {
+  state.filters = {
+    query: '',
+    category: 'all',
+    area: 'Tất cả khu vực',
+    maxPrice: 'all',
+    minCondition: 0,
+    swapOnly: false,
+    shopOnly: false,
+    shippableOnly: false,
+    sort: 'featured'
+  };
+  const h = document.getElementById('header-search-input');
+  const m = document.getElementById('mobile-search-input');
+  if (h) h.value = '';
+  if (m) m.value = '';
+  document.getElementById('sidebar-area').value = 'Tất cả khu vực';
+  document.getElementById('filter-price').value = 'all';
+  document.getElementById('filter-condition').value = '0';
+  document.getElementById('filter-sort').value = 'featured';
+  document.getElementById('filter-swap-only').checked = false;
+  document.getElementById('filter-shop-only').checked = false;
+  document.getElementById('filter-ship-only').checked = false;
+  saveState(state);
+  renderAll();
+}
+
 function bindEvents() {
-  // Navigation
   document.addEventListener('click', (e) => {
-    const navBtn = e.target.closest('.nav-tab[data-view]');
+    const navBtn = e.target.closest('.nav-tab[data-view], .utility-link-btn[data-view]');
     if (navBtn) {
       switchView(navBtn.dataset.view);
       return;
@@ -183,6 +247,15 @@ function bindEvents() {
       return;
     }
 
+    const quickOffer = e.target.closest('[data-quick-offer]');
+    if (quickOffer) {
+      const pid = quickOffer.dataset.id;
+      sendSellerMessage(state, pid, quickOffer.dataset.quickOffer);
+      saveState(state);
+      renderProductDetailModal(state, pid);
+      return;
+    }
+
     const actionEl = e.target.closest('[data-action]');
     if (actionEl) {
       const { action, id } = actionEl.dataset;
@@ -193,13 +266,23 @@ function bindEvents() {
         saveState(state);
         renderAll();
         showToast(liked ? 'Đã lưu vào danh sách yêu thích' : 'Đã bỏ khỏi danh sách yêu thích');
+      } else if (action === 'toggle-compare') {
+        const res = toggleCompare(state, id);
+        if (res.ok) {
+          saveState(state);
+          renderAll();
+          showToast(res.added ? 'Đã thêm vào bảng so sánh' : 'Đã bỏ khỏi bảng so sánh');
+        } else {
+          showToast(res.reason);
+        }
       } else if (action === 'add-cart') {
         const res = addToCart(state, id);
         if (res.ok) {
           saveState(state);
           renderAll();
-          showToast('Đã thêm vào Giỏ hẹn mua trực tiếp');
+          showToast('Đã thêm vào giỏ hàng — mở giỏ để chọn Đối tác ship');
         } else {
+          closeAllOverlays();
           openDrawer('cart');
           showToast(res.reason);
         }
@@ -207,7 +290,26 @@ function bindEvents() {
         removeFromCart(state, id);
         saveState(state);
         renderAll();
-        showToast('Đã xóa khỏi giỏ hẹn');
+      } else if (action === 'toggle-sold') {
+        const isSold = toggleProductSold(state, id);
+        saveState(state);
+        renderAll();
+        showToast(isSold ? 'Đã đánh dấu tin là Đã bán' : 'Đã mở bán lại sản phẩm');
+      } else if (action === 'advance-order') {
+        advanceOrderStep(state, id);
+        saveState(state);
+        renderOrdersView(state);
+        showToast('Đã cập nhật tiến trình vận đơn');
+      } else if (action === 'confirm-receipt') {
+        rateOrder(state, id, 5);
+        saveState(state);
+        renderOrdersView(state);
+        showToast('Đã xác nhận nhận đúng mô tả & đánh giá 5★!');
+      } else if (action === 'dispute-order') {
+        openOrderDispute(state, id, 'Đồ nhận được chưa đúng mô tả — yêu cầu bảo vệ 24h');
+        saveState(state);
+        renderOrdersView(state);
+        showToast('Đã khóa giải ngân & mở yêu cầu bảo vệ người mua.');
       } else if (action === 'redeem-reward') {
         const res = redeemGreenReward(state, id);
         if (res.ok) {
@@ -229,19 +331,13 @@ function bindEvents() {
       return;
     }
 
-    if (e.target.id === 'reset-filters-btn') {
-      state.filters = { query: '', category: 'all', area: 'Tất cả khu vực', maxPrice: 'all', swapOnly: false, sort: 'featured' };
-      document.getElementById('hero-search-input').value = '';
-      document.getElementById('hero-area-select').value = 'Tất cả khu vực';
-      document.getElementById('filter-price').value = 'all';
-      document.getElementById('filter-sort').value = 'featured';
-      document.getElementById('filter-swap-only').checked = false;
-      saveState(state);
-      renderAll();
+    if (e.target.id === 'reset-filters-btn' || e.target.id === 'sidebar-reset-btn') {
+      resetAllFilters();
     }
 
-    if (e.target.id === 'detail-contact-btn') {
-      showToast('Đã mở kênh liên hệ trực tiếp (Zalo/SĐT sinh viên đã xác thực).');
+    if (e.target.id === 'drawer-open-sell') {
+      closeAllOverlays();
+      openSellModal();
     }
 
     if (e.target.id === 'detail-boost-btn') {
@@ -250,7 +346,7 @@ function bindEvents() {
       if (res.ok) {
         saveState(state);
         renderAll();
-        openDetailModal(pid);
+        renderProductDetailModal(state, pid);
         showToast('Đã dùng 20 Điểm xanh đẩy tin lên đầu chợ!');
       } else {
         showToast(res.reason);
@@ -258,92 +354,104 @@ function bindEvents() {
     }
 
     const drawerTab = e.target.closest('[data-drawer-tab]');
-    if (drawerTab) {
-      openDrawer(drawerTab.dataset.drawerTab);
-    }
+    if (drawerTab) openDrawer(drawerTab.dataset.drawerTab);
   });
 
-  // Search & Filter inputs
-  document.getElementById('hero-search-input')?.addEventListener('input', (e) => {
-    state.filters.query = e.target.value;
-    saveState(state);
-    renderMarketGrid(state);
-  });
-
-  document.getElementById('hero-search-form')?.addEventListener('submit', (e) => {
+  // Search inputs (Header + Mobile)
+  document.getElementById('header-search-input')?.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+  document.getElementById('mobile-search-input')?.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+  document.getElementById('header-search-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     switchView('market');
     document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  document.getElementById('hero-area-select')?.addEventListener('change', (e) => {
+  // Sidebar Filters
+  document.getElementById('sidebar-area')?.addEventListener('change', (e) => {
     state.filters.area = e.target.value;
     saveState(state);
     renderMarketGrid(state);
   });
-
   document.getElementById('filter-price')?.addEventListener('change', (e) => {
     state.filters.maxPrice = e.target.value;
     saveState(state);
     renderMarketGrid(state);
   });
-
+  document.getElementById('filter-condition')?.addEventListener('change', (e) => {
+    state.filters.minCondition = Number(e.target.value);
+    saveState(state);
+    renderMarketGrid(state);
+  });
   document.getElementById('filter-sort')?.addEventListener('change', (e) => {
     state.filters.sort = e.target.value;
     saveState(state);
     renderMarketGrid(state);
   });
-
   document.getElementById('filter-swap-only')?.addEventListener('change', (e) => {
     state.filters.swapOnly = e.target.checked;
     saveState(state);
     renderMarketGrid(state);
   });
+  document.getElementById('filter-shop-only')?.addEventListener('change', (e) => {
+    state.filters.shopOnly = e.target.checked;
+    saveState(state);
+    renderMarketGrid(state);
+  });
+  document.getElementById('filter-ship-only')?.addEventListener('change', (e) => {
+    state.filters.shippableOnly = e.target.checked;
+    saveState(state);
+    renderMarketGrid(state);
+  });
 
-  // Theme & Header buttons
+  // Shipping Estimator in Orders View
+  const updateEst = () => {
+    renderShippingEstimatorResult(
+      document.getElementById('est-area')?.value || 'KTX Ngoại ngữ (ULIS)',
+      document.getElementById('est-partner')?.value || 'ahamove'
+    );
+  };
+  document.getElementById('est-area')?.addEventListener('change', updateEst);
+  document.getElementById('est-partner')?.addEventListener('change', updateEst);
+
+  // Header & Floating Bar Buttons
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     saveState(state);
     syncTheme();
   });
-
   document.getElementById('open-cart-btn')?.addEventListener('click', () => openDrawer('cart'));
   document.getElementById('open-wish-btn')?.addEventListener('click', () => openDrawer('wishlist'));
   document.getElementById('open-points-btn')?.addEventListener('click', () => switchView('green'));
+  document.getElementById('open-orders-header-btn')?.addEventListener('click', () => switchView('orders'));
   document.getElementById('open-sell-btn')?.addEventListener('click', openSellModal);
   document.getElementById('hero-sell-btn')?.addEventListener('click', openSellModal);
+  document.getElementById('hero-explore-btn')?.addEventListener('click', () => {
+    switchView('market');
+    document.getElementById('market-workspace')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('open-compare-btn')?.addEventListener('click', openCompareModal);
+  document.getElementById('clear-compare-btn')?.addEventListener('click', () => {
+    state.compareIds = [];
+    saveState(state);
+    renderAll();
+  });
 
   document.getElementById('backdrop')?.addEventListener('click', closeAllOverlays);
-  document.querySelectorAll('[data-close-overlay]').forEach((btn) => {
-    btn.addEventListener('click', closeAllOverlays);
-  });
+  document.querySelectorAll('[data-close-overlay]').forEach((btn) => btn.addEventListener('click', closeAllOverlays));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAllOverlays();
   });
 
-  // Cart Meetup Form
-  document.addEventListener('submit', (e) => {
-    if (e.target.id === 'meetup-order-form') {
-      e.preventDefault();
-      const res = createMeetupOrder(state, {
-        buyerName: document.getElementById('ord-name').value,
-        phone: document.getElementById('ord-phone').value,
-        meetupSpot: document.getElementById('ord-spot').value,
-        meetupTime: document.getElementById('ord-time').value,
-        note: document.getElementById('ord-note').value
-      });
-      if (res.ok) {
-        saveState(state);
-        renderAll();
-        openDrawer('orders');
-        showToast(`Đã tạo lịch hẹn ${res.order.id} thành công!`);
-      } else {
-        showToast(res.reason);
-      }
+  // Checkout ship partner live change inside drawer
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'chk-ship-partner') {
+      selectedCheckoutShip = e.target.value;
+      renderCartDrawer(state, 'cart', selectedCheckoutShip);
     }
   });
 
-  // Sell Product Form (supports local image upload via FileReader or curated presets)
+  // Forms (Checkout, Negotiation Chat, Sell, Swap, Recycle, Shop, Survey)
   let uploadedDataUrl = '';
   document.getElementById('sell-file')?.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
@@ -354,6 +462,43 @@ function bindEvents() {
       showToast('Đã tải ảnh sản phẩm từ thiết bị.');
     };
     reader.readAsDataURL(file);
+  });
+
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'intermediary-checkout-form') {
+      e.preventDefault();
+      const firstItem = state.products.find((p) => p.id === state.cart[0]?.productId);
+      const res = createIntermediaryOrder(state, {
+        buyerName: document.getElementById('chk-name').value,
+        phone: document.getElementById('chk-phone').value,
+        deliveryMode: document.getElementById('chk-ship-partner').value,
+        paymentMethod: document.getElementById('chk-payment').value,
+        destination: document.getElementById('chk-dest').value,
+        area: firstItem?.area || 'KTX Ngoại ngữ (ULIS)',
+        note: document.getElementById('chk-note').value
+      });
+      if (res.ok) {
+        saveState(state);
+        closeAllOverlays();
+        switchView('orders');
+        renderAll();
+        showToast(`Đã tạo đơn #${res.order.id} · Mã vận đơn ${res.order.trackingCode}`);
+      } else {
+        showToast(res.reason);
+      }
+      return;
+    }
+
+    if (e.target.id === 'seller-chat-form') {
+      e.preventDefault();
+      const pid = e.target.dataset.id;
+      const inp = document.getElementById('seller-chat-input');
+      if (sendSellerMessage(state, pid, inp.value).ok) {
+        saveState(state);
+        renderProductDetailModal(state, pid);
+      }
+      return;
+    }
   });
 
   document.getElementById('sell-form')?.addEventListener('submit', (e) => {
@@ -367,6 +512,7 @@ function bindEvents() {
       area: document.getElementById('sell-area').value,
       seller: document.getElementById('sell-seller').value,
       description: document.getElementById('sell-desc').value,
+      shippable: document.getElementById('sell-shippable').checked,
       swapAccepted: document.getElementById('sell-swap').checked,
       swapWant: document.getElementById('sell-swap-want').value,
       boostWithPoints: document.getElementById('sell-boost').checked,
@@ -385,10 +531,9 @@ function bindEvents() {
     }
   });
 
-  // Moving-out Swap Form
   document.getElementById('swap-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const newSwap = {
+    state.swaps.unshift({
       id: 'sw-' + Date.now(),
       owner: document.getElementById('swap-owner').value.trim(),
       area: document.getElementById('swap-area').value,
@@ -397,20 +542,16 @@ function bindEvents() {
       wantItem: document.getElementById('swap-want').value.trim(),
       note: document.getElementById('swap-note').value.trim(),
       status: 'Đang tìm đổi'
-    };
-    state.swaps.unshift(newSwap);
+    });
     saveState(state);
     e.target.reset();
     renderSwapView(state);
     showToast('Đã đăng tin trao đổi chuyển trọ!');
   });
 
-  // Recycle Plastic Bottles Form
   document.getElementById('recycle-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const count = document.getElementById('bottle-count').value;
-    const binName = document.getElementById('bin-select').value;
-    const res = recycleBottles(state, count, binName);
+    const res = recycleBottles(state, document.getElementById('bottle-count').value, document.getElementById('bin-select').value);
     if (res.ok) {
       saveState(state);
       renderAll();
@@ -420,7 +561,6 @@ function bindEvents() {
     }
   });
 
-  // Shop 2hand Registration Form
   document.getElementById('shop-register-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     state.shops.unshift({
@@ -435,11 +575,10 @@ function bindEvents() {
     });
     saveState(state);
     e.target.reset();
-    renderShopsAndProjectView(state);
-    showToast('Đã gửi hồ sơ đăng ký Shop 2hand! Ban quản trị sẽ sớm phản hồi.');
+    renderShopsView(state);
+    showToast('Đã gửi hồ sơ đăng ký Shop 2hand!');
   });
 
-  // Feedback Survey Form
   document.getElementById('survey-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     state.surveys.push({

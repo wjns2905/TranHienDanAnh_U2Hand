@@ -24,9 +24,62 @@ export const AREAS = [
 
 export const MEETUP_SPOTS = [
   'Sảnh nhà A1 — ĐH Ngoại ngữ (ULIS)',
-  'Cổng KTX Ngoại ngữ (Điểm thu gom #2)',
+  'Cổng KTX Ngoại ngữ',
   'Khu tự học / Sảnh Thư viện ULIS',
   'Cổng chính 144 Xuân Thủy'
+];
+
+export const SHIPPING_PARTNERS = [
+  {
+    id: 'pickup',
+    name: 'Hẹn gặp trực tiếp tại ULIS',
+    eta: 'Linh hoạt trong ngày',
+    baseFee: 0,
+    tag: 'Khuyên dùng · 0đ',
+    desc: 'Gặp trực tiếp tại điểm công cộng trong trường để kiểm tra đồ và chốt giao dịch.'
+  },
+  {
+    id: 'ahamove',
+    name: 'Ahamove Sinh viên (Nội khu Cầu Giấy)',
+    eta: '30 – 45 phút',
+    baseFee: 15000,
+    tag: 'Nhận đồ cồng kềnh',
+    desc: 'Phù hợp giao bàn học, quạt, nồi cơm, kệ sách quanh khu Xuân Thủy – Cầu Giấy.'
+  },
+  {
+    id: 'grab',
+    name: 'GrabExpress / BeDelivery Hỏa tốc',
+    eta: '20 – 35 phút',
+    baseFee: 18000,
+    tag: 'Giao nhanh tức thì',
+    desc: 'Tài xế lấy tận phòng trọ/KTX và giao thẳng tới người mua với định vị trực tuyến.'
+  },
+  {
+    id: 'ghtk',
+    name: 'Giao Hàng Tiết Kiệm (GHTK Liên quận)',
+    eta: '1 – 2 ngày',
+    baseFee: 22000,
+    tag: 'Có mã vận đơn & COD',
+    desc: 'Phù hợp gửi liên quận Hà Nội, hỗ trợ đồng kiểm và bảo vệ hoàn trả nếu sai mô tả.'
+  }
+];
+
+export const PAYMENT_METHODS = [
+  {
+    id: 'escrow',
+    name: 'Tạm giữ trung gian U2hand (VietQR Escrow)',
+    desc: 'U2hand tạm giữ tiền an toàn và chỉ giải ngân cho người bán sau khi bạn bấm xác nhận đã nhận đúng mô tả.'
+  },
+  {
+    id: 'cod',
+    name: 'Thanh toán khi nhận hàng (COD)',
+    desc: 'Kiểm tra tình trạng món đồ khi shipper giao tới hoặc tại điểm hẹn rồi mới thanh toán.'
+  },
+  {
+    id: 'direct',
+    name: 'Thỏa thuận & Chuyển khoản trực tiếp',
+    desc: 'Hai bên tự trao đổi giá cuối cùng và thanh toán trực tiếp tại chỗ.'
+  }
 ];
 
 export const INITIAL_PRODUCTS = [

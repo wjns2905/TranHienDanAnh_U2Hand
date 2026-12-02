@@ -1,20 +1,28 @@
 /**
- * U2hand State & Business Logic Engine
- * Pure functions + localStorage persistence (safe for Node unit testing & browser)
+ * U2hand Marketplace State, Intermediary Escrow & Shipping Logic
  */
 
 import {
   INITIAL_PRODUCTS,
   INITIAL_SWAPS,
   INITIAL_SHOPS,
-  GREEN_REWARDS
+  GREEN_REWARDS,
+  SHIPPING_PARTNERS
 } from './data.js';
 
-export const STORAGE_KEY = 'u2hand_app_state_v1';
+export const STORAGE_KEY = 'u2hand_app_state_v2';
 
 export function formatVND(amount) {
   if (amount === 0) return '0đ (Tặng)';
   return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
+}
+
+export function calculateShippingFee(partnerId, area = 'KTX Ngoại ngữ (ULIS)', itemCount = 1) {
+  const partner = SHIPPING_PARTNERS.find((s) => s.id === partnerId) || SHIPPING_PARTNERS[0];
+  if (partner.baseFee === 0) return 0;
+  const farArea = area === 'Mỹ Đình' || area === 'Hồ Tùng Mậu' ? 4000 : 0;
+  const extraItems = Math.max(0, itemCount - 1) * 3000;
+  return partner.baseFee + farArea + extraItems;
 }
 
 export function createDefaultState() {
@@ -26,22 +34,54 @@ export function createDefaultState() {
       category: 'all',
       area: 'Tất cả khu vực',
       maxPrice: 'all',
+      minCondition: 0,
       swapOnly: false,
+      shopOnly: false,
+      shippableOnly: false,
       sort: 'featured'
     },
-    products: structuredClone(INITIAL_PRODUCTS),
+    products: structuredClone(INITIAL_PRODUCTS).map((p) => ({
+      ...p,
+      shippable: p.category !== 'mobility',
+      sold: false,
+      isMine: false
+    })),
     swaps: structuredClone(INITIAL_SWAPS),
     shops: structuredClone(INITIAL_SHOPS),
     cart: [],
     wishlist: ['p-101', 'p-106'],
-    orders: [],
+    compareIds: [],
+    recentlyViewed: ['p-101', 'p-102'],
+    chats: {},
+    orders: [
+      {
+        id: 'U2H-842190',
+        trackingCode: 'GHTK-ULIS-8421',
+        createdAt: '01/12/2026, 15:20',
+        buyerName: 'Mai Anh',
+        phone: '0987***412',
+        deliveryMode: 'ahamove',
+        deliveryName: 'Ahamove Sinh viên (Nội khu Cầu Giấy)',
+        destination: 'Phòng 304 KTX B2, Xuân Thủy',
+        paymentMethod: 'escrow',
+        paymentName: 'Tạm giữ trung gian U2hand (VietQR Escrow)',
+        itemsSubtotal: 120000,
+        shippingFee: 15000,
+        totalAmount: 135000,
+        escrowState: 'Đang tạm giữ an toàn',
+        stepIndex: 2,
+        disputeReason: '',
+        ratingGiven: 0,
+        items: [{ id: 'p-102', title: 'Đèn bàn học chống cận cảm ứng 3 chế độ ánh sáng', price: 120000, seller: 'Đan Anh' }]
+      }
+    ],
     greenPoints: 65,
     bottlesRecycled: 32,
     hasGreenBadge: true,
     unlockedPerks: ['rw-badge'],
     pointHistory: [
       { id: 'ph-1', time: '01/12/2026', action: 'Đổi 15 chai nhựa tại Sân A1 ULIS', delta: +30 },
-      { id: 'ph-2', time: '01/12/2026', action: 'Hoàn thành khảo sát sinh viên U2hand', delta: +20 },
+      { id: 'ph-2', time: '01/12/2026', action: 'Hoàn thành góp ý trải nghiệm U2hand', delta: +20 },
       { id: 'ph-3', time: '02/12/2026', action: 'Đổi 10 chai nhựa tại Cổng KTX', delta: +20 },
       { id: 'ph-4', time: '02/12/2026', action: 'Mở khóa Huy hiệu Thành viên Xanh', delta: -35 },
       { id: 'ph-5', time: '02/12/2026', action: 'Thưởng chào mừng thành viên mới', delta: +30 }
@@ -53,20 +93,16 @@ export function createDefaultState() {
 export function filterAndSortProducts(products, filters) {
   const q = (filters.query || '').trim().toLowerCase();
   const maxPriceNum = filters.maxPrice === 'all' ? Infinity : Number(filters.maxPrice);
+  const minCond = Number(filters.minCondition || 0);
 
   const list = products.filter((item) => {
-    if (filters.category && filters.category !== 'all' && item.category !== filters.category) {
-      return false;
-    }
-    if (filters.area && filters.area !== 'Tất cả khu vực' && item.area !== filters.area) {
-      return false;
-    }
-    if (filters.swapOnly && !item.swapAccepted) {
-      return false;
-    }
-    if (Number.isFinite(maxPriceNum) && item.price > maxPriceNum) {
-      return false;
-    }
+    if (filters.category && filters.category !== 'all' && item.category !== filters.category) return false;
+    if (filters.area && filters.area !== 'Tất cả khu vực' && item.area !== filters.area) return false;
+    if (filters.swapOnly && !item.swapAccepted) return false;
+    if (filters.shopOnly && !item.isShop2hand) return false;
+    if (filters.shippableOnly && !item.shippable) return false;
+    if (item.conditionPct < minCond) return false;
+    if (Number.isFinite(maxPriceNum) && item.price > maxPriceNum) return false;
     if (q) {
       const hay = `${item.title} ${item.description} ${item.area} ${item.seller} ${item.swapWant || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -88,6 +124,7 @@ export function filterAndSortProducts(products, filters) {
     case 'featured':
     default:
       sorted.sort((a, b) => {
+        if (Boolean(a.sold) !== Boolean(b.sold)) return a.sold ? 1 : -1;
         const scoreA = (a.isBoosted ? 4 : 0) + (a.isShop2hand ? 2 : 0) + (a.sellerBadge === 'Thành viên Xanh' ? 1 : 0);
         const scoreB = (b.isBoosted ? 4 : 0) + (b.isShop2hand ? 2 : 0) + (b.sellerBadge === 'Thành viên Xanh' ? 1 : 0);
         if (scoreB !== scoreA) return scoreB - scoreA;
@@ -100,13 +137,11 @@ export function filterAndSortProducts(products, filters) {
 export function addToCart(state, productId) {
   const product = state.products.find((p) => p.id === productId);
   if (!product) return { ok: false, reason: 'Không tìm thấy sản phẩm' };
+  if (product.sold) return { ok: false, reason: 'Món đồ này đã được bán' };
   if (state.cart.some((c) => c.productId === productId)) {
-    return { ok: false, reason: 'Sản phẩm đã có trong giỏ hẹn mua' };
+    return { ok: false, reason: 'Sản phẩm đã có trong giỏ hàng' };
   }
-  state.cart.push({
-    productId,
-    addedAt: new Date().toISOString()
-  });
+  state.cart.push({ productId, addedAt: new Date().toISOString() });
   return { ok: true, product };
 }
 
@@ -123,30 +158,123 @@ export function toggleWishlist(state, productId) {
   return true;
 }
 
-export function createMeetupOrder(state, { buyerName, phone, meetupSpot, meetupTime, note }) {
-  if (state.cart.length === 0) {
-    return { ok: false, reason: 'Giỏ hẹn mua đang trống' };
+export function toggleCompare(state, productId) {
+  if (state.compareIds.includes(productId)) {
+    state.compareIds = state.compareIds.filter((id) => id !== productId);
+    return { ok: true, added: false };
   }
-  const items = state.cart
-    .map((c) => state.products.find((p) => p.id === c.productId))
-    .filter(Boolean);
+  if (state.compareIds.length >= 3) {
+    return { ok: false, reason: 'Chỉ so sánh tối đa 3 sản phẩm cùng lúc' };
+  }
+  state.compareIds.push(productId);
+  return { ok: true, added: true };
+}
 
-  const totalEstimated = items.reduce((sum, p) => sum + p.price, 0);
-  const order = {
-    id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
-    createdAt: new Date().toLocaleString('vi-VN'),
-    buyerName,
-    phone,
-    meetupSpot,
-    meetupTime,
-    note,
-    items: items.map((i) => ({ id: i.id, title: i.title, price: i.price, seller: i.seller })),
-    totalEstimated,
-    status: 'Đã đặt lịch hẹn trực tiếp'
+export function trackRecentlyViewed(state, productId) {
+  state.recentlyViewed = [productId, ...state.recentlyViewed.filter((id) => id !== productId)].slice(0, 4);
+}
+
+export function sendSellerMessage(state, productId, text) {
+  const clean = (text || '').trim();
+  if (!clean) return { ok: false };
+  const product = state.products.find((p) => p.id === productId);
+  if (!product) return { ok: false };
+
+  if (!state.chats[productId]) {
+    state.chats[productId] = [
+      { sender: 'seller', text: `Chào bạn, mình là ${product.seller}. Bạn cần xem thêm ảnh thật hay thương lượng giá thì nhắn mình nhé!`, time: 'Đang hoạt động' }
+    ];
+  }
+  state.chats[productId].push({ sender: 'buyer', text: clean, time: 'Vừa xong' });
+
+  let reply = `Chào bạn, "${product.title}" vẫn còn nhé! Bạn có thể chọn giao dịch trực tiếp tại ${product.area} hoặc đặt ship qua Ahamove/GHTK ngay trên U2hand.`;
+  const lower = clean.toLowerCase();
+  if (lower.includes('bớt') || lower.includes('giảm') || lower.includes('trả')) {
+    const dealPrice = Math.max(0, product.price - 15000);
+    reply = `Mình có thể bớt nhẹ giao lưu sinh viên còn ${formatVND(dealPrice)} nếu bạn chốt sớm hôm nay nhé!`;
+  } else if (lower.includes('ship') || lower.includes('giao')) {
+    reply = product.shippable
+      ? 'Món này mình hỗ trợ đóng gói giao qua Ahamove hoặc GHTK, bạn cứ đặt qua trung gian U2hand để được bảo vệ kiểm hàng 24h.'
+      : 'Món kích thước lớn nên ưu tiên gặp trực tiếp tại ULIS để bạn kiểm tra tận nơi cho yên tâm nhé.';
+  }
+  state.chats[productId].push({ sender: 'seller', text: reply, time: 'Vừa xong' });
+  return { ok: true };
+}
+
+export function createIntermediaryOrder(state, {
+  buyerName,
+  phone,
+  deliveryMode = 'pickup',
+  destination,
+  area = 'KTX Ngoại ngữ (ULIS)',
+  paymentMethod = 'escrow',
+  note = ''
+}) {
+  if (state.cart.length === 0) return { ok: false, reason: 'Giỏ hàng đang trống' };
+  const items = state.cart.map((c) => state.products.find((p) => p.id === c.productId)).filter(Boolean);
+  const itemsSubtotal = items.reduce((s, p) => s + p.price, 0);
+  const partner = SHIPPING_PARTNERS.find((sp) => sp.id === deliveryMode) || SHIPPING_PARTNERS[0];
+  const shippingFee = calculateShippingFee(partner.id, area, items.length);
+  const totalAmount = itemsSubtotal + shippingFee;
+
+  const paymentLabels = {
+    escrow: 'Tạm giữ trung gian U2hand (VietQR Escrow)',
+    cod: 'Thanh toán khi nhận hàng (COD)',
+    direct: 'Thỏa thuận & Chuyển khoản trực tiếp'
   };
+
+  const order = {
+    id: 'U2H-' + Math.floor(100000 + Math.random() * 900000),
+    trackingCode: deliveryMode === 'pickup' ? 'MEET-' + Math.floor(1000 + Math.random() * 9000) : `${deliveryMode.toUpperCase()}-${Math.floor(10000 + Math.random() * 90000)}`,
+    createdAt: new Date().toLocaleString('vi-VN'),
+    buyerName: buyerName.trim(),
+    phone: phone.trim(),
+    deliveryMode: partner.id,
+    deliveryName: partner.name,
+    destination: destination.trim(),
+    paymentMethod,
+    paymentName: paymentLabels[paymentMethod] || paymentLabels.escrow,
+    note: note.trim(),
+    itemsSubtotal,
+    shippingFee,
+    totalAmount,
+    escrowState: paymentMethod === 'escrow' ? 'Đang tạm giữ an toàn (Bảo vệ 24h)' : 'Thanh toán khi nhận / gặp mặt',
+    stepIndex: 0,
+    disputeReason: '',
+    ratingGiven: 0,
+    items: items.map((i) => ({ id: i.id, title: i.title, price: i.price, seller: i.seller }))
+  };
+
   state.orders.unshift(order);
   state.cart = [];
   return { ok: true, order };
+}
+
+export function advanceOrderStep(state, orderId) {
+  const ord = state.orders.find((o) => o.id === orderId);
+  if (!ord) return { ok: false };
+  if (ord.stepIndex < 3) ord.stepIndex += 1;
+  if (ord.stepIndex === 3) {
+    ord.escrowState = 'Đã giải ngân cho người bán';
+  }
+  return { ok: true, order: ord };
+}
+
+export function openOrderDispute(state, orderId, reason) {
+  const ord = state.orders.find((o) => o.id === orderId);
+  if (!ord) return { ok: false };
+  ord.escrowState = 'Đang tạm khóa hoàn tiền (Khiếu nại)';
+  ord.disputeReason = (reason || 'Sản phẩm không đúng mô tả').trim();
+  return { ok: true, order: ord };
+}
+
+export function rateOrder(state, orderId, stars) {
+  const ord = state.orders.find((o) => o.id === orderId);
+  if (!ord) return { ok: false };
+  ord.ratingGiven = Number(stars) || 5;
+  ord.stepIndex = 3;
+  ord.escrowState = 'Hoàn tất & Đã đánh giá';
+  return { ok: true, order: ord };
 }
 
 export function recycleBottles(state, bottleCount, binName) {
@@ -182,9 +310,7 @@ export function redeemGreenReward(state, rewardId, targetProductId = null) {
   }
 
   state.greenPoints -= reward.cost;
-  if (!state.unlockedPerks.includes(rewardId)) {
-    state.unlockedPerks.push(rewardId);
-  }
+  if (!state.unlockedPerks.includes(rewardId)) state.unlockedPerks.push(rewardId);
   state.pointHistory.unshift({
     id: 'ph-' + Date.now(),
     time: new Date().toLocaleDateString('vi-VN'),
@@ -210,6 +336,9 @@ export function publishProduct(state, payload) {
     isBoosted: Boolean(payload.boostWithPoints && state.greenPoints >= 20),
     swapAccepted: Boolean(payload.swapAccepted),
     swapWant: (payload.swapWant || '').trim(),
+    shippable: payload.shippable !== false,
+    sold: false,
+    isMine: true,
     image: payload.image || './assets/products/textbooks.jpg',
     description: payload.description.trim(),
     postedAt: new Date().toISOString()
@@ -232,6 +361,13 @@ export function publishProduct(state, payload) {
   return { ok: true, item: newItem };
 }
 
+export function toggleProductSold(state, productId) {
+  const p = state.products.find((x) => x.id === productId);
+  if (!p) return false;
+  p.sold = !p.sold;
+  return p.sold;
+}
+
 export function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -247,6 +383,6 @@ export function saveState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore quota issues cleanly
+    // Ignore quota limits
   }
 }
