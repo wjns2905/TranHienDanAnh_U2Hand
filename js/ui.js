@@ -415,23 +415,31 @@ export function renderGreenView(state) {
 
   const rewardsEl = document.getElementById('green-rewards-list');
   if (rewardsEl) {
+    const rewardIcons = {
+      'rw-boost': '<polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/>',
+      'rw-badge': '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+      'rw-shop': '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+      'rw-gift': '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/>'
+    };
     rewardsEl.innerHTML = GREEN_REWARDS.map((r) => {
       const unlocked = state.unlockedPerks.includes(r.id) && r.id === 'rw-badge';
       return `
-        <div class="surface-card" style="padding:1rem;display:flex;flex-direction:column;gap:0.55rem;justify-content:space-between;">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
-              <strong style="font-size:0.94rem;">${escapeHtml(r.title)}</strong>
-              <span class="tag tag-eco mono-num">${r.cost} điểm</span>
+        <div class="surface-card" style="padding:1rem;display:flex;gap:0.85rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow-xs);">
+          <div style="display:flex;gap:0.8rem;align-items:center;min-width:0;">
+            <span class="promo-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${rewardIcons[r.id] || rewardIcons['rw-gift']}</svg>
+            </span>
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <strong style="font-size:0.92rem;">${escapeHtml(r.title)}</strong>
+                <span class="tag tag-eco mono-num">${r.cost}đ</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.15rem;">${escapeHtml(r.desc)}</div>
             </div>
-            <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(r.desc)}</p>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding-top:0.4rem;">
-            <span style="font-size:0.75rem;color:var(--text-muted);">${r.type === 'platform' ? 'Quyền lợi số trên U2hand' : 'Quà hiện vật Top 5 tháng'}</span>
-            <button type="button" class="btn ${unlocked ? 'btn-soft' : 'btn-primary'} btn-sm" data-action="redeem-reward" data-id="${r.id}" ${unlocked ? 'disabled' : ''}>
-              ${unlocked ? 'Đang sở hữu' : 'Đổi quyền lợi'}
-            </button>
-          </div>
+          <button type="button" class="btn ${unlocked ? 'btn-soft' : 'btn-primary'} btn-sm" data-action="redeem-reward" data-id="${r.id}" ${unlocked ? 'disabled' : ''}>
+            ${unlocked ? 'Đang có' : 'Đổi ngay'}
+          </button>
         </div>
       `;
     }).join('');
