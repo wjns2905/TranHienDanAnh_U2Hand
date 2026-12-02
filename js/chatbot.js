@@ -34,7 +34,7 @@ export function initChatbot({ getState, onNavigate, onOpenSell }) {
       return 'U2hand có 3 thùng thu gom chai nhựa tại ULIS: (1) Sân nhà A1, (2) Cổng KTX Ngoại ngữ, (3) Khu tự học Thư viện. Mỗi chai nhựa sạch được cộng +2 Điểm xanh!';
     }
     if (q.includes('điểm xanh') || q.includes('voucher') || q.includes('đổi điểm')) {
-      return `Bạn đang có ${state.greenPoints} Điểm xanh. Theo PA2, Điểm xanh KHÔNG giảm giá trực tiếp giao dịch để đảm bảo công bằng cho người bán, mà dùng để: Đẩy tin lên đầu (20đ), Mở huy hiệu Thành viên Xanh (35đ), Ưu tiên Shop 2hand (50đ) và đua Top 5 nhận quà canvas/bình nước!`;
+      return `Bạn đang có ${state.greenPoints} Điểm xanh. Điểm xanh dùng để đổi quyền lợi trên U2hand như: Đẩy tin lên đầu (20đ), Mở huy hiệu Thành viên Xanh (35đ), Ưu tiên Shop 2hand (50đ) và đua Top 5 nhận quà canvas/bình nước!`;
     }
     if (q.includes('200k') || q.includes('rẻ') || q.includes('dưới')) {
       const cheap = state.products.filter((p) => p.price <= 200000).slice(0, 3);

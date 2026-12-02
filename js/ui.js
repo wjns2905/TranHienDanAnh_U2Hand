@@ -7,9 +7,7 @@ import {
   GREEN_BINS,
   GREEN_REWARDS,
   LEADERBOARD,
-  MEETUP_SPOTS,
-  PROJECT_TIMELINE,
-  BUDGET_COMPARISON
+  MEETUP_SPOTS
 } from './data.js';
 import { formatVND, filterAndSortProducts } from './state.js';
 
@@ -243,30 +241,6 @@ export function renderShopsAndProjectView(state) {
           <span class="mono-num">${s.itemsCount} sản phẩm</span>
         </div>
       </div>
-    `).join('');
-  }
-
-  const timelineEl = document.getElementById('project-timeline-body');
-  if (timelineEl) {
-    timelineEl.innerHTML = PROJECT_TIMELINE.map((t) => `
-      <tr>
-        <td class="mono-num">${t.step}</td>
-        <td>${escapeHtml(t.task)}</td>
-        <td class="mono-num" style="white-space:nowrap;">${escapeHtml(t.time)}</td>
-        <td style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(t.units)}</td>
-      </tr>
-    `).join('');
-  }
-
-  const budgetEl = document.getElementById('budget-comparison-body');
-  if (budgetEl) {
-    budgetEl.innerHTML = BUDGET_COMPARISON.map((b) => `
-      <tr>
-        <td>${escapeHtml(b.item)}</td>
-        <td class="mono-num">${new Intl.NumberFormat('vi-VN').format(b.pa1)}đ</td>
-        <td class="mono-num" style="font-weight:600;color:var(--accent-text);">${new Intl.NumberFormat('vi-VN').format(b.pa2)}đ</td>
-        <td style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(b.note)}</td>
-      </tr>
     `).join('');
   }
 }

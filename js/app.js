@@ -429,17 +429,17 @@ function bindEvents() {
       owner: document.getElementById('shop-owner').value.trim(),
       specialty: document.getElementById('shop-spec').value.trim(),
       area: document.getElementById('shop-area').value.trim(),
-      status: 'Chờ duyệt thủ công (PA2)',
+      status: 'Đang chờ xét duyệt',
       priority: false,
       itemsCount: 0
     });
     saveState(state);
     e.target.reset();
     renderShopsAndProjectView(state);
-    showToast('Đã gửi hồ sơ đăng ký Shop 2hand! Ban quản trị sẽ duyệt thủ công.');
+    showToast('Đã gửi hồ sơ đăng ký Shop 2hand! Ban quản trị sẽ sớm phản hồi.');
   });
 
-  // Feedback Survey Form (Section 8 Communication Plan)
+  // Feedback Survey Form
   document.getElementById('survey-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     state.surveys.push({
@@ -451,7 +451,7 @@ function bindEvents() {
     state.pointHistory.unshift({
       id: 'ph-' + Date.now(),
       time: new Date().toLocaleDateString('vi-VN'),
-      action: 'Góp ý khảo sát trải nghiệm landing page U2hand',
+      action: 'Góp ý trải nghiệm U2hand',
       delta: +10
     });
     saveState(state);

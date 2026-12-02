@@ -95,10 +95,13 @@ try:
         assert after_pts == before_pts + 10, f"Expected +10 pts, got {before_pts} -> {after_pts}"
         page.screenshot(path=os.path.join(SHOT_DIR, "desktop_green.png"), full_page=False)
 
-        # Test Shops & Project Tab
+        # Test Shops & Support Tab (and verify NO internal system/budget/project info is leaked)
         page.locator('.nav-tabs .nav-tab[data-view="shops"]').click()
         page.wait_for_timeout(250)
-        assert page.locator("#project-timeline-body tr").count() == 9
+        assert page.locator("#shops-list .panel-box").count() >= 2
+        body_text = page.evaluate("() => document.body.innerText")
+        for forbidden in ["PA1", "PA2", "Nhóm 15", "tài liệu/", "GitHub Pages", "Dự toán", "Kế hoạch triển khai"]:
+            assert forbidden not in body_text, f"Forbidden internal text leaked on public UI: {forbidden}"
 
         # Test Chatbot U2Bot
         page.click("#chatbot-launcher")

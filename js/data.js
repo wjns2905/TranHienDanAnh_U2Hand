@@ -1,6 +1,5 @@
 /**
  * U2hand Marketplace & Green Exchange Data
- * Grounded in Nhóm 15 ULIS Proposal & PA2 Budget Specification
  */
 
 export const CATEGORIES = [
@@ -348,7 +347,7 @@ export const GREEN_REWARDS = [
     title: 'Quà Top Thành viên Xanh (Túi Canvas / Bình nước)',
     cost: 120,
     type: 'physical',
-    desc: 'Phần quà hiện vật giới hạn (Top 5 BXH tháng theo PA2 — không quy đổi giảm giá giao dịch).'
+    desc: 'Phần quà hiện vật dành tặng Top 5 Thành viên Xanh tích cực nhất hàng tháng.'
   }
 ];
 
@@ -381,29 +380,4 @@ export const INITIAL_SHOPS = [
     priority: true,
     itemsCount: 24
   }
-];
-
-export const PROJECT_TIMELINE = [
-  { step: 1, task: 'Lập đề xuất dự án U2hand – Chợ đồ cũ sinh viên', time: '15/10/2026', units: 'Nhóm 15 (Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh)' },
-  { step: 2, task: 'Hoàn thiện tờ trình, phiếu trình xin phê duyệt đề xuất dự án', time: '15/10 – 17/10/2026', units: 'Nhóm 15, Phòng Công tác sinh viên' },
-  { step: 3, task: 'Khảo sát nhu cầu mua bán, trao đổi đồ cũ và khả năng chi trả', time: '20/10 – 05/11/2026', units: 'Nhóm 15, Sinh viên, Đoàn TN – Hội SV ULIS' },
-  { step: 4, task: 'Xây dựng mô hình hoạt động, quy chế mua bán, chính sách giá & điểm xanh', time: '05/11 – 07/11/2026', units: 'Nhóm 15' },
-  { step: 5, task: 'Xây dựng nền tảng U2hand (đăng bán, tìm kiếm, liên hệ, đổi đồ chuyển trọ)', time: '08/11 – 12/11/2026', units: 'Nhóm 15' },
-  { step: 6, task: 'Truyền thông mạng xã hội thu hút sinh viên đăng bán & mua sản phẩm', time: '13/11/2026', units: 'Nhóm 15, ULIS TV, Fanpage ULIS, Bồ câu ULIS, TT CNTT-TT&HL' },
-  { step: 7, task: 'Thử nghiệm nền tảng, tiếp nhận phản hồi và điều chỉnh tính năng', time: '13/11 – 17/11/2026', units: 'Nhóm 15, Đoàn TN, Hội SV, Sinh viên thử nghiệm' },
-  { step: 8, task: 'Ra mắt U2hand, triển khai chương trình tích điểm xanh & phiên chợ', time: '20/11/2026', units: 'Nhóm 15, Phòng KHTC, Đoàn TN – Hội SV, CLB Truyền thông' },
-  { step: 9, task: 'Đánh giá kết quả ban đầu, tổng hợp phản hồi và đề xuất mở rộng', time: '21/11/2026', units: 'Nhóm 15, Phòng KHTC, Đoàn TN – Hội SV' }
-];
-
-export const BUDGET_COMPARISON = [
-  { item: 'Đề xuất, kế hoạch truyền thông, đề cương', pa1: 1500000, pa2: 1500000, note: 'Giữ nguyên theo bảng mẫu' },
-  { item: 'Khảo sát nhu cầu sinh viên', pa1: 1000000, pa2: 0, note: 'PA2 thưởng bằng Điểm xanh, không tốn quỹ voucher' },
-  { item: 'Mô hình hoạt động, quy chế & điều khoản miễn trừ', pa1: 1500000, pa2: 2000000, note: 'Bổ sung điều khoản miễn trừ trách nhiệm nền tảng' },
-  { item: 'Thẩm định và đánh giá', pa1: 3000000, pa2: 3000000, note: '2 chuyên gia thẩm định' },
-  { item: 'Phát triển nền tảng U2hand', pa1: 22900000, pa2: 16800000, note: 'Tối ưu giao diện, duyệt shop thủ công, quản trị 6 tháng' },
-  { item: 'Chương trình đổi chai nhựa – Điểm xanh', pa1: 4900000, pa2: 650000, note: 'Bỏ voucher 3tr, dùng thùng tái sử dụng + quà Top 5' },
-  { item: 'Truyền thông và quảng bá', pa1: 6100000, pa2: 2500000, note: 'Tối ưu ấn phẩm in ấn & kênh sinh viên' },
-  { item: 'Sự kiện ra mắt & Phiên chợ đồ cũ', pa1: 6000000, pa2: 3000000, note: 'Phiên chợ mini tận dụng không gian trường' },
-  { item: 'Mời chuyên gia & đại diện shop 2hand', pa1: 3000000, pa2: 1000000, note: '2 buổi góp ý thực tế' },
-  { item: 'Chi phí khác & Dự phòng 5%', pa1: 4070000, pa2: 2387500, note: 'Dự phòng theo tổng ngân sách' }
 ];
