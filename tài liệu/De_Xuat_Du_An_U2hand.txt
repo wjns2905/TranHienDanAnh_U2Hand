@@ -1,0 +1,206 @@
+﻿ĐỀ XUẤT Ý TƯỞNG
+1. Tên dự án: U2hand - Chợ đồ cũ sinh viên
+2. Địa điểm thực hiện dự án
+3. Các thông tin về đơn vị thực hiện
+4. Các thông tin liên quan đến yêu cầu hỗ trợ
+5. Các đơn vị liên quan
+6. Ý tưởng của dự án (Từ 1 tới 6: Đan Anh)
+* Tình trạng hiện tại và những vấn đề đặt ra là gì?
+* Những nguyên nhân chính nào dẫn đến vấn đề này? Nguyên nhân nào sẽ được dự án giải quyết và lý do tại sao lại chọn giải quyết nguyên nhân này?
+* Ý tưởng về dự án xuất phát từ đâu?
+* Mục tiêu những kết quả và sản phẩm chính của dự án là gì?
+* Những ai sẽ là người được hưởng lợi từ dự án?
+*  Các kết quả về sự thay đổi nào dự kiến sẽ đạt được khi thực hiện dự án?
+7. Kế hoạch triển khai: Ngọc Anh Trần, Mai Anh
+STT
+	Nội dung công việc
+	Thời gian
+	Đơn vị tham gia
+	1
+	Lập đề xuất dự án U2hand – Chợ đồ cũ sinh viên.
+	15/10/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh)
+	2
+	Hoàn thiện tờ trình, phiếu trình xin phê duyệt đề xuất dự án.
+	15/10/2026 - 17/10/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh), Phòng Công tác sinh viên 
+	3
+	Khảo sát nhu cầu mua bán, trao đổi đồ cũ và khả năng chi trả của sinh viên.
+	20/10/2026 - 5/11/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh), sinh viên, Đoàn Thanh niên – Hội Sinh viên ULIS 
+	4
+	Xây dựng mô hình hoạt động, quy định mua bán, chính sách giá và chương trình tích điểm.
+	5/11/2026 - 7/11/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh)
+	5
+	Xây dựng nền tảng U2hand với các tính năng đăng bán, tìm kiếm, liên hệ người bán và trao đổi đồ khi chuyển trọ.
+	8/11/2026 - 12/11/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh)
+	6
+	Triển khai truyền thông trên các nền tảng mạng xã hội, thu hút sinh viên tham gia đăng bán và mua sản phẩm.
+	13/11/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh), Đoàn Thanh niên, Hội sinh viên ULIS, ULIS TV, Fanpage ULIS, Bồ câu ULIS, TT CNTT-TT&HL
+
+
+	7
+	Thử nghiệm nền tảng, tiếp nhận phản hồi và điều chỉnh các tính năng.
+	13/11/2026 - 17/11/2026 
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh), Đoàn Thanh niên, Hội sinh viên ULIS, ULIS TV, Fanpage ULIS, Bồ câu ULIS, TT CNTT-TT&HL, sinh viên tham gia thử nghiệm
+	8
+	Ra mắt U2hand, triển khai chương trình tích điểm và khuyến khích mua bán, trao đổi đồ cũ.
+	20/11/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh), phòng Kế hoạch Tài chính, Đoàn Thanh niên, Hội sinh viên ULIS, ULIS TV, Fanpage ULIS, Bồ câu ULIS, TT CNTT-TT&HL
+	9
+	Đánh giá kết quả ban đầu, tổng hợp phản hồi và đề xuất hướng phát triển dự án.
+	21/11/2026
+	Nhóm 15 ( Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh), phòng Kế hoạch Tài chính, Đoàn Thanh niên, Hội sinh viên ULIS, ULIS TV, Fanpage ULIS, Bồ câu ULIS
+
+
+	8. Kế hoạch truyền thông: Kiều Anh, Minh Anh
+
+
+STT
+	Nội dung công việc
+	Thời gian
+	Đơn vị tham gia
+	1
+	Xây dựng bảng khảo sát về nhu cầu mua bán, trao đổi đồ cũ và thói quen sử dụng các nền tảng trực tuyến của sinh viên. 
+	Tuần 1–2 
+	Nhóm thực hiện dự án
+	2
+	Chia sẻ khảo sát trên Facebook, các nhóm lớp và cộng đồng sinh viên; lồng ghép phần giới thiệu ngắn về dự án U2hand trong bảng khảo sát. 
+	Tuần 2 
+	Nhóm thực hiện dự án
+	3
+	Tổng hợp, phân tích kết quả khảo sát để xác định nhu cầu, khó khăn và mong muốn của sinh viên đối với việc mua bán, trao đổi đồ cũ.  
+	Tuần 3
+	Nhóm thực hiện dự án
+	4
+	Xây dựng thông điệp và nội dung giới thiệu U2hand dựa trên kết quả khảo sát, tập trung vào những vấn đề thực tế của sinh viên. 
+	Tuần 3-4
+	Nhóm thực hiện dự án
+	5
+	Chia sẻ đường dẫn hoặc mã QR landing page đến các nhóm sinh viên, đồng thời thu thập ý kiến từ người trải nghiệm. 
+	Tuần 5-6
+	Nhóm thực hiện dự án
+	6
+	Tổng hợp phản hồi và đề xuất điều chỉnh nội dung, giao diện landing page trước khi hoàn thiện sản phẩm cuối kỳ. 
+	Tuần 6
+	Nhóm thực hiện dự án
+	7
+	
+
+	
+
+	
+
+	8
+	
+
+	
+
+	
+
+	
+
+9. Dự trù kinh phí: Ngọc Anh, Trần Anh
+
+
+
+
+
+
+STT
+	Công việc
+	Thời gian
+	Hình thức
+	1
+	Họp chốt ý tưởng
+	16/10/2026
+	Google meet
+	2
+	Phân công nhiệm vụ, làm nội dung
+	20/10/2026
+	Zalo
+	3
+	Check nội dung lần 1
+	1/11/2026
+	Google meet
+	4
+	Check nội dung lần 2
+	10/11/2026
+	Google meet
+	5
+	Chốt final
+	15/11/2026
+	Google meet
+	6
+	Nộp bài
+	15-20/11/2026
+	
+
+	
+
+Bảng sheet demo Dự trù kinh phí
+Thời gian: Trong 6 tuần triển khai dự án
+Kênh đăng tải: Các hội nhóm sinh viên trên Facebook; kênh Facebook, Tik Tok của U2hand
+STT
+	Thời gian đăng bài 
+	Chủ đề
+	Tên bài đăng
+	Nội dung
+	Người phụ trách
+	1
+	16/10/2026
+	Khảo sát người dùng
+	Mua bán đồ cũ và lối sống xanh: Góc nhìn của sinh viên
+	Chia sẻ form khảo sát nhằm tìm hiểu thực trạng và nhu cầu mua bán, trao đổi đồ cũ, khả năng chi trả và mức độ quan tâm của sinh viên
+	UNI
+	2
+	23/10/2026
+	Giới thiệu dự án
+	U2hand - Chợ đồ cũ dành cho sinh viên
+	Giới thiệu dự án, mục tiêu, lợi ích và ý nghĩa mà U2hand mang lại cho cộng đồng sinh viên
+	UNI
+	3
+	30/10/2026
+	Giới thiệu tính năng
+	Khám phá U2hand - Mua bán đồ cũ dễ dàng
+	Giới thiệu các tính năng mua bán, tìm kiếm sản phẩm và cách thức liên hệ trên website
+	UNI
+	4
+	2/11/2026
+	Giới thiệu hoạt động xanh
+	Hoạt động đổi chai nhựa tích điểm xanh cùng U2hand
+	Giới thiệu chương trình đổi chai nhựa để tích luỹ điểm và sử dụng điểm để nhận các ưu đãi trên website
+	UNI
+	5
+	6/11/2026
+	Hướng dẫn sử dụng 
+	Cách sử dụng website U2hand
+	Đăng tải hình ảnh và video hướng dẫn cách đăng bán, tìm sản phẩm và tích điểm 
+	UNI
+	6
+	11/11/2026
+	Ra mắt chính thức
+	Chính thức ra mắt U2hand: Săn deal hời - Tích điểm ngay
+	Công bố website chính thức, thông báo nền tảng đã đi vào hoạt động và sẵn sàng chào đón người dùng
+	UNI
+	7
+	16/11/2026
+	Kêu gọi trải nghiệm
+	U2hand đang chờ bạn khám phá
+	Kêu gọi sinh viên trải nghiệm website, thử các tính năng giao dịch, đăng bán, tích và trao đổi điểm
+	UNI
+	8
+	19/11/2026
+	Tương tác với cộng đồng
+	Bạn đang cần món đồ gì trên U2hand ?
+	Đăng bài tương tác để thu thập nhu cầu mua sắm, các sản phẩm được quan tâm và phản hồi từ người dùng trong quá trình thử nghiệm
+	UNI
+	9 
+	25/11/2026
+	Nhìn lại hành trình 
+	Chặng đường đầu tiên của U2hand: Hành trình nhỏ - Giá trị xanh
+	Nhìn lại những cột mốc đầu tiên sau khi ra mắt website, gửi lời cảm ơn đến những sinh viên đã ủng hộ và khẳng định sẽ tiếp tục đồng hành và phát triển thêm nhiều tính năng trong thời gian tới
+	UNI

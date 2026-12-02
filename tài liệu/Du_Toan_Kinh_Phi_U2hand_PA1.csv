@@ -1,0 +1,38 @@
+"9. DỰ TOÁN CHI PHÍ – PHƯƠNG ÁN 1 (ĐẦY ĐỦ, CÓ VOUCHER) – DỰ ÁN U2HAND",,,,,,
+"Đơn vị tiền: VNĐ. Chữ xanh dương là ô nhập (số lượng, đơn giá, tỷ lệ dự phòng); các ô còn lại tự tính.",,,,,,
+,Tỷ lệ dự phòng (% ngân sách),5%,,,,
+,,,,,,
+STT,Nội dung,Số lượng,Đơn vị,Đơn giá (VNĐ),Thành tiền (VNĐ),Tổng (VNĐ)
+1,Xây dựng đề xuất dự án,1,gói,"500,000","500,000","500,000"
+2,Xây dựng kế hoạch truyền thông,1,gói,"500,000","500,000","500,000"
+3,Xây dựng đề cương chi tiết,1,gói,"500,000","500,000","500,000"
+4,Khảo sát nhu cầu sinh viên,,,,,"1,000,000"
+,"- Thiết kế bảng khảo sát, tổng hợp và phân tích kết quả",1,gói,"500,000","500,000",
+,- Quà tri ân người tham gia khảo sát (voucher),10,phần,"50,000","500,000",
+5,"Xây dựng mô hình hoạt động, quy chế mua bán, chính sách giá (gồm ưu đãi cho shop 2hand) và chương trình tích điểm",1,gói,"1,500,000","1,500,000","1,500,000"
+6,Thẩm định và đánh giá,2,người,"1,500,000","3,000,000","3,000,000"
+7,Phát triển nền tảng U2hand,,,,,"22,900,000"
+,- Tên miền .vn chuyên nghiệp,1,năm,"400,000","400,000",
+,- Hosting sinh viên,1,năm,"1,500,000","1,500,000",
+,- Thiết kế giao diện,1,gói,"3,000,000","3,000,000",
+,"- Phát triển chức năng cơ bản (đăng bán, tìm kiếm, liên hệ người bán, trao đổi đồ khi chuyển trọ)",1,gói,"5,000,000","5,000,000",
+,- Phát triển chức năng tích điểm và đổi chai nhựa lấy ưu đãi,1,gói,"3,000,000","3,000,000",
+,"- Cổng đăng ký, phân quyền cho shop 2hand",1,gói,"2,000,000","2,000,000",
+,- Quản trị website,1,năm,"8,000,000","8,000,000",
+8,Chương trình đổi chai nhựa – tích điểm,,,,,"4,900,000"
+,- Thùng thu gom chai nhựa có nhận diện U2hand (đặt trong khuôn viên trường),3,thùng,"500,000","1,500,000",
+,"- Vận chuyển, bàn giao chai nhựa cho đơn vị thu gom/tái chế",4,lượt,"100,000","400,000",
+,- Quỹ ưu đãi ban đầu (voucher giảm giá đổi từ điểm),1,gói,"3,000,000","3,000,000",
+9,Truyền thông và quảng bá,,,,,"6,100,000"
+,"- Poster, tờ rơi",100,bản,"5,000","500,000",
+,"- Standee, banner tại điểm thu gom và booth",2,cái,"300,000","600,000",
+,"- Quảng bá trên mạng xã hội (Facebook, Instagram, TikTok)",1,tháng,"5,000,000","5,000,000",
+10,Sự kiện ra mắt U2hand và phiên chợ đồ cũ (tuần 6),1,gói,"6,000,000","6,000,000","6,000,000"
+11,"Mời chuyên gia, đại diện shop 2hand góp ý, tư vấn",3,buổi,"1,000,000","3,000,000","3,000,000"
+12,Chi phí khác,,,,,"4,070,000"
+,"- Đồ dùng, văn phòng phẩm",1,gói,"1,000,000","1,000,000",
+,"- Đi lại, liên hệ shop 2hand và đơn vị tái chế",1,gói,"500,000","500,000",
+,- Dự phòng,5%,% ngân sách,"51,400,000","2,570,000",
+TỔNG TIỀN,,,,,,"53,970,000 VNĐ"
+,,,,,,
+Ghi chú: Tổng chỉ cộng cột “Tổng” (dòng đơn và dòng nhóm in đậm); cột “Thành tiền” của các dòng con chỉ để đối chiếu. Xem thêm sheet “Ghi chú”.,,,,,,

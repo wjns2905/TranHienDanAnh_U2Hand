@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U2hand — Chợ đồ cũ sinh viên &amp; Đổi chai nhựa tích Điểm xanh</title>
+  <meta name="description" content="U2hand: Nền tảng mua bán, trao đổi đồ cũ khi chuyển trọ dành cho sinh viên ULIS, tích hợp đổi chai nhựa lấy Điểm xanh trên nền tảng.">
+  <link rel="icon" type="image/png" href="./assets/brand/logo-u2hand.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#market" class="brand-link" data-view="market">
+        <img src="./assets/brand/logo-u2hand.png" alt="Logo U2hand" class="brand-logo">
+        <span>U2hand</span>
+        <span class="brand-tag">ULIS Green</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab is-active" data-view="market">Chợ đồ cũ</button>
+        <button type="button" class="nav-tab" data-view="swap">Chuyển trọ &amp; Đổi đồ</button>
+        <button type="button" class="nav-tab" data-view="green">Điểm xanh</button>
+        <button type="button" class="nav-tab" data-view="shops">Shop 2hand &amp; Dự án</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="points-pill" id="open-points-btn" title="Ví Điểm xanh của bạn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          <span class="mono-num" id="header-green-points">65 điểm</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="open-sell-btn">
+          + Đăng bán
+        </button>
+
+        <button type="button" class="btn-icon" id="open-wish-btn" aria-label="Danh sách yêu thích">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="count-badge" id="wish-count">2</span>
+        </button>
+
+        <button type="button" class="btn-icon" id="open-cart-btn" aria-label="Giỏ hẹn mua">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="count-badge" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="btn-icon" id="theme-toggle" aria-label="Đổi giao diện Sáng/Tối">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" aria-label="Điều hướng di động">
+      <button type="button" class="nav-tab is-active" data-view="market">Chợ đồ cũ</button>
+      <button type="button" class="nav-tab" data-view="swap">Chuyển trọ &amp; Đổi đồ</button>
+      <button type="button" class="nav-tab" data-view="green">Điểm xanh</button>
+      <button type="button" class="nav-tab" data-view="shops">Shop 2hand &amp; Dự án</button>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Chợ đồ cũ sinh viên ULIS · Nhóm 15</div>
+        <h1 class="hero-title">Mua bán đồ cũ gọn nhẹ, đổi đồ chuyển trọ &amp; tích Điểm xanh.</h1>
+        <p class="hero-sub">
+          Nền tảng kết nối trực tiếp sinh viên quanh khu vực ULIS — Xuân Thủy. Hai bên tự thỏa thuận giá và giao nhận an toàn tại trường; đổi chai nhựa tại 3 điểm thu gom để lấy quyền lợi đẩy tin &amp; huy hiệu xanh.
+        </p>
+
+        <form class="search-bar" id="hero-search-form">
+          <div class="search-input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="hero-search-input" placeholder="Tìm giáo trình IELTS, đèn bàn, nồi cơm, xe đạp..." aria-label="Tìm kiếm sản phẩm">
+          </div>
+          <select id="hero-area-select" class="search-select" aria-label="Chọn khu vực"></select>
+          <button type="submit" class="btn btn-primary">Tìm đồ ngay</button>
+          <button type="button" class="btn btn-secondary" id="hero-sell-btn">Đăng bán đồ</button>
+        </form>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-value mono-num" id="metric-listings">12</div>
+          <div class="metric-label">Tin đồ cũ đang mở</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value mono-num" id="metric-bottles">490</div>
+          <div class="metric-label">Chai nhựa đã quy đổi</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value mono-num">3 điểm</div>
+          <div class="metric-label">Thùng thu gom tại ULIS</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value mono-num">0%</div>
+          <div class="metric-label">Phí trung gian giao dịch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <!-- VIEW 1: MARKETPLACE -->
+    <section id="view-market" class="view-section is-active">
+      <div class="toolbar">
+        <div class="category-strip" id="category-strip" role="tablist" aria-label="Danh mục sản phẩm"></div>
+        <div class="filter-row">
+          <div class="filter-controls">
+            <select id="filter-price" class="filter-select" aria-label="Khoảng giá tối đa">
+              <option value="all">Mọi mức giá</option>
+              <option value="100000">Dưới 100.000đ</option>
+              <option value="200000">Dưới 200.000đ</option>
+              <option value="500000">Dưới 500.000đ</option>
+            </select>
+            <select id="filter-sort" class="filter-select" aria-label="Sắp xếp">
+              <option value="featured">Nổi bật (Ưu tiên Điểm xanh)</option>
+              <option value="newest">Mới đăng nhất</option>
+              <option value="price_asc">Giá: Thấp → Cao</option>
+              <option value="price_desc">Giá: Cao → Thấp</option>
+            </select>
+            <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.84rem;padding:0.35rem 0.65rem;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bg-surface);cursor:pointer;">
+              <input type="checkbox" id="filter-swap-only">
+              <span>Chỉ hiện tin nhận đổi đồ</span>
+            </label>
+          </div>
+          <div class="results-meta" id="results-count">Đang tải...</div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- VIEW 2: MOVING-OUT SWAP -->
+    <section id="view-swap" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Trao đổi đồ khi chuyển trọ</h2>
+          <p class="section-desc">Ghép cặp trao đổi 1-1 đồ dùng phòng trọ giữa sinh viên sắp chuyển đi và sinh viên mới đến — tiết kiệm tối đa, không phát sinh rác thải.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-box">
+          <h3>Đăng tin đổi đồ chuyển trọ</h3>
+          <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-secondary);">Cho biết món bạn đang có và món bạn cần cho phòng trọ mới.</p>
+          <form id="swap-form" style="display:flex;flex-direction:column;gap:0.8rem;">
+            <div class="field">
+              <label for="swap-owner">Tên &amp; lớp/ký túc xá</label>
+              <input id="swap-owner" class="input" required placeholder="VD: Mai Anh (KTX B2)">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div class="field">
+                <label for="swap-area">Khu vực trọ</label>
+                <select id="swap-area" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="swap-date">Ngày dự kiến chuyển</label>
+                <input id="swap-date" type="date" class="input" required value="2026-12-12">
+              </div>
+            </div>
+            <div class="field">
+              <label for="swap-have">Đồ bạn hiện có</label>
+              <input id="swap-have" class="input" required placeholder="VD: Quạt đứng Senko + Kệ để giày">
+            </div>
+            <div class="field">
+              <label for="swap-want">Muốn đổi lấy</label>
+              <input id="swap-want" class="input" required placeholder="VD: Nồi cơm điện mini hoặc bàn gấp">
+            </div>
+            <div class="field">
+              <label for="swap-note">Ghi chú giao nhận</label>
+              <textarea id="swap-note" class="textarea" placeholder="VD: Có thể hẹn đổi tại sảnh A1 hoặc cổng KTX..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Đăng tin đổi đồ ngay</button>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1rem;" id="swap-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GREEN POINTS & BOTTLE EXCHANGE -->
+    <section id="view-green" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Đổi chai nhựa — Tích Điểm xanh U2hand</h2>
+          <p class="section-desc">Cơ chế theo Phương án 2: Điểm xanh chỉ đổi quyền lợi hiển thị trên nền tảng và quà Top 5, không can thiệp giá giao dịch giữa hai sinh viên.</p>
+        </div>
+      </div>
+
+      <div class="three-col" style="margin-bottom:var(--space-6);">
+        <div class="panel-box">
+          <div style="font-size:0.82rem;color:var(--text-muted);">Số dư ví Điểm xanh</div>
+          <div class="mono-num" style="font-size:2rem;font-weight:700;color:var(--accent-text);margin:0.25rem 0;" id="green-points-balance">65</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);" id="green-badge-status">Đã kích hoạt Thành viên Xanh</div>
+        </div>
+        <div class="panel-box">
+          <div style="font-size:0.82rem;color:var(--text-muted);">Chai nhựa bạn đã đóng góp</div>
+          <div class="mono-num" style="font-size:2rem;font-weight:700;margin:0.25rem 0;"><span id="green-bottles-count">32</span> chai</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);">Quy đổi chuẩn: 1 chai nhựa sạch = +2 Điểm xanh</div>
+        </div>
+        <div class="panel-box">
+          <h3>Check-in Đổi chai nhựa</h3>
+          <form id="recycle-form" style="display:flex;flex-direction:column;gap:0.65rem;">
+            <select id="bin-select" class="select" aria-label="Chọn điểm thu gom"></select>
+            <div style="display:flex;gap:0.5rem;">
+              <input id="bottle-count" type="number" min="1" max="50" value="5" class="input" aria-label="Số chai nhựa">
+              <button type="submit" class="btn btn-primary">Gửi chai (+điểm)</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-display);margin:0 0 0.75rem;">3 Điểm đặt thùng thu gom tại khuôn viên ULIS</h3>
+      <div class="three-col" id="green-bins-list" style="margin-bottom:var(--space-8);"></div>
+
+      <h3 style="font-family:var(--font-display);margin:0 0 0.75rem;">Đổi quyền lợi trên nền tảng (Không đụng tới giá giao dịch)</h3>
+      <div class="two-col" id="green-rewards-list" style="margin-bottom:var(--space-8);"></div>
+
+      <div class="two-col">
+        <div class="panel-box">
+          <h3>Bảng xếp hạng Top Thành viên Xanh</h3>
+          <p style="margin:0 0 1rem;font-size:0.84rem;color:var(--text-secondary);">Top 5 thành viên tích cực nhất nhận quà hiện vật (túi canvas / bình nước — có trần ngân sách PA2).</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Sinh viên</th>
+                  <th>Chai nhựa</th>
+                  <th>Điểm xanh</th>
+                  <th>Danh hiệu</th>
+                </tr>
+              </thead>
+              <tbody id="green-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Lịch sử Điểm xanh gần đây</h3>
+          <div id="green-history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SHOP 2HAND PORTAL & PROJECT TRANSPARENCY -->
+    <section id="view-shops" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Cổng Shop 2hand &amp; Hồ sơ Dự án U2hand</h2>
+          <p class="section-desc">Kết nối đối tác Shop 2hand sinh viên (duyệt thủ công theo PA2) cùng toàn bộ lộ trình 6 tuần và bảng đối chiếu ngân sách.</p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:var(--space-8);">
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <h3 style="margin:0;font-family:var(--font-display);">Shop 2hand Đối tác đang hoạt động</h3>
+          <div id="shops-list" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Đăng ký tham gia Cổng Shop 2hand</h3>
+          <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-secondary);">Dành cho các shop đồ cũ sinh viên quanh Cầu Giấy. Hồ sơ được ban quản trị duyệt thủ công để đảm bảo chất lượng.</p>
+          <form id="shop-register-form" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="field">
+              <label for="shop-name">Tên Shop 2hand</label>
+              <input id="shop-name" class="input" required placeholder="VD: Tủ Đồ Sinh Viên Cầu Giấy">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div class="field">
+                <label for="shop-owner">Người đại diện</label>
+                <input id="shop-owner" class="input" required placeholder="VD: Nguyễn Lan Anh">
+              </div>
+              <div class="field">
+                <label for="shop-area">Khu vực</label>
+                <input id="shop-area" class="input" required placeholder="VD: Xuân Thủy">
+              </div>
+            </div>
+            <div class="field">
+              <label for="shop-spec">Ngành hàng chuyên doanh</label>
+              <input id="shop-spec" class="input" required placeholder="VD: Giáo trình ngoại ngữ, áo blazer, đồ decor trọ">
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi hồ sơ duyệt thủ công</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel-box" style="margin-bottom:var(--space-8);">
+        <h3>Kế hoạch triển khai Dự án U2hand — Nhóm 15 ULIS</h3>
+        <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-secondary);">Thành viên: Đan Anh, Ngọc Anh, Mai Anh, Kiều Anh, Minh Anh, Trần Anh · Phối hợp Đoàn TN – Hội SV ULIS, ULIS TV, Bồ câu ULIS.</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Nội dung công việc</th>
+                <th>Thời gian</th>
+                <th>Đơn vị tham gia</th>
+              </tr>
+            </thead>
+            <tbody id="project-timeline-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-box" style="margin-bottom:var(--space-8);">
+        <h3>Đối chiếu Dự toán Ngân sách: PA1 Đầy đủ (53.970.000đ) vs PA2 Tiết kiệm (32.837.500đ)</h3>
+        <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-secondary);">Phương án 2 tiết kiệm ~39,1% bằng cách bỏ voucher giảm giá trực tiếp, chuyển sang Điểm xanh quyền lợi số và bổ sung điều khoản miễn trừ trách nhiệm.</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hạng mục</th>
+                <th>PA1 – Đầy đủ</th>
+                <th>PA2 – Tiết kiệm</th>
+                <th>Thay đổi &amp; Lý do</th>
+              </tr>
+            </thead>
+            <tbody id="budget-comparison-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-box" style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
+          <canvas id="u2hand-qr-canvas" width="144" height="144" style="border:1px solid var(--border-subtle);border-radius:10px;background:#ffffff;flex-shrink:0;"></canvas>
+          <div style="flex:1;min-width:200px;">
+            <span class="badge badge-green" style="margin-bottom:0.45rem;">Truyền thông Tuần 5–6</span>
+            <h3 style="margin:0 0 0.35rem;">Mã QR Chia sẻ Landing Page</h3>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Quét mã QR để chia sẻ nhanh nền tảng U2hand tới các hội nhóm sinh viên ULIS trên Facebook &amp; TikTok.</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Khảo sát &amp; Góp ý trải nghiệm (+10 Điểm xanh)</h3>
+          <form id="survey-form" style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div class="field">
+              <label for="survey-rating">Mức độ hài lòng về giao diện &amp; tính năng</label>
+              <select id="survey-rating" class="select">
+                <option value="5">5/5 — Rất dễ thao tác, đúng nhu cầu sinh viên</option>
+                <option value="4">4/5 — Tốt, có thể bổ sung thêm tin đăng</option>
+                <option value="3">3/5 — Bình thường</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="survey-comment">Góp ý của bạn</label>
+              <input id="survey-comment" class="input" required placeholder="Bạn muốn U2hand cải thiện tính năng gì?">
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi góp ý nhận +10 Điểm xanh</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.5rem;">
+          <img src="./assets/brand/logo-u2hand.png" alt="Logo U2hand" style="width:28px;height:28px;border-radius:7px;background:#fff;">
+          <strong style="font-family:var(--font-display);font-size:1rem;color:var(--text-primary);">U2hand — Chợ đồ cũ sinh viên</strong>
+        </div>
+        <p style="margin:0;max-width:44ch;">Dự án cộng đồng Nhóm 15 ULIS. Thúc đẩy tái sử dụng đồ dùng sinh viên, hỗ trợ đổi đồ chuyển trọ và thu gom chai nhựa tái chế.</p>
+      </div>
+      <div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">Điều khoản &amp; An toàn</strong>
+        <p style="margin:0;">U2hand là nền tảng kết nối trung gian. Hai bên tự thỏa thuận giá và kiểm tra hàng trực tiếp tại điểm công cộng trong khuôn viên trường.</p>
+      </div>
+      <div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">Tài liệu &amp; Triển khai</strong>
+        <p style="margin:0;">Sẵn sàng host miễn phí trên GitHub Pages. Bộ tài liệu gốc được lưu tại thư mục <code>tài liệu/</code>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
+        <strong id="detail-modal-title" style="font-family:var(--font-display);">Chi tiết sản phẩm</strong>
+        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+      </div>
+      <div id="detail-modal-body" style="padding:1.25rem;"></div>
+    </div>
+  </div>
+
+  <!-- Sell Item Modal -->
+  <div class="modal" id="sell-modal" role="dialog" aria-modal="true" aria-labelledby="sell-modal-title">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
+        <strong id="sell-modal-title" style="font-family:var(--font-display);">Đăng bán / Chia sẻ đồ cũ</strong>
+        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+      </div>
+      <form id="sell-form" style="padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;">
+        <div class="field">
+          <label for="sell-title">Tên món đồ</label>
+          <input id="sell-title" class="input" required placeholder="VD: Quạt hộp Vinawind còn mới 95%">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="field">
+            <label for="sell-category">Danh mục</label>
+            <select id="sell-category" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="sell-area">Khu vực giao nhận</label>
+            <select id="sell-area" class="select"></select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;">
+          <div class="field">
+            <label for="sell-price">Giá bán (VNĐ, 0 = Tặng)</label>
+            <input id="sell-price" type="number" min="0" step="1000" class="input" required value="120000">
+          </div>
+          <div class="field">
+            <label for="sell-original-price">Giá mua mới (tham khảo)</label>
+            <input id="sell-original-price" type="number" min="0" step="1000" class="input" value="280000">
+          </div>
+          <div class="field">
+            <label for="sell-condition">Độ mới (%)</label>
+            <input id="sell-condition" type="number" min="50" max="100" class="input" required value="92">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="field">
+            <label for="sell-seller">Tên sinh viên / Người bán</label>
+            <input id="sell-seller" class="input" required placeholder="VD: Mai Anh (ULIS)">
+          </div>
+          <div class="field">
+            <label for="sell-image-preset">Ảnh mẫu nhanh (hoặc tải ảnh bên dưới)</label>
+            <select id="sell-image-preset" class="select">
+              <option value="./assets/products/textbooks.jpg">Sách &amp; Giáo trình</option>
+              <option value="./assets/products/desk-lamp.jpg">Đèn bàn học</option>
+              <option value="./assets/products/rice-cooker.jpg">Nồi cơm mini</option>
+              <option value="./assets/products/study-desk.jpg">Bàn học gỗ</option>
+              <option value="./assets/products/headphones.jpg">Tai nghe Bluetooth</option>
+              <option value="./assets/products/backpack.jpg">Balo sinh viên</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sell-file">Hoặc tải ảnh thực tế từ máy</label>
+          <input id="sell-file" type="file" accept="image/*" class="input">
+        </div>
+        <div class="field">
+          <label for="sell-desc">Mô tả tình trạng thực tế</label>
+          <textarea id="sell-desc" class="textarea" required placeholder="Mô tả rõ tình trạng, phụ kiện đi kèm và thời gian có thể hẹn xem đồ tại trường..."></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;padding:0.75rem;background:var(--bg-subtle);border-radius:var(--radius-sm);">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;cursor:pointer;">
+            <input type="checkbox" id="sell-swap">
+            <span>Nhận trao đổi đồ khi chuyển trọ</span>
+          </label>
+          <input id="sell-swap-want" class="input" placeholder="Nếu nhận đổi, bạn muốn đổi lấy món gì? (VD: Bàn gấp, ấm siêu tốc)">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.86rem;cursor:pointer;color:var(--accent-text);font-weight:600;">
+            <input type="checkbox" id="sell-boost">
+            <span>Dùng 20 Điểm xanh để Đẩy tin lên đầu danh sách ngay</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Đăng tin lên Chợ U2hand</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart & Safe Meetup Drawer -->
+  <aside class="drawer" id="cart-drawer" aria-label="Giỏ hẹn mua và yêu thích">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
+      <strong style="font-family:var(--font-display);">Giao dịch của bạn</strong>
+      <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+    </div>
+    <div style="display:flex;gap:0.4rem;padding:0.75rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
+      <button type="button" class="btn btn-primary btn-sm" data-drawer-tab="cart">Giỏ hẹn mua</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-drawer-tab="wishlist">Đã lưu</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-drawer-tab="orders">Lịch hẹn</button>
+    </div>
+    <div id="drawer-body" style="flex:1;overflow-y:auto;padding:1.25rem;"></div>
+  </aside>
+
+  <!-- Chatbot Launcher & Panel (Mascot generated by Subagent) -->
+  <button type="button" class="chatbot-launcher" id="chatbot-launcher" aria-expanded="false" aria-controls="chatbot-panel">
+    <img src="./assets/brand/mascot-u2bot.png" alt="Mascot U2Bot" class="chatbot-avatar">
+    <span style="font-size:0.86rem;font-weight:600;">Hỏi U2Bot</span>
+  </button>
+
+  <section class="chatbot-panel" id="chatbot-panel" aria-label="Trợ lý U2Bot">
+    <div class="chat-header">
+      <div style="display:flex;align-items:center;gap:0.55rem;">
+        <img src="./assets/brand/mascot-u2bot.png" alt="U2Bot" class="chatbot-avatar" style="width:32px;height:32px;">
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">U2Bot — Trợ lý Xanh</div>
+          <div style="font-size:0.72rem;color:var(--accent-text);">Hỗ trợ tìm đồ &amp; Điểm xanh ULIS</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="chatbot-close" aria-label="Đóng chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatbot-messages"></div>
+    <div class="chat-quick-replies" id="chatbot-chips"></div>
+    <form class="chat-form" id="chatbot-form">
+      <input type="text" id="chatbot-input" class="input" placeholder="Nhập câu hỏi cho U2Bot..." style="padding:0.45rem 0.7rem;">
+      <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+    </form>
+  </section>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
