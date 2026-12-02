@@ -54,7 +54,7 @@ try:
         assert page.locator("#product-grid .product-card").count() == 12
 
         # Open detail modal + negotiation chat + add to cart
-        page.locator("#product-grid .product-card").first.locator('button[data-action="open-detail"]').click()
+        page.locator("#product-grid .product-card").first.locator('h3[data-action="open-detail"]').click()
         page.wait_for_timeout(250)
         page.locator("#detail-modal [data-quick-offer]").first.click()
         page.wait_for_timeout(200)

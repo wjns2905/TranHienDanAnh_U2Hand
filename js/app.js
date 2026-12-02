@@ -426,8 +426,7 @@ function bindEvents() {
   document.getElementById('open-sell-btn')?.addEventListener('click', openSellModal);
   document.getElementById('hero-sell-btn')?.addEventListener('click', openSellModal);
   document.getElementById('hero-explore-btn')?.addEventListener('click', () => {
-    switchView('market');
-    document.getElementById('market-workspace')?.scrollIntoView({ behavior: 'smooth' });
+    switchView('orders');
   });
 
   document.getElementById('open-compare-btn')?.addEventListener('click', openCompareModal);

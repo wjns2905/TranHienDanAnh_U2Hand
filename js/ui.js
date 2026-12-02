@@ -122,22 +122,14 @@ export function renderMarketGrid(state) {
           </button>
         </div>
         <div class="card-body">
-          <div class="card-meta-line">
-            <span>Mới ${item.conditionPct}%</span>
-            <span>${escapeHtml(item.area)}</span>
-          </div>
           <h3 class="card-title" data-action="open-detail" data-id="${item.id}">${escapeHtml(item.title)}</h3>
           <div class="card-price-row">
             <span class="card-price">${formatVND(item.price)}</span>
             ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
             ${discountPct > 0 ? `<span class="tag tag-neutral">-${discountPct}%</span>` : ''}
           </div>
-          <div class="card-ship-line">
-            <span>${item.shippable ? 'Hẹn ULIS 0đ · Ship từ 15k' : 'Hẹn kiểm tra trực tiếp 0đ'}</span>
-            ${item.swapAccepted ? '<span>· Nhận đổi đồ</span>' : ''}
-          </div>
-          <div class="card-seller">
-            <span>${escapeHtml(item.seller)}</span>
+          <div class="card-meta-sub">
+            <span>Mới ${item.conditionPct}% · ${escapeHtml(item.area)}</span>
             <span class="mono-num">★ ${item.rating.toFixed(1)}</span>
           </div>
           <div class="card-actions">
@@ -146,13 +138,7 @@ export function renderMarketGrid(state) {
                     data-action="add-cart"
                     data-id="${item.id}"
                     ${item.sold ? 'disabled' : ''}>
-              ${item.sold ? 'Đã bán' : (inCart ? 'Trong giỏ' : 'Mua / Giữ')}
-            </button>
-            <button type="button"
-                    class="btn btn-secondary btn-sm"
-                    data-action="open-detail"
-                    data-id="${item.id}">
-              Chi tiết
+              ${item.sold ? 'Đã bán' : (inCart ? 'Đã trong giỏ' : 'Thêm vào giỏ')}
             </button>
             <button type="button"
                     class="btn ${inCompare ? 'btn-soft' : 'btn-secondary'} btn-sm"

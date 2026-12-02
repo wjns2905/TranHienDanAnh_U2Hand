@@ -1,79 +1,76 @@
 /* ==========================================================================
-   U2hand Design System — Editorial Commerce Tokens (3-Layer Architecture)
-   Aesthetic: Muji × Carousell × Depop Editorial Restraint
+   U2hand Design System — Clean Professional Minimalist Tokens
+   Aesthetic: Calm, Crisp, High-Trust Storefront (Back Market × Linear × Apple)
    ========================================================================== */
 
 :root {
   /* 1. PRIMITIVE TOKENS */
   --p-white: #ffffff;
-  --p-paper-50: #f7f6f2;
-  --p-paper-100: #efede7;
-  --p-paper-200: #e4e1d8;
-  --p-paper-300: #d0ccc0;
-  --p-ink-400: #8d8a80;
-  --p-ink-500: #66635b;
-  --p-ink-700: #3a3833;
-  --p-ink-900: #141413;
-
-  --p-moss-50: #eef7f1;
-  --p-moss-100: #d6ecde;
-  --p-moss-200: #b2dbc2;
-  --p-moss-400: #34d399;
-  --p-moss-700: #166534;
-  --p-moss-800: #14532d;
-
-  --p-amber-50: #fef8eb;
-  --p-amber-700: #a16207;
-  --p-red-50: #fdf2f2;
-  --p-red-700: #b91c1c;
-  --p-slate-50: #f1f5f9;
+  --p-slate-50: #f8fafc;
+  --p-slate-100: #f1f5f9;
+  --p-slate-200: #e2e8f0;
+  --p-slate-300: #cbd5e1;
+  --p-slate-400: #94a3b8;
+  --p-slate-500: #64748b;
+  --p-slate-600: #475569;
   --p-slate-700: #334155;
+  --p-slate-900: #0f172a;
+
+  --p-emerald-50: #ecfdf5;
+  --p-emerald-100: #d1fae5;
+  --p-emerald-200: #a7f3d0;
+  --p-emerald-400: #34d399;
+  --p-emerald-600: #059669;
+  --p-emerald-700: #047857;
+
+  --p-amber-50: #fffbeb;
+  --p-amber-700: #b45309;
+  --p-red-50: #fef2f2;
+  --p-red-700: #b91c1c;
 
   /* 2. SEMANTIC TOKENS — LIGHT MODE */
-  --bg-canvas: var(--p-paper-50);
+  --bg-canvas: var(--p-slate-50);
   --bg-surface: var(--p-white);
-  --bg-subtle: var(--p-paper-100);
+  --bg-subtle: var(--p-slate-100);
   --bg-elevated: var(--p-white);
-  --bg-overlay: rgba(20, 20, 19, 0.52);
+  --bg-overlay: rgba(15, 23, 42, 0.45);
 
-  --text-primary: var(--p-ink-900);
-  --text-secondary: var(--p-ink-700);
-  --text-muted: var(--p-ink-500);
+  --text-primary: var(--p-slate-900);
+  --text-secondary: var(--p-slate-600);
+  --text-muted: var(--p-slate-500);
   --text-inverse: var(--p-white);
 
-  --border-subtle: var(--p-paper-200);
-  --border-strong: var(--p-paper-300);
+  --border-subtle: var(--p-slate-200);
+  --border-strong: var(--p-slate-300);
 
-  /* Editorial Ink Primary Action + Reserved Eco Moss */
-  --action-primary-bg: var(--p-ink-900);
-  --action-primary-hover: #292825;
+  --action-primary-bg: var(--p-slate-900);
+  --action-primary-hover: #1e293b;
   --action-primary-text: var(--p-white);
 
-  --accent-primary: var(--p-moss-700);
-  --accent-primary-hover: var(--p-moss-800);
-  --accent-soft: var(--p-moss-50);
-  --accent-soft-border: var(--p-moss-200);
-  --accent-text: var(--p-moss-700);
+  --accent-primary: var(--p-emerald-700);
+  --accent-primary-hover: #065f46;
+  --accent-soft: var(--p-emerald-50);
+  --accent-soft-border: var(--p-emerald-200);
+  --accent-text: var(--p-emerald-700);
 
   --status-warn-bg: var(--p-amber-50);
   --status-warn-text: var(--p-amber-700);
   --status-danger-bg: var(--p-red-50);
   --status-danger-text: var(--p-red-700);
-  --status-info-bg: var(--p-slate-50);
+  --status-info-bg: var(--p-slate-100);
   --status-info-text: var(--p-slate-700);
 
-  /* Typography */
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Clean Cohesive Typography */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Layout & Geometry (Crisp Editorial Radii) */
-  --container-max: 1320px;
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Layout & Geometry */
+  --container-max: 1240px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
 
   --space-1: 0.25rem;
@@ -86,49 +83,48 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* Shadows — Hairline Precision */
-  --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --shadow-sm: 0 4px 12px rgba(20, 20, 19, 0.06);
-  --shadow-md: 0 12px 28px rgba(20, 20, 19, 0.09);
-  --shadow-lg: 0 24px 56px rgba(20, 20, 19, 0.16);
+  /* Subtle Professional Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.14);
 
-  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 120ms;
-  --dur-base: 220ms;
+  --dur-base: 200ms;
 
   /* 3. COMPONENT TOKENS */
-  --header-height: 64px;
+  --header-height: 62px;
   --card-bg: var(--bg-surface);
   --card-border: var(--border-subtle);
   --input-bg: var(--bg-surface);
-  --input-border: var(--border-strong);
-  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--p-ink-900);
+  --input-border: var(--border-subtle);
+  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--p-slate-900);
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #111210;
-  --bg-surface: #181a17;
-  --bg-subtle: #20231f;
-  --bg-elevated: #1c1e1b;
+  --bg-canvas: #0b0f17;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-elevated: #162032;
   --bg-overlay: rgba(0, 0, 0, 0.72);
 
-  --text-primary: #f2f1ec;
-  --text-secondary: #b9b7ae;
-  --text-muted: #8a887f;
-  --text-inverse: #111210;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
 
-  --border-subtle: #2a2d28;
-  --border-strong: #3a3e37;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
 
-  --action-primary-bg: #f2f1ec;
+  --action-primary-bg: #f8fafc;
   --action-primary-hover: #ffffff;
-  --action-primary-text: #111210;
+  --action-primary-text: #0f172a;
 
   --accent-primary: #34d399;
   --accent-primary-hover: #10b981;
   --accent-soft: rgba(52, 211, 153, 0.12);
-  --accent-soft-border: rgba(52, 211, 153, 0.32);
+  --accent-soft-border: rgba(52, 211, 153, 0.28);
   --accent-text: #6ee7b7;
 
   --status-warn-bg: rgba(245, 158, 11, 0.14);
