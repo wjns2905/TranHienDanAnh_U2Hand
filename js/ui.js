@@ -191,7 +191,7 @@ export function renderCompareBar(state) {
   const bar = document.getElementById('compare-bar');
   const text = document.getElementById('compare-bar-text');
   if (!bar || !text) return;
-  if (state.compareIds.length === 0) {
+  if (state.compareIds.length === 0 || state.activeView !== 'market') {
     bar.classList.remove('is-visible');
     return;
   }
@@ -368,16 +368,23 @@ export function renderGreenView(state) {
 
   const binsEl = document.getElementById('green-bins-list');
   if (binsEl) {
-    binsEl.innerHTML = GREEN_BINS.map((b) => `
-      <div class="surface-card" style="padding:1rem;display:flex;flex-direction:column;gap:0.35rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+    const sortedBins = [...GREEN_BINS].sort((a, b) => b.bottlesToday - a.bottlesToday);
+    const maxBottles = Math.max(...sortedBins.map((b) => b.bottlesToday), 1);
+    binsEl.innerHTML = sortedBins.map((b, idx) => {
+      const pct = Math.round((b.bottlesToday / maxBottles) * 100);
+      return `
+        <div class="surface-card" style="padding:1rem;display:flex;flex-direction:column;gap:0.45rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="tag ${idx === 0 ? 'tag-eco' : 'tag-neutral'} mono-num">#${idx + 1} Sôi nổi nhất</span>
+            <span class="tag tag-neutral">${escapeHtml(b.code)}</span>
+          </div>
           <strong style="font-size:0.92rem;">${escapeHtml(b.name)}</strong>
-          <span class="tag tag-eco">${escapeHtml(b.code)}</span>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(b.hours)}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">Hôm nay: ${b.bottlesToday} chai nhựa</div>
         </div>
-        <div style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(b.hours)}</div>
-        <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">Hôm nay đã thu gom: ${b.bottlesToday} chai nhựa</div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   const rewardsEl = document.getElementById('green-rewards-list');
@@ -404,17 +411,67 @@ export function renderGreenView(state) {
     }).join('');
   }
 
-  const lbEl = document.getElementById('green-leaderboard-body');
-  if (lbEl) {
-    lbEl.innerHTML = LEADERBOARD.map((row) => `
-      <tr>
-        <td class="mono-num" style="font-weight:700;">#${row.rank}</td>
-        <td><strong>${escapeHtml(row.name)}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(row.faculty)}</div></td>
-        <td class="mono-num">${row.bottles} chai</td>
-        <td class="mono-num" style="font-weight:600;color:var(--accent-text);">${row.points} điểm</td>
-        <td><span class="tag tag-eco">${escapeHtml(row.badge)}</span></td>
-      </tr>
+  const podiumEl = document.getElementById('green-podium');
+  const rankListEl = document.getElementById('green-rank-list');
+  const userProgEl = document.getElementById('green-user-progress');
+
+  if (podiumEl && rankListEl) {
+    const getInitials = (name) => name.trim().split(/\s+/).slice(-2).map((w) => w[0]?.toUpperCase() || '').join('');
+    const top1 = LEADERBOARD[0];
+    const top2 = LEADERBOARD[1];
+    const top3 = LEADERBOARD[2];
+    const podiumOrder = [top2, top1, top3].filter(Boolean);
+
+    podiumEl.innerHTML = `
+      <div class="podium-grid">
+        ${podiumOrder.map((row) => `
+          <div class="podium-slot rank-${row.rank}">
+            <div class="podium-avatar">${escapeHtml(getInitials(row.name))}</div>
+            <div class="podium-name">${escapeHtml(row.name)}</div>
+            <div class="podium-sub">${escapeHtml(row.faculty)}</div>
+            <div class="podium-block">
+              <span class="podium-rank-num">Top ${row.rank}</span>
+              <strong class="mono-num" style="font-size:0.95rem;">${row.points}đ</strong>
+              <span class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">${row.bottles} chai</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    rankListEl.innerHTML = LEADERBOARD.slice(3).map((row) => `
+      <div class="rank-row">
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <span class="mono-num" style="font-weight:700;min-width:26px;">#${row.rank}</span>
+          <div>
+            <div style="font-weight:600;font-size:0.88rem;">${escapeHtml(row.name)}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(row.faculty)}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="mono-num" style="font-weight:700;color:var(--accent-text);font-size:0.88rem;">${row.points} điểm</div>
+          <div class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">${row.bottles} chai</div>
+        </div>
+      </div>
     `).join('');
+
+    if (userProgEl) {
+      const top5Threshold = LEADERBOARD[LEADERBOARD.length - 1]?.points || 148;
+      const pct = Math.min(100, Math.round((state.greenPoints / top5Threshold) * 100));
+      const diff = Math.max(0, top5Threshold - state.greenPoints);
+      userProgEl.innerHTML = `
+        <div class="surface-card" style="padding:0.85rem;background:var(--bg-subtle);display:flex;flex-direction:column;gap:0.4rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;">
+            <strong>Tiến độ vào Top 5 của bạn</strong>
+            <span class="mono-num" style="color:var(--accent-text);font-weight:600;">${state.greenPoints} / ${top5Threshold} điểm</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div style="font-size:0.76rem;color:var(--text-muted);">
+            ${diff === 0 ? 'Bạn đã đủ điểm lọt Top 5 Thành viên Xanh tháng này!' : `Cần thêm ${diff} điểm (~${Math.ceil(diff / 2)} chai nhựa) để vào Top 5 nhận quà.`}
+          </div>
+        </div>
+      `;
+    }
   }
 
   const histEl = document.getElementById('green-history-list');
@@ -436,10 +493,14 @@ export function renderGreenView(state) {
 export function renderShopsView(state) {
   const shopsEl = document.getElementById('shops-list');
   if (!shopsEl) return;
-  shopsEl.innerHTML = state.shops.map((s) => `
-    <div class="panel-box" style="display:flex;flex-direction:column;gap:0.45rem;">
+  const sortedShops = [...state.shops].sort((a, b) => b.itemsCount - a.itemsCount);
+  shopsEl.innerHTML = sortedShops.map((s, idx) => `
+    <div class="panel-box" style="display:flex;flex-direction:column;gap:0.5rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-        <h4 style="margin:0;font-family:var(--font-display);font-size:1rem;">${escapeHtml(s.name)}</h4>
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <span class="tag ${idx === 0 ? 'tag-ink' : 'tag-neutral'} mono-num">#${idx + 1}</span>
+          <h4 style="margin:0;font-family:var(--font-display);font-size:1rem;">${escapeHtml(s.name)}</h4>
+        </div>
         <span class="tag ${s.status.includes('Đã duyệt') ? 'tag-eco' : 'tag-warn'}">${escapeHtml(s.status)}</span>
       </div>
       <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(s.specialty)}</div>

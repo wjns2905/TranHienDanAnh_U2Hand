@@ -75,6 +75,7 @@ function switchView(viewId) {
     renderShippingEstimatorResult(estArea, estPartner);
   }
   if (viewId === 'shops') renderShopsView(state);
+  renderCompareBar(state);
 }
 
 function renderAll() {

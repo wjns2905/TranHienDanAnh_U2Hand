@@ -253,22 +253,23 @@
       <h3 style="font-family:var(--font-display);margin:0 0 0.75rem;">Đổi quyền lợi trên U2hand</h3>
       <div class="two-col" id="green-rewards-list" style="margin-bottom:var(--space-8);"></div>
 
-      <div class="two-col">
+      <div class="two-col" style="align-items:start;">
         <div class="panel-box">
-          <h3>Bảng xếp hạng Top Thành viên Xanh</h3>
-          <p style="margin:0 0 1rem;font-size:0.84rem;color:var(--text-secondary);">Top 5 thành viên tích cực nhất mỗi tháng nhận quà hiện vật (túi canvas / bình nước).</p>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>Hạng</th><th>Sinh viên</th><th>Chai nhựa</th><th>Điểm xanh</th><th>Danh hiệu</th></tr>
-              </thead>
-              <tbody id="green-leaderboard-body"></tbody>
-            </table>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+            <div>
+              <h3 style="margin:0 0 0.2rem;">Bảng xếp hạng Thành viên Xanh</h3>
+              <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">Top 3 được vinh danh trên bục &amp; Top 5 nhận quà hiện vật hàng tháng.</p>
+            </div>
+            <span class="tag tag-eco">Tháng 12</span>
           </div>
+          <div id="green-podium"></div>
+          <div id="green-rank-list" class="rank-list"></div>
+          <div id="green-user-progress" style="margin-top:0.9rem;"></div>
         </div>
 
         <div class="panel-box">
           <h3>Lịch sử Điểm xanh gần đây</h3>
+          <p style="margin:0 0 0.75rem;font-size:0.83rem;color:var(--text-secondary);">Theo dõi chi tiết lượt gửi chai nhựa và đổi quyền lợi trên tài khoản của bạn.</p>
           <div id="green-history-list"></div>
         </div>
       </div>

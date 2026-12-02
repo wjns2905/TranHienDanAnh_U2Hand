@@ -84,10 +84,16 @@ try:
         assert page.locator("#view-orders.is-active").count() == 1
         page.screenshot(path=os.path.join(SHOT_DIR, "desktop_orders.png"), full_page=False)
 
-        # Check all views + ensure ZERO internal text leaks
+        # Check all views + ensure ZERO internal text leaks + verify Green Podium
         for view in ["swap", "green", "shops", "market"]:
             page.locator(f'.nav-tabs .nav-tab[data-view="{view}"]').click()
             page.wait_for_timeout(200)
+            if view == "green":
+                assert page.locator("#green-podium .podium-slot").count() == 3
+                assert page.locator("#green-rank-list .rank-row").count() == 2
+                page.locator("#green-podium").scroll_into_view_if_needed()
+                page.wait_for_timeout(150)
+                page.screenshot(path=os.path.join(SHOT_DIR, "desktop_green_podium.png"), full_page=False)
             txt = page.evaluate("() => document.body.innerText")
             for forbidden in ["PA1", "PA2", "Nhóm 15", "tài liệu/", "GitHub Pages", "Dự toán", "Kế hoạch triển khai"]:
                 assert forbidden not in txt, f"Leaked text {forbidden} in view {view}"

@@ -618,6 +618,144 @@
   background: var(--bg-surface);
 }
 
+/* Podium & Ranked Leaderboards */
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+  padding-top: 0.5rem;
+}
+
+.podium-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.podium-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 2px solid var(--border-strong);
+}
+
+.podium-slot.rank-1 .podium-avatar {
+  width: 52px;
+  height: 52px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: #d97706;
+}
+
+.podium-slot.rank-2 .podium-avatar {
+  border-color: #64748b;
+}
+
+.podium-slot.rank-3 .podium-avatar {
+  border-color: #b45309;
+}
+
+.podium-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.podium-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.podium-block {
+  width: 100%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  background: var(--bg-subtle);
+  padding: 0.65rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.2rem;
+}
+
+.podium-slot.rank-1 .podium-block {
+  min-height: 122px;
+  background: var(--accent-soft);
+  border-color: var(--accent-soft-border);
+  border-top: 3px solid #d97706;
+}
+
+.podium-slot.rank-2 .podium-block {
+  min-height: 92px;
+  border-top: 3px solid #64748b;
+}
+
+.podium-slot.rank-3 .podium-block {
+  min-height: 74px;
+  border-top: 3px solid #b45309;
+}
+
+.podium-rank-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.podium-slot.rank-1 .podium-rank-num {
+  color: #b45309;
+}
+
+[data-theme="dark"] .podium-slot.rank-1 .podium-rank-num {
+  color: #fbbf24;
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
