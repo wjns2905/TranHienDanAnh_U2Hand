@@ -204,7 +204,7 @@ export function renderRecentlyViewed(state) {
             data-action="open-detail"
             data-id="${p.id}"
             style="padding:0.6rem;display:flex;gap:0.65rem;align-items:center;text-align:left;width:100%;">
-      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+      <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:52px;height:52px;object-fit:cover;border-radius:10px;flex-shrink:0;">
       <div style="min-width:0;">
         <div style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
         <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">${formatVND(p.price)}</div>
@@ -246,7 +246,7 @@ export function renderCompareModal(state) {
         <tbody>
           <tr>
             <td><strong>Hình ảnh</strong></td>
-            ${items.map((p) => `<td><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:96px;height:72px;object-fit:cover;border-radius:6px;"></td>`).join('')}
+            ${items.map((p) => `<td><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:96px;height:72px;object-fit:cover;border-radius:10px;"></td>`).join('')}
           </tr>
           <tr>
             <td><strong>Giá bán</strong></td>
@@ -562,7 +562,7 @@ export function renderCartDrawer(state, activeTab = 'cart', selectedShip = 'pick
     }
     body.innerHTML = likedItems.map((p) => `
       <div class="surface-card" style="padding:0.75rem;display:flex;gap:0.75rem;align-items:center;margin-bottom:0.6rem;">
-        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:6px;">
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:10px;">
         <div style="flex:1;min-width:0;">
           <div style="font-weight:600;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
           <div class="mono-num" style="font-size:0.82rem;color:var(--accent-text);">${formatVND(p.price)}</div>
@@ -581,7 +581,7 @@ export function renderCartDrawer(state, activeTab = 'cart', selectedShip = 'pick
     }
     body.innerHTML = myItems.map((p) => `
       <div class="surface-card" style="padding:0.75rem;display:flex;gap:0.75rem;align-items:center;margin-bottom:0.6rem;">
-        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:6px;">
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:10px;">
         <div style="flex:1;min-width:0;">
           <div style="font-weight:600;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
           <div class="mono-num" style="font-size:0.82rem;">${formatVND(p.price)} · ${p.sold ? 'Đã bán' : 'Đang bán'}</div>
@@ -612,7 +612,7 @@ export function renderCartDrawer(state, activeTab = 'cart', selectedShip = 'pick
     <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1rem;">
       ${cartItems.map((p) => `
         <div class="surface-card" style="padding:0.7rem;display:flex;gap:0.7rem;align-items:center;">
-          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:6px;">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="width:58px;height:50px;object-fit:cover;border-radius:10px;">
           <div style="flex:1;min-width:0;">
             <div style="font-weight:600;font-size:0.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
             <div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(p.seller)}</div>

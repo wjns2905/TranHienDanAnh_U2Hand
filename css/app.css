@@ -78,7 +78,7 @@
 .brand-logo {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: 10px;
   object-fit: cover;
   background: #ffffff;
   padding: 2px;
@@ -98,7 +98,7 @@
   background: #ffffff;
   color: #111827;
   border-radius: var(--radius-sm);
-  padding: 0.2rem;
+  padding: 0.24rem;
   box-shadow: var(--shadow-xs);
 }
 
@@ -124,7 +124,7 @@
   background: var(--p-emerald-700);
   color: #ffffff;
   border: none;
-  border-radius: var(--radius-xs);
+  border-radius: 10px;
   padding: 0.45rem 1.1rem;
   font-weight: 600;
   display: inline-flex;
@@ -267,7 +267,7 @@
 .main-banner {
   background: linear-gradient(135deg, #064e3b 0%, #047857 58%, #059669 100%);
   color: #ffffff;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-6);
   display: flex;
   flex-direction: column;
@@ -308,7 +308,7 @@
 .side-promo-card {
   background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: 0.95rem 1rem;
   display: flex;
   flex-direction: column;
@@ -360,9 +360,9 @@
 }
 
 .shortcut-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--bg-canvas);
   display: inline-flex;
@@ -388,7 +388,7 @@
 .section-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-4);
   margin-bottom: var(--space-5);
 }
@@ -449,8 +449,8 @@
 .filter-sidebar {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.95rem;
+  border-radius: var(--radius-md);
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -491,8 +491,8 @@
 .shopee-sort-bar {
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -509,8 +509,8 @@
 }
 
 .sort-pill-btn {
-  padding: 0.38rem 0.78rem;
-  border-radius: var(--radius-xs);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -542,11 +542,11 @@
   }
 }
 
-/* Shopee-Style Crisp Card */
+/* Shopee-Style Rounded Card */
 .product-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -577,14 +577,14 @@
 
 .card-corner-tag {
   position: absolute;
-  top: 0.45rem;
-  left: 0;
+  top: 0.5rem;
+  left: 0.5rem;
   background: var(--accent-primary);
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 600;
-  padding: 0.16rem 0.45rem;
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
 }
 
 .card-corner-tag.is-shop {
@@ -593,15 +593,15 @@
 
 .card-discount-flag {
   position: absolute;
-  top: 0;
-  right: 0.45rem;
+  top: 0.5rem;
+  right: 0.5rem;
   background: #fef08a;
   color: #b91c1c;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
-  padding: 0.18rem 0.38rem;
-  border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+  padding: 0.18rem 0.48rem;
+  border-radius: var(--radius-pill);
 }
 
 .wishlist-btn {
@@ -652,8 +652,8 @@
   color: var(--accent-text);
   border: 1px solid var(--accent-soft-border);
   background: var(--accent-soft);
-  padding: 0.08rem 0.35rem;
-  border-radius: var(--radius-xs);
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-pill);
 }
 
 .card-price-row {
@@ -764,7 +764,7 @@
 .panel-box {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-5);
 }
 
@@ -859,9 +859,8 @@
 
 .podium-block {
   width: 100%;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
-  border-bottom: none;
   background: var(--bg-subtle);
   padding: 0.65rem 0.5rem;
   display: flex;
@@ -941,7 +940,7 @@
 .data-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--bg-surface);
 }
 
@@ -974,7 +973,7 @@
   padding: var(--space-4);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 }
 
 .recent-grid {
@@ -988,7 +987,7 @@
   padding: var(--space-10) var(--space-5);
   background: var(--bg-surface);
   border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
 }
 
