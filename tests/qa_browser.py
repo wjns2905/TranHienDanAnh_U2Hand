@@ -86,7 +86,7 @@ try:
 
         # Check all views + ensure ZERO internal text leaks + verify Green Podium
         for view in ["swap", "green", "shops", "market"]:
-            page.locator(f'.nav-tabs .nav-tab[data-view="{view}"]').click()
+            page.locator(f'.topbar-links .nav-tab[data-view="{view}"]').click()
             page.wait_for_timeout(200)
             if view == "green":
                 assert page.locator("#green-podium .podium-slot").count() == 3

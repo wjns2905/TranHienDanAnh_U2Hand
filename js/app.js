@@ -223,23 +223,43 @@ function resetAllFilters() {
   document.getElementById('sidebar-area').value = 'Tất cả khu vực';
   document.getElementById('filter-price').value = 'all';
   document.getElementById('filter-condition').value = '0';
-  document.getElementById('filter-sort').value = 'featured';
   document.getElementById('filter-swap-only').checked = false;
   document.getElementById('filter-shop-only').checked = false;
   document.getElementById('filter-ship-only').checked = false;
+  document.querySelectorAll('.sort-pill-btn').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.sort === 'featured');
+  });
   saveState(state);
   renderAll();
 }
 
 function bindEvents() {
   document.addEventListener('click', (e) => {
-    const navBtn = e.target.closest('.nav-tab[data-view], .utility-link-btn[data-view]');
+    const navBtn = e.target.closest('.nav-tab[data-view], [data-jump-view]');
     if (navBtn) {
-      switchView(navBtn.dataset.view);
+      switchView(navBtn.dataset.view || navBtn.dataset.jumpView);
       return;
     }
 
-    const catBtn = e.target.closest('.cat-chip[data-cat]');
+    const kwBtn = e.target.closest('.quick-kw-btn[data-kw]');
+    if (kwBtn) {
+      switchView('market');
+      syncSearchInputs(kwBtn.dataset.kw);
+      return;
+    }
+
+    const sortBtn = e.target.closest('.sort-pill-btn[data-sort]');
+    if (sortBtn) {
+      state.filters.sort = sortBtn.dataset.sort;
+      document.querySelectorAll('.sort-pill-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.sort === state.filters.sort);
+      });
+      saveState(state);
+      renderMarketGrid(state);
+      return;
+    }
+
+    const catBtn = e.target.closest('.shortcut-item[data-cat]');
     if (catBtn) {
       state.filters.category = catBtn.dataset.cat;
       saveState(state);

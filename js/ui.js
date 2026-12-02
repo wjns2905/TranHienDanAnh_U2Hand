@@ -42,34 +42,59 @@ export function showToast(message) {
 }
 
 export function renderHeroSpotlight(state) {
-  const el = document.getElementById('hero-spotlight');
+  const el = document.getElementById('flash-deals-grid');
   if (!el) return;
-  const featured = state.products.find((p) => p.isBoosted && !p.sold) || state.products[0];
-  if (!featured) return;
+  const deals = state.products
+    .filter((p) => !p.sold && (p.originalPrice || p.price === 0))
+    .slice(0, 4);
 
-  el.innerHTML = `
-    <img src="${escapeHtml(featured.image)}" alt="${escapeHtml(featured.title)}" class="spotlight-img">
-    <div style="min-width:0;">
-      <div class="spotlight-label">Tuyển chọn nổi bật · ${escapeHtml(featured.area)}</div>
-      <h3 class="spotlight-title">${escapeHtml(featured.title)}</h3>
-      <div style="display:flex;align-items:baseline;gap:0.45rem;">
-        <span class="mono-num" style="font-weight:700;font-size:1rem;">${formatVND(featured.price)}</span>
-        ${featured.originalPrice ? `<span class="mono-num" style="font-size:0.76rem;color:var(--text-muted);text-decoration:line-through;">${formatVND(featured.originalPrice)}</span>` : ''}
-      </div>
-      <div class="spotlight-foot">
-        <span style="font-size:0.75rem;color:var(--accent-text);">${featured.shippable ? 'Hỗ trợ ship từ 15k' : 'Hẹn ULIS 0đ'}</span>
-        <button type="button" class="btn btn-primary btn-sm" data-action="open-detail" data-id="${featured.id}">Xem chi tiết</button>
-      </div>
-    </div>
-  `;
+  el.innerHTML = deals.map((item) => {
+    const pct = item.originalPrice && item.price > 0
+      ? Math.round((1 - item.price / item.originalPrice) * 100)
+      : (item.price === 0 ? 100 : 0);
+    return `
+      <button type="button" class="flash-item" data-action="open-detail" data-id="${item.id}">
+        <div style="position:relative;aspect-ratio:4/3;width:100%;background:var(--bg-subtle);overflow:hidden;">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover;">
+          ${pct > 0 ? `<span class="card-discount-flag">-${pct}%</span>` : ''}
+        </div>
+        <div style="padding:0.65rem;width:100%;">
+          <div class="mono-num" style="font-weight:700;font-size:0.98rem;color:var(--accent-text);">${formatVND(item.price)}</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0.15rem;">${escapeHtml(item.title)}</div>
+          <div style="margin-top:0.4rem;">
+            <div class="progress-track"><div class="progress-fill" style="width:${item.conditionPct}%;"></div></div>
+            <div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.2rem;">Độ mới ${item.conditionPct}% · ${escapeHtml(item.area)}</div>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join('');
 }
 
 export function renderCategoryStrip(state) {
   const el = document.getElementById('category-strip');
   if (!el) return;
+  const icons = {
+    all: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+    textbooks: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    appliances: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"/>',
+    furniture: '<path d="M3 10h18v7H3z"/><path d="M5 17v4M19 17v4M6 10V5h12v5"/>',
+    fashion: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+    tech: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    mobility: '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>',
+    free: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/>'
+  };
+
   el.innerHTML = CATEGORIES.map((c) => {
     const active = state.filters.category === c.id ? 'is-active' : '';
-    return `<button type="button" class="cat-chip ${active}" data-cat="${c.id}">${escapeHtml(c.label)}</button>`;
+    return `
+      <button type="button" class="shortcut-item ${active}" data-cat="${c.id}">
+        <span class="shortcut-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">${icons[c.id] || icons.all}</svg>
+        </span>
+        <span>${escapeHtml(c.label)}</span>
+      </button>
+    `;
   }).join('');
 }
 
@@ -103,33 +128,34 @@ export function renderMarketGrid(state) {
 
     let cornerTag = '';
     if (item.sold) cornerTag = '<span class="card-corner-tag">Đã bán</span>';
-    else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag">Shop 2hand</span>';
-    else if (item.isBoosted) cornerTag = '<span class="card-corner-tag is-eco">Ưu tiên Xanh</span>';
+    else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag is-shop">Shop 2hand</span>';
+    else if (item.isBoosted) cornerTag = '<span class="card-corner-tag">Ưu tiên Xanh</span>';
 
     return `
       <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
         <div class="card-media" data-action="open-detail" data-id="${item.id}">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
           ${cornerTag}
+          ${discountPct > 0 ? `<span class="card-discount-flag">-${discountPct}%</span>` : ''}
           <button type="button"
                   class="wishlist-btn ${liked ? 'is-liked' : ''}"
                   data-action="toggle-wish"
                   data-id="${item.id}"
                   aria-label="Lưu tin yêu thích">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
           </button>
         </div>
         <div class="card-body">
           <h3 class="card-title" data-action="open-detail" data-id="${item.id}">${escapeHtml(item.title)}</h3>
+          <span class="card-ship-pill">${item.shippable ? 'Ship từ 15k · Hẹn 0đ' : 'Hẹn ULIS 0đ'}</span>
           <div class="card-price-row">
             <span class="card-price">${formatVND(item.price)}</span>
             ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
-            ${discountPct > 0 ? `<span class="tag tag-neutral">-${discountPct}%</span>` : ''}
           </div>
           <div class="card-meta-sub">
-            <span>Mới ${item.conditionPct}% · ${escapeHtml(item.area)}</span>
+            <span>${escapeHtml(item.area)}</span>
             <span class="mono-num">★ ${item.rating.toFixed(1)}</span>
           </div>
           <div class="card-actions">
@@ -138,7 +164,7 @@ export function renderMarketGrid(state) {
                     data-action="add-cart"
                     data-id="${item.id}"
                     ${item.sold ? 'disabled' : ''}>
-              ${item.sold ? 'Đã bán' : (inCart ? 'Đã trong giỏ' : 'Thêm vào giỏ')}
+              ${item.sold ? 'Đã bán' : (inCart ? 'Trong giỏ' : 'Thêm giỏ')}
             </button>
             <button type="button"
                     class="btn ${inCompare ? 'btn-soft' : 'btn-secondary'} btn-sm"

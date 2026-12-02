@@ -14,106 +14,145 @@
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
-  <!-- Main Sticky Header -->
+  <!-- Shopee-Style 2-Row Emerald Brand Header -->
   <header class="site-header">
-    <div class="container header-main">
-      <a href="#market" class="brand-link nav-tab" data-view="market" style="border:none;padding:0;">
-        <img src="./assets/brand/logo-u2hand.png" alt="Logo U2hand" class="brand-logo">
-        <span>U2hand</span>
-      </a>
-
-      <form class="header-search" id="header-search-form">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="search" id="header-search-input" placeholder="Tìm giáo trình IELTS, bàn học, đèn bàn, nồi cơm..." aria-label="Tìm kiếm đồ cũ">
-        <button type="submit" class="btn btn-primary btn-sm">Tìm</button>
-      </form>
-
-      <div class="header-actions">
-        <button type="button" class="points-pill" id="open-points-btn" title="Ví Điểm xanh">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-          </svg>
-          <span class="mono-num" id="header-green-points">65 điểm</span>
-        </button>
-
-        <button type="button" class="btn btn-primary btn-sm" id="open-sell-btn">+ Đăng bán</button>
-
-        <button type="button" class="btn-icon" id="open-orders-header-btn" aria-label="Theo dõi đơn hàng" title="Đơn hàng &amp; Vận chuyển">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-          </svg>
-          <span class="count-badge" id="orders-count-badge">1</span>
-        </button>
-
-        <button type="button" class="btn-icon" id="open-wish-btn" aria-label="Danh sách yêu thích">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-          <span class="count-badge" id="wish-count">2</span>
-        </button>
-
-        <button type="button" class="btn-icon" id="open-cart-btn" aria-label="Giỏ hàng &amp; Thanh toán">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-          <span class="count-badge" id="cart-count">0</span>
-        </button>
-
-        <button type="button" class="btn-icon" id="theme-toggle" aria-label="Đổi giao diện Sáng/Tối">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="subnav-bar">
-      <div class="container subnav-inner">
-        <nav class="nav-tabs" aria-label="Điều hướng chính">
-          <button type="button" class="nav-tab is-active" data-view="market">Chợ đồ cũ</button>
-          <button type="button" class="nav-tab" data-view="swap">Chuyển trọ &amp; Đổi đồ</button>
-          <button type="button" class="nav-tab" data-view="green">Điểm xanh</button>
-          <button type="button" class="nav-tab" data-view="orders">Đơn hàng &amp; Ship</button>
-          <button type="button" class="nav-tab" data-view="shops">Shop 2hand &amp; Hỗ trợ</button>
+    <div class="container">
+      <div class="header-topbar">
+        <nav class="topbar-links" aria-label="Điều hướng chính">
+          <button type="button" class="topbar-link nav-tab is-active" data-view="market">Chợ đồ cũ</button>
+          <span class="topbar-divider">|</span>
+          <button type="button" class="topbar-link nav-tab" data-view="swap">Chuyển trọ &amp; Đổi đồ</button>
+          <span class="topbar-divider">|</span>
+          <button type="button" class="topbar-link nav-tab" data-view="green">Điểm xanh</button>
+          <span class="topbar-divider">|</span>
+          <button type="button" class="topbar-link nav-tab" data-view="orders">Đơn hàng &amp; Ship</button>
+          <span class="topbar-divider">|</span>
+          <button type="button" class="topbar-link nav-tab" data-view="shops">Shop 2hand &amp; Hỗ trợ</button>
         </nav>
-        <div class="subnav-meta">
-          <span>Đối tác ship: Ahamove · GrabExpress · GHTK</span>
+        <div class="topbar-links topbar-right-extra">
+          <button type="button" class="topbar-link" id="open-sell-btn">+ Kênh Người Bán (Đăng tin)</button>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <a href="#market" class="brand-link nav-tab" data-view="market">
+          <img src="./assets/brand/logo-u2hand.png" alt="Logo U2hand" class="brand-logo">
+          <span>U2hand</span>
+        </a>
+
+        <div class="header-search-wrap">
+          <form class="header-search" id="header-search-form">
+            <input type="search" id="header-search-input" placeholder="Tìm giáo trình IELTS, đèn bàn, nồi cơm, bàn học..." aria-label="Tìm kiếm đồ cũ">
+            <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </button>
+          </form>
+          <div class="quick-keywords">
+            <button type="button" class="quick-kw-btn" data-kw="IELTS">Giáo trình IELTS</button>
+            <button type="button" class="quick-kw-btn" data-kw="Đèn bàn">Đèn bàn học</button>
+            <button type="button" class="quick-kw-btn" data-kw="Nồi cơm">Nồi cơm mini</button>
+            <button type="button" class="quick-kw-btn" data-kw="Bàn học">Bàn học gỗ</button>
+            <button type="button" class="quick-kw-btn" data-kw="Tai nghe">Tai nghe</button>
+            <button type="button" class="quick-kw-btn" data-kw="Tặng">Đồ tặng 0đ</button>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="points-pill" id="open-points-btn" title="Ví Điểm xanh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <span class="mono-num" id="header-green-points">65 điểm</span>
+          </button>
+
+          <button type="button" class="header-icon-btn" id="open-orders-header-btn" aria-label="Theo dõi đơn hàng" title="Đơn hàng &amp; Vận chuyển">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span class="count-badge" id="orders-count-badge">1</span>
+          </button>
+
+          <button type="button" class="header-icon-btn" id="open-wish-btn" aria-label="Danh sách yêu thích">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="count-badge" id="wish-count">2</span>
+          </button>
+
+          <button type="button" class="header-icon-btn" id="open-cart-btn" aria-label="Giỏ hàng &amp; Thanh toán">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="count-badge" id="cart-count">0</span>
+          </button>
+
+          <button type="button" class="header-icon-btn" id="theme-toggle" aria-label="Đổi giao diện Sáng/Tối">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Compact Professional Storefront Intro Strip -->
-  <section class="intro-strip">
-    <div class="container intro-grid">
-      <div>
-        <h1 class="intro-title">Chợ đồ cũ sinh viên ULIS — Cầu Giấy</h1>
-        <p class="intro-sub">Mua bán đồ cũ an toàn với tạm giữ thanh toán 24h, ship nội khu qua Ahamove · GrabExpress · GHTK và đổi chai nhựa tích Điểm xanh.</p>
-      </div>
-      <div class="intro-actions">
-        <button type="button" class="btn btn-primary" id="hero-sell-btn">+ Đăng bán đồ cũ</button>
-        <button type="button" class="btn btn-secondary" id="hero-explore-btn">Đơn &amp; Đối tác ship</button>
-      </div>
-      <div class="mobile-search-box">
-        <input type="search" id="mobile-search-input" class="input" placeholder="Tìm nhanh giáo trình, bàn học, đồ trọ...">
-      </div>
-    </div>
-  </section>
-
   <!-- Main Workspace -->
   <main class="container main-content" id="market-workspace">
-    <!-- VIEW 1: MARKETPLACE -->
+    <!-- VIEW 1: SHOPEE-INSPIRED MARKETPLACE -->
     <section id="view-market" class="view-section is-active">
-      <div class="category-rail" id="category-strip" role="tablist" aria-label="Danh mục sản phẩm"></div>
+      <!-- 2/3 + 1/3 Banner Hero & 8 Quick Category Shortcuts -->
+      <div class="shopee-hero-band" style="border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1.25rem;">
+        <div class="hero-banner-grid">
+          <div class="main-banner">
+            <div>
+              <span style="font-size:0.74rem;font-weight:600;background:rgba(255,255,255,0.18);padding:0.2rem 0.55rem;border-radius:4px;">ULIS — CẦU GIẤY · BẢO VỆ TẠM GIỮ 24H</span>
+              <h1 class="main-banner-title">Chợ đồ cũ sinh viên — Mua nhanh, giao an toàn</h1>
+              <p class="main-banner-sub">Hẹn gặp trực tiếp tại trường 0đ hoặc đặt ship qua Ahamove · GrabExpress · GHTK với chế độ tạm giữ tiền đến khi kiểm tra hàng xong.</p>
+            </div>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" style="background:#ffffff;color:#065f46;font-weight:700;" id="hero-sell-btn">+ Đăng bán đồ cũ</button>
+              <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#ffffff;border-color:rgba(255,255,255,0.35);" id="hero-explore-btn">Theo dõi đơn &amp; Ship</button>
+            </div>
+          </div>
+
+          <div class="side-banners">
+            <button type="button" class="side-promo-card" data-jump-view="swap">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--accent-text);text-transform:uppercase;">Chuyển phòng trọ</div>
+              <div style="font-weight:700;font-size:0.96rem;margin:0.15rem 0;">Trao đổi đồ 1-1 không tốn tiền</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">Ghép cặp bàn, quạt, nồi cơm ngay →</div>
+            </button>
+            <button type="button" class="side-promo-card" data-jump-view="green">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--accent-text);text-transform:uppercase;">Sống xanh ULIS</div>
+              <div style="font-weight:700;font-size:0.96rem;margin:0.15rem 0;">Đổi chai nhựa — Đua Top nhận quà</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">Xem bục Top 3 &amp; 3 điểm thu gom →</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="shortcut-strip" id="category-strip" role="tablist" aria-label="Danh mục nhanh"></div>
+      </div>
+
+      <!-- Flash Deals Strip -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <strong style="font-size:1rem;color:var(--accent-text);letter-spacing:0.01em;">DEAL SINH VIÊN HÔM NAY</strong>
+            <span class="tag tag-warn">Tiết kiệm đến 62%</span>
+          </div>
+          <span style="font-size:0.8rem;color:var(--text-muted);">Tuyển chọn giá tốt nhất hôm nay</span>
+        </div>
+        <div class="flash-grid" id="flash-deals-grid"></div>
+      </div>
 
       <div class="market-layout">
-        <!-- Sticky Left Facet Filter Sidebar -->
-        <aside class="filter-sidebar" aria-label="Bộ lọc sản phẩm">
+        <!-- Left Facet Filter Sidebar -->
+        <aside class="filter-sidebar" aria-label="Bộ lọc tìm kiếm">
+          <div style="font-weight:700;font-size:0.88rem;padding-bottom:0.45rem;border-bottom:1px solid var(--border-subtle);">BỘ LỌC TÌM KIẾM</div>
           <div>
             <div class="filter-group-title">Khu vực giao nhận</div>
             <select id="sidebar-area" class="select" aria-label="Khu vực"></select>
@@ -128,39 +167,41 @@
             </select>
           </div>
           <div>
-            <div class="filter-group-title">Độ mới tối thiểu</div>
+            <div class="filter-group-title">Tình trạng món đồ</div>
             <select id="filter-condition" class="select" aria-label="Độ mới tối thiểu">
               <option value="0">Mọi tình trạng</option>
-              <option value="90">Từ 90% trở lên</option>
-              <option value="95">Từ 95% trở lên</option>
+              <option value="90">Mới từ 90% trở lên</option>
+              <option value="95">Mới từ 95% trở lên</option>
             </select>
           </div>
           <div>
-            <div class="filter-group-title">Hình thức giao dịch</div>
+            <div class="filter-group-title">Dịch vụ &amp; Loại tin</div>
             <div class="check-list">
               <label class="check-item"><input type="checkbox" id="filter-ship-only"><span>Hỗ trợ đối tác Ship</span></label>
               <label class="check-item"><input type="checkbox" id="filter-swap-only"><span>Nhận đổi đồ chuyển trọ</span></label>
               <label class="check-item"><input type="checkbox" id="filter-shop-only"><span>Chỉ Shop 2hand Đối tác</span></label>
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="sidebar-reset-btn">Đặt lại bộ lọc</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="sidebar-reset-btn">Xóa tất cả bộ lọc</button>
         </aside>
 
         <div>
-          <div class="market-topbar">
-            <div style="font-size:0.86rem;color:var(--text-secondary);" id="results-count">Đang tải...</div>
-            <select id="filter-sort" class="select" style="width:auto;min-width:210px;" aria-label="Sắp xếp">
-              <option value="featured">Nổi bật (Ưu tiên Điểm xanh)</option>
-              <option value="newest">Mới đăng nhất</option>
-              <option value="price_asc">Giá: Thấp → Cao</option>
-              <option value="price_desc">Giá: Cao → Thấp</option>
-            </select>
+          <!-- Shopee Gray Sort Bar -->
+          <div class="shopee-sort-bar">
+            <div class="sort-pills" id="sort-pills">
+              <span style="font-size:0.82rem;color:var(--text-secondary);margin-right:0.25rem;">Sắp xếp theo</span>
+              <button type="button" class="sort-pill-btn is-active" data-sort="featured">Phổ biến</button>
+              <button type="button" class="sort-pill-btn" data-sort="newest">Mới nhất</button>
+              <button type="button" class="sort-pill-btn" data-sort="price_asc">Giá: Thấp → Cao</button>
+              <button type="button" class="sort-pill-btn" data-sort="price_desc">Giá: Cao → Thấp</button>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);" id="results-count">Đang tải...</div>
           </div>
 
           <div class="product-grid" id="product-grid"></div>
 
           <div class="recent-strip" id="recently-viewed-wrap" style="display:none;">
-            <h3 style="font-family:var(--font-display);font-size:1.05rem;margin:0 0 0.75rem;">Bạn vừa xem gần đây</h3>
+            <h3 style="font-size:0.96rem;margin:0 0 0.75rem;">Sản phẩm bạn vừa xem</h3>
             <div class="recent-grid" id="recently-viewed-grid"></div>
           </div>
         </div>
