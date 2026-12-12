@@ -12,7 +12,7 @@
 - Status: `--p-amber-700` (`#9a540b`), `--p-red-700` (`#9f2922`)
 
 ### Tầng 2: Semantic Tokens (Light & Dark Mode)
-- `--bg-canvas`: nền trắng dịu giảm chói `#f4f5f3` (Light) kết hợp ánh sắc lá rất nhẹ; các thẻ dùng gradient ngà-lá (`#f8fbf4` → `#edf4e4`) / carbon rừng `#0e130f` (Dark).
+- `--bg-canvas`: nền trắng sạch `#ffffff` (Light) giúp các thẻ gradient ngà-lá (`#f8fbf4` → `#edf4e4`) và mảng pistachio (`#dcebc6` → `#c0da9d`) tách lớp rõ ràng / carbon rừng `#0e130f` (Dark).
 - `--pistachio-bg`, `--pistachio-text`: mảng xanh pistachio tươi `#d4e6bc` đi cùng mực `#111311` cho pill điều hướng, điểm xanh, UGREEN card và Impact Box.
 - `--action-primary-bg`, `--action-primary-text`: nút CTA pill đen `#111311` chữ `#ffffff` (Light) / pistachio `#d4e6bc` chữ `#101411` (Dark).
 - `--text-primary`, `--text-secondary`, `--text-muted`: đảm bảo độ tương phản WCAG AA (≥ 5.7:1) ở cả Light và Dark mode.

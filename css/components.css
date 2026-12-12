@@ -19,10 +19,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(circle at 12% 6%, rgba(212, 230, 188, 0.2) 0%, transparent 38%),
-    radial-gradient(circle at 88% 14%, rgba(203, 218, 191, 0.16) 0%, transparent 36%);
-  background-attachment: fixed;
+  background-image: none;
   color: var(--text-primary);
   line-height: 1.55;
   overflow-x: hidden;
