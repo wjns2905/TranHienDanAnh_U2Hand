@@ -50,8 +50,8 @@
   --p-red-600: #c93b32;
   --p-red-700: #9f2922;
 
-  /* 2. SEMANTIC TOKENS — LIGHT MODE (Rich Botanical Gradient + Pistachio Mist) */
-  --bg-canvas: #e8efe0;
+  /* 2. SEMANTIC TOKENS — LIGHT MODE (Anti-Glare Soft White + Botanical Gradients) */
+  --bg-canvas: #f4f5f3;
   --bg-surface: linear-gradient(155deg, rgba(247, 251, 241, 0.94) 0%, rgba(232, 241, 220, 0.92) 100%);
   --bg-subtle: #dfead2;
   --bg-elevated: #f5f9ef;

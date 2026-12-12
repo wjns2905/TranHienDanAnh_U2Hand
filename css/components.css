@@ -20,9 +20,8 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(circle at 10% 6%, rgba(195, 219, 163, 0.48) 0%, transparent 40%),
-    radial-gradient(circle at 90% 14%, rgba(164, 206, 138, 0.36) 0%, transparent 38%),
-    radial-gradient(circle at 50% 72%, rgba(212, 230, 188, 0.32) 0%, transparent 48%);
+    radial-gradient(circle at 12% 6%, rgba(212, 230, 188, 0.2) 0%, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(203, 218, 191, 0.16) 0%, transparent 36%);
   background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.55;
