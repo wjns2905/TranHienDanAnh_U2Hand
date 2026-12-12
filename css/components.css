@@ -282,14 +282,12 @@ a {
   min-height: 80px;
 }
 
-/* 3D Glass Surface Box */
+/* Clean Surface Box */
 .surface-card {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-glass-xs);
+  box-shadow: none;
   transition: transform var(--dur-fast) var(--ease-out),
               box-shadow var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out);

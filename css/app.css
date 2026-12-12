@@ -300,16 +300,14 @@
   }
 }
 
-/* 2. Shopee Top Band: 2/3 Carousel + 1/3 Sub-Banners + 8 Service Icon Strip */
+/* 2. Open Editorial Hero Band (No outer box wrapper) */
 .shopee-top-band {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  margin-bottom: var(--space-4);
-  box-shadow: var(--shadow-glass-sm);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: var(--space-5);
+  box-shadow: none;
 }
 
 .shopee-hero-grid {
@@ -533,60 +531,50 @@
   color: var(--pistachio-text);
 }
 
-.banner-visual-card {
-  background: var(--glass-surface-strong);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+.banner-media-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
   border-radius: var(--radius-md);
-  padding: 0.6rem;
-  box-shadow: var(--shadow-glass-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  text-align: left;
-  transform: perspective(800px) rotateY(-3deg);
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
-.banner-visual-card .banner-visual-price {
-  color: var(--accent-text);
+.banner-media-photo:hover {
+  transform: translateY(-2px);
 }
 
-.banner-visual-card .banner-visual-meta span {
-  color: var(--text-muted) !important;
-}
-
-.banner-visual-card:hover {
-  transform: perspective(800px) rotateY(0deg) translateY(-2px);
-  box-shadow: var(--shadow-glass-lg);
-}
-
-.banner-visual-card img {
+.banner-media-photo img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-xs);
+  display: block;
+  border-radius: var(--radius-md);
 }
 
-.banner-visual-title {
-  font-size: 0.79rem;
-  font-weight: 600;
+.banner-media-pill {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111311;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 500;
   white-space: nowrap;
+  max-width: calc(100% - 1.3rem);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.banner-visual-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.banner-visual-price {
-  color: var(--accent-text);
-  font-size: 0.86rem;
+[data-theme="dark"] .banner-media-pill {
+  background: rgba(16, 20, 17, 0.88);
+  color: #f1f4ef;
 }
 
 .carousel-arrow {
@@ -781,8 +769,8 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 0.4rem;
   margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.25rem;
+  border-top: none;
 }
 
 @media (min-width: 860px) {
@@ -810,36 +798,34 @@
 .service-item:hover {
   transform: translateY(-2px);
   color: var(--text-primary);
-  background: var(--glass-surface-strong);
+  background: transparent;
 }
 
 .service-icon-tile {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle);
-  background: var(--glass-surface-strong);
-  box-shadow: var(--shadow-glass-xs);
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--bg-subtle);
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow var(--dur-fast), border-color var(--dur-fast);
+  transition: background-color var(--dur-fast), transform var(--dur-fast);
 }
 
 .service-item:hover .service-icon-tile {
-  box-shadow: var(--shadow-glass-sm);
-  border-color: var(--accent-soft-border);
+  box-shadow: none;
+  background: var(--pistachio-bg);
 }
 
 /* 3. Shopee Section Container ("DANH MỤC", "FLASH DEAL", "SHOP ĐỐI TÁC") */
 .shopee-section {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--card-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  margin-bottom: var(--space-4);
-  box-shadow: var(--shadow-glass-xs);
+  margin-bottom: var(--space-5);
+  box-shadow: none;
   overflow: hidden;
   color: var(--text-primary);
 }
@@ -1169,13 +1155,11 @@
 }
 
 .feature-tile {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  border: none;
   border-radius: var(--radius-md);
-  padding: 1rem;
-  box-shadow: var(--shadow-glass-xs);
+  padding: 1.1rem;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -1273,14 +1257,12 @@
 }
 
 .section-card {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  margin-bottom: var(--space-5);
-  box-shadow: var(--shadow-glass-sm);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: var(--space-6);
+  box-shadow: none;
   color: var(--text-primary);
 }
 
@@ -1290,9 +1272,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-bottom: 0;
   margin-bottom: 0.9rem;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: none;
+}
+
+.section-card .surface-card {
+  border: none;
+  box-shadow: none;
 }
 
 /* Marketplace Filter Sidebar + Sort Bar + Product Grid */
@@ -1421,25 +1408,23 @@
 
 /* 3D Glass Product Card (Shopee Card Density + Minimalism) */
 .product-card {
-  background: var(--glass-surface-strong);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--card-bg);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-glass-xs);
+  box-shadow: none;
   transition: transform var(--dur-fast) var(--ease-out),
               box-shadow var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out);
 }
 
 .product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-glass-md);
-  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glass-sm);
+  border-color: var(--border-strong);
 }
 
 .card-media {
@@ -1910,14 +1895,17 @@
 }
 
 .panel-box {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--card-bg);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: var(--space-5);
-  box-shadow: var(--shadow-glass-sm);
+  box-shadow: none;
+}
+
+.panel-box .surface-card {
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .panel-box h3 {
