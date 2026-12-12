@@ -162,8 +162,8 @@
 }
 
 .header-search-btn {
-  background: var(--action-primary-bg);
-  color: var(--action-primary-text);
+  background: var(--accent-primary);
+  color: var(--text-inverse);
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.44rem 1.15rem;
@@ -176,7 +176,7 @@
 }
 
 .header-search-btn:hover {
-  background: var(--action-primary-hover);
+  background: var(--accent-primary-hover);
 }
 
 .quick-keywords {
@@ -463,14 +463,19 @@
 
 .hero-eyebrow {
   display: inline-block;
-  padding: 0.2rem 0.62rem;
+  padding: 0.22rem 0.68rem;
   border-radius: var(--radius-pill);
-  background: var(--pistachio-bg);
-  color: var(--pistachio-text);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--accent-text);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+[data-theme="dark"] .hero-eyebrow {
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
 }
 
 .main-banner-title {
@@ -507,14 +512,15 @@
 }
 
 .shopee-carousel .btn-eco {
-  background: var(--pistachio-bg);
-  color: var(--pistachio-text);
-  border-color: transparent;
+  background: #ffffff;
+  color: #111311;
+  border-color: rgba(17, 19, 17, 0.08);
 }
 
 .shopee-carousel .btn-eco:hover {
-  background: var(--pistachio-hover);
-  color: var(--pistachio-text);
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .shopee-carousel .btn-secondary {
@@ -663,9 +669,9 @@
 }
 
 .side-promo-card {
-  background: var(--pistachio-bg);
-  color: var(--pistachio-text);
-  border: 1px solid transparent;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.9rem 1.05rem;
   display: flex;
@@ -683,57 +689,56 @@
 }
 
 .side-promo-card .promo-title {
-  color: var(--pistachio-text);
+  color: var(--text-primary);
 }
 
 .side-promo-card .promo-sub {
-  color: var(--text-secondary);
-}
-
-.side-promo-card .promo-icon-box {
-  background: #ffffff;
-  border-color: rgba(17, 19, 17, 0.06);
-  box-shadow: var(--shadow-glass-xs);
-}
-
-.side-promo-card:nth-child(2) {
-  background: var(--bg-subtle);
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
-}
-
-.side-promo-card:nth-child(2) .promo-eyebrow {
-  color: var(--accent-text);
-}
-
-.side-promo-card:nth-child(2) .promo-title {
-  color: var(--text-primary);
-}
-
-.side-promo-card:nth-child(2) .promo-sub {
   color: var(--text-muted);
 }
 
-.side-promo-card:nth-child(2) .promo-icon-box {
+.side-promo-card .promo-icon-box {
   background: var(--pistachio-bg);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.side-promo-card:nth-child(2) {
+  background: var(--glass-tint-emerald);
+  color: #ffffff;
   border-color: transparent;
 }
 
+.side-promo-card:nth-child(2) .promo-eyebrow {
+  color: #d4e6bc;
+}
+
+.side-promo-card:nth-child(2) .promo-title {
+  color: #ffffff;
+}
+
+.side-promo-card:nth-child(2) .promo-sub {
+  color: #e3eed6;
+}
+
+.side-promo-card:nth-child(2) .promo-icon-box {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
 [data-theme="dark"] .side-promo-card {
-  background: var(--pistachio-bg);
+  background: var(--card-bg);
 }
 
 [data-theme="dark"] .side-promo-card .promo-icon-box {
-  background: rgba(16, 20, 17, 0.55);
-  border-color: rgba(241, 244, 239, 0.14);
+  background: var(--pistachio-bg);
 }
 
 [data-theme="dark"] .side-promo-card:nth-child(2) {
-  background: var(--bg-subtle);
+  background: var(--glass-tint-pine);
 }
 
 [data-theme="dark"] .side-promo-card:nth-child(2) .promo-icon-box {
-  background: var(--pistachio-bg);
+  background: rgba(212, 230, 188, 0.14);
 }
 
 .side-promo-card:hover {
@@ -819,17 +824,18 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-pill);
-  border: none;
-  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
   box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--dur-fast), transform var(--dur-fast);
+  transition: background-color var(--dur-fast), transform var(--dur-fast), border-color var(--dur-fast);
 }
 
 .service-item:nth-child(odd) .service-icon-tile {
   background: var(--accent-soft);
+  border-color: transparent;
 }
 
 .service-item:hover .service-icon-tile {
@@ -947,7 +953,9 @@
   object-fit: cover;
 }
 
-/* Shopee Flash Sale Header + Countdown Blocks */
+#home-flash-section .shopee-section-head {
+  background: var(--accent-soft);
+}
 .flash-head-left {
   display: flex;
   align-items: center;
@@ -1075,11 +1083,9 @@
   position: sticky;
   top: 114px;
   z-index: 45;
-  background: var(--glass-surface-strong);
-  backdrop-filter: var(--glass-blur-heavy);
-  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  background: var(--card-bg);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1124,15 +1130,12 @@
 }
 
 .discover-grid-wrap {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  border-top: none;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  padding: 1rem 1.15rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.9rem 0 0.5rem;
   margin-bottom: var(--space-5);
-  box-shadow: var(--shadow-glass-xs);
+  box-shadow: none;
 }
 
 .shopee-5col-grid {
@@ -1179,8 +1182,8 @@
 }
 
 .feature-tile {
-  background: var(--bg-subtle);
-  border: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.1rem;
   box-shadow: none;
@@ -1613,6 +1616,15 @@
   align-items: center;
   gap: 0.2rem;
   color: var(--text-secondary);
+}
+
+.product-card .card-actions .btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.product-card .card-actions .btn-primary:hover {
+  background: var(--accent-primary-hover);
 }
 
 .card-actions {

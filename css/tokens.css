@@ -50,30 +50,30 @@
   --p-red-600: #c93b32;
   --p-red-700: #9f2922;
 
-  /* 2. SEMANTIC TOKENS — LIGHT MODE (Clean Editorial Eco) */
-  --bg-canvas: #ffffff;
+  /* 2. SEMANTIC TOKENS — LIGHT MODE (Clean Editorial Eco with Tonal Depth) */
+  --bg-canvas: #f2f5ef;
   --bg-surface: rgba(255, 255, 255, 0.94);
-  --bg-subtle: #f2f4f1;
+  --bg-subtle: #e7ede1;
   --bg-elevated: #ffffff;
   --bg-overlay: rgba(17, 19, 17, 0.36);
 
   /* Clean Flat-Glass Surfaces */
   --glass-blur: blur(14px) saturate(110%);
   --glass-blur-heavy: blur(20px) saturate(115%);
-  --glass-surface: rgba(255, 255, 255, 0.92);
+  --glass-surface: rgba(255, 255, 255, 0.94);
   --glass-surface-hover: #ffffff;
   --glass-surface-strong: #ffffff;
-  --glass-tint-sage: #f2f4f1;
-  --glass-tint-sage-alt: #d4e6bc;
-  --glass-tint-stone: #f2f4f1;
-  --glass-tint-emerald: #d4e6bc;
+  --glass-tint-sage: #d4e6bc;
+  --glass-tint-sage-alt: #e7ede1;
+  --glass-tint-stone: #eef6e3;
+  --glass-tint-emerald: #1e4d35;
   --glass-soft-emerald: #eef6e3;
   --glass-tint-jade: #e3efd3;
-  --glass-tint-pine: #d4e6bc;
-  --glass-border: rgba(255, 255, 255, 0.9);
-  --glass-border-outer: #e6eae4;
+  --glass-tint-pine: #163b28;
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-border-outer: #dde4d8;
   --glass-specular-top: rgba(255, 255, 255, 0.95);
-  --glass-specular-bottom: rgba(17, 19, 17, 0.03);
+  --glass-specular-bottom: rgba(17, 19, 17, 0.04);
 
   /* Crisp White Editorial Header */
   --header-bg: rgba(255, 255, 255, 0.92);
@@ -86,8 +86,8 @@
   --text-muted: var(--p-gray-500);
   --text-inverse: #ffffff;
 
-  --border-subtle: #e7ebe5;
-  --border-strong: #d4dad1;
+  --border-subtle: #e0e6dc;
+  --border-strong: #cad3c4;
 
   --action-primary-bg: #111311;
   --action-primary-hover: #262b26;
@@ -159,9 +159,9 @@
   --header-height: 106px;
   --card-bg: #ffffff;
   --card-border: var(--border-subtle);
-  --input-bg: #f2f4f1;
-  --input-border: #dde2da;
-  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #111311;
+  --input-bg: #f4f7f1;
+  --input-border: #d5ddd0;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #1e4d35;
 }
 
 [data-theme="dark"] {
