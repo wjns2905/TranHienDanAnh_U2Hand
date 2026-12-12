@@ -8,7 +8,7 @@ import {
   GREEN_BINS,
   SHIPPING_PARTNERS,
   COMMUNITY_EVENTS
-} from './data.js?v=6';
+} from './data.js?v=7';
 import {
   loadState,
   saveState,
@@ -28,9 +28,12 @@ import {
   publishProduct,
   toggleProductSold,
   addFeedback
-} from './state.js?v=6';
+} from './state.js?v=7';
 import {
   renderAccountStatus,
+  renderHomeCategoryGrid,
+  renderHomeMallShops,
+  renderHomeDiscoverGrid,
   renderHeroSpotlight,
   renderCategoryStrip,
   renderMarketGrid,
@@ -48,12 +51,14 @@ import {
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js?v=6';
-import { initChatbot } from './chatbot.js?v=6';
+} from './ui.js?v=7';
+import { initChatbot } from './chatbot.js?v=7';
 
 let state = loadState();
 let currentDrawerTab = 'cart';
 let selectedCheckoutShip = 'pickup';
+let currentDiscoverMode = 'all';
+let currentSlideIndex = 0;
 
 function syncTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -81,7 +86,10 @@ function switchView(viewId, scrollToTop = true) {
 
   if (targetView === 'home') {
     renderAccountStatus(state);
+    renderHomeCategoryGrid(state);
     renderHeroSpotlight(state);
+    renderHomeMallShops(state);
+    renderHomeDiscoverGrid(state, currentDiscoverMode);
   }
   if (targetView === 'market') {
     renderCategoryStrip(state);
@@ -107,7 +115,10 @@ function renderAll() {
   syncTheme();
   renderHeaderCounters(state);
   renderAccountStatus(state);
+  renderHomeCategoryGrid(state);
   renderHeroSpotlight(state);
+  renderHomeMallShops(state);
+  renderHomeDiscoverGrid(state, currentDiscoverMode);
   renderCategoryStrip(state);
   renderMarketGrid(state);
   renderCompareBar(state);
@@ -329,6 +340,41 @@ function bindEvents() {
       return;
     }
 
+    const homeCatBtn = e.target.closest('[data-home-cat]');
+    if (homeCatBtn) {
+      state.filters.category = homeCatBtn.dataset.homeCat;
+      saveState(state);
+      switchView('market');
+      return;
+    }
+
+    const discoverTab = e.target.closest('[data-discover]');
+    if (discoverTab) {
+      currentDiscoverMode = discoverTab.dataset.discover;
+      document.querySelectorAll('.discover-tab-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.discover === currentDiscoverMode);
+      });
+      renderHomeDiscoverGrid(state, currentDiscoverMode);
+      return;
+    }
+
+    const scrollTrigger = e.target.closest('[data-scroll-target]');
+    if (scrollTrigger) {
+      document.getElementById(scrollTrigger.dataset.scrollTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const discoverJump = e.target.closest('[data-discover-jump]');
+    if (discoverJump) {
+      currentDiscoverMode = discoverJump.dataset.discoverJump;
+      document.querySelectorAll('.discover-tab-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.discover === currentDiscoverMode);
+      });
+      renderHomeDiscoverGrid(state, currentDiscoverMode);
+      document.getElementById('home-discover-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
     const quickOffer = e.target.closest('[data-quick-offer]');
     if (quickOffer) {
       const pid = quickOffer.dataset.id;
@@ -465,6 +511,10 @@ function bindEvents() {
   };
   document.getElementById('market-shop-btn')?.addEventListener('click', jumpToShopPortal);
   document.getElementById('partner-shop-cta')?.addEventListener('click', jumpToShopPortal);
+  document.getElementById('slide-shop-btn')?.addEventListener('click', jumpToShopPortal);
+  document.getElementById('home-partner-see-all')?.addEventListener('click', jumpToShopPortal);
+  document.getElementById('home-open-shop-portal')?.addEventListener('click', jumpToShopPortal);
+  document.getElementById('footer-shop-link')?.addEventListener('click', jumpToShopPortal);
 
   document.getElementById('ugreen-join-cta')?.addEventListener('click', () => {
     document.getElementById('ugreen-checkin-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -773,10 +823,56 @@ function bindEvents() {
   });
 }
 
+function initCarouselAndCountdown() {
+  const track = document.getElementById('hero-carousel-track');
+  const dots = document.querySelectorAll('#carousel-dots .carousel-dot');
+  const totalSlides = 3;
+
+  const setSlide = (idx) => {
+    currentSlideIndex = ((idx % totalSlides) + totalSlides) % totalSlides;
+    if (track) track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlideIndex));
+  };
+
+  document.getElementById('carousel-prev')?.addEventListener('click', () => setSlide(currentSlideIndex - 1));
+  document.getElementById('carousel-next')?.addEventListener('click', () => setSlide(currentSlideIndex + 1));
+  dots.forEach((d) => {
+    d.addEventListener('click', () => setSlide(Number(d.dataset.slide || 0)));
+  });
+
+  let paused = false;
+  const carousel = document.getElementById('hero-carousel');
+  carousel?.addEventListener('mouseenter', () => { paused = true; });
+  carousel?.addEventListener('mouseleave', () => { paused = false; });
+  setInterval(() => {
+    if (!paused && state.activeView === 'home') {
+      setSlide(currentSlideIndex + 1);
+    }
+  }, 6000);
+
+  let remainingSec = 2 * 3600 + 45 * 60 + 18;
+  const hhEl = document.getElementById('flash-hh');
+  const mmEl = document.getElementById('flash-mm');
+  const ssEl = document.getElementById('flash-ss');
+  const tick = () => {
+    if (!hhEl || !mmEl || !ssEl) return;
+    const h = String(Math.floor(remainingSec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, '0');
+    const s = String(remainingSec % 60).padStart(2, '0');
+    hhEl.textContent = h;
+    mmEl.textContent = m;
+    ssEl.textContent = s;
+    remainingSec = remainingSec > 0 ? remainingSec - 1 : 2 * 3600 + 59 * 60 + 59;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   populateSelects();
   bindEvents();
   drawQRCanvas();
+  initCarouselAndCountdown();
   switchView(state.activeView || 'home', false);
   renderAll();
   initChatbot({

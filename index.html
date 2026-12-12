@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/tokens.css?v=6">
-  <link rel="stylesheet" href="./css/components.css?v=6">
-  <link rel="stylesheet" href="./css/app.css?v=6">
+  <link rel="stylesheet" href="./css/tokens.css?v=7">
+  <link rel="stylesheet" href="./css/components.css?v=7">
+  <link rel="stylesheet" href="./css/app.css?v=7">
 </head>
 <body>
   <!-- Shared 3D Glass SVG Gradients -->
@@ -133,36 +133,85 @@
   </header>
 
   <main class="container main-content" id="market-workspace">
-    <!-- SECTION 1: MAIN PAGE -->
+    <!-- SECTION 1: SHOPEE-STYLE HOMEPAGE & MAIN PAGE -->
     <section id="view-home" class="view-section is-active">
-      <div class="shopee-hero-band">
-        <div class="hero-banner-grid">
-          <div class="main-banner">
-            <div class="hero-prism-bg" aria-hidden="true">
-              <svg viewBox="0 0 340 260" fill="none">
-                <rect x="115" y="18" width="168" height="168" rx="34" transform="rotate(14 115 18)" fill="url(#g-glass-face)" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
-                <rect x="64" y="64" width="136" height="136" rx="28" transform="rotate(-8 64 64)" fill="url(#g-glass-emerald)" fill-opacity="0.16" stroke="rgba(16,185,129,0.28)" stroke-width="1.2"/>
-                <circle cx="242" cy="184" r="46" fill="url(#g-glass-slate)" fill-opacity="0.35" stroke="rgba(255,255,255,0.55)"/>
-              </svg>
-            </div>
-            <div>
-              <span class="hero-eyebrow">U2HAND · MORE THAN SECONDHAND · ULIS</span>
-              <h1 class="main-banner-title">Trao tay đồ cũ, nối dài giá trị</h1>
-              <p class="main-banner-sub">U2HAND là nền tảng chợ đồ cũ dành riêng cho sinh viên ULIS, giúp bạn mua, bán và trao đổi đồ dùng đã qua sử dụng với mức giá sinh viên, đồng thời lan tỏa lối sống xanh qua chương trình đổi điểm thưởng UGREEN.</p>
-              <div class="hero-cta-row">
-                <button type="button" class="btn btn-primary btn-sm" id="hero-join-btn">Tham gia ngay</button>
-                <button type="button" class="btn btn-eco btn-sm" data-jump-view="market">Khám phá Marketplace</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-jump-view="about">Xem Video giới thiệu</button>
+      <!-- Shopee Top Band: 2/3 Carousel + 1/3 Stacked Banners + 8 Service Icon Strip -->
+      <div class="shopee-top-band">
+        <div class="shopee-hero-grid">
+          <div class="shopee-carousel" id="hero-carousel">
+            <div class="carousel-track" id="hero-carousel-track">
+              <!-- Slide 1: Main Brand & Value Prop -->
+              <div class="carousel-slide">
+                <div>
+                  <span class="hero-eyebrow">U2HAND · MORE THAN SECONDHAND · ULIS</span>
+                  <h1 class="main-banner-title">Trao tay đồ cũ, nối dài giá trị</h1>
+                  <p class="main-banner-sub">Nền tảng chợ đồ cũ dành riêng cho sinh viên ULIS — mua, bán và trao đổi đồ dùng với mức giá sinh viên cùng chương trình tích điểm thưởng UGREEN.</p>
+                  <div class="hero-cta-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="hero-join-btn">Tham gia ngay</button>
+                    <button type="button" class="btn btn-eco btn-sm" data-jump-view="market">Khám phá Marketplace</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-jump-view="about">Video 02:01</button>
+                  </div>
+                </div>
+                <button type="button" class="banner-visual-card" data-action="open-detail" data-id="p-113">
+                  <img src="./assets/products/textbooks.jpg" alt="Giáo trình Tiếng Đức Schritte International">
+                  <div class="banner-visual-title">Giáo trình Tiếng Đức Schritte A1.1</div>
+                  <div class="banner-visual-meta">
+                    <strong class="mono-num banner-visual-price">85.000đ</strong>
+                    <span class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">-53% · UGREEN</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Slide 2: UGREEN Campaign -->
+              <div class="carousel-slide">
+                <div>
+                  <span class="hero-eyebrow">UGREEN · THỨ 6 HÀNG TUẦN (08:00 – 17:00)</span>
+                  <h2 class="main-banner-title">Tích chai lọ, nhận điểm thưởng xanh</h2>
+                  <p class="main-banner-sub">Mang chai nhựa, chai thủy tinh tới các trạm có mái che tại ULIS để đổi voucher mua sắm, đẩy tin và quà tặng túi canvas/bình nước.</p>
+                  <div class="hero-cta-row">
+                    <button type="button" class="btn btn-eco btn-sm" data-jump-view="green">Check-in UGREEN</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-jump-view="community">Xem Thứ Tư Xanh</button>
+                  </div>
+                </div>
+                <button type="button" class="banner-visual-card" data-jump-view="green">
+                  <img src="./assets/products/backpack.jpg" alt="Vòng tuần hoàn xanh UGREEN ULIS">
+                  <div class="banner-visual-title">15.420+ Chai lọ đã thu gom</div>
+                  <div class="banner-visual-meta">
+                    <strong class="mono-num banner-visual-price">+2đ / chai</strong>
+                    <span class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">3 Trạm ULIS</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Slide 3: Shop 2nd-hand Partners & Video -->
+              <div class="carousel-slide">
+                <div>
+                  <span class="hero-eyebrow">SHOP 2ND-HAND ĐỐI TÁC · KHÔNG PHÍ SÀN CAO</span>
+                  <h2 class="main-banner-title">Đồ tuyển chọn từ Tiệm 2hand Cầu Giấy</h2>
+                  <p class="main-banner-sub">Kết nối trực tiếp Tiệm Tái Chế Nhà Gấu, Tiệm Góc Trọ 2hand, Lab Cũ Giá Mềm tới hàng nghìn sinh viên ULIS.</p>
+                  <div class="hero-cta-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="slide-shop-btn">Xem Shop đối tác</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-jump-view="about">Câu chuyện U2HAND</button>
+                  </div>
+                </div>
+                <button type="button" class="banner-visual-card" data-action="open-detail" data-id="p-114">
+                  <img src="./assets/products/fashion-combo.jpg" alt="Áo khoác Blazer dáng rộng Hàn Quốc">
+                  <div class="banner-visual-title">Blazer Hàn Quốc Size M · Nhà Gấu</div>
+                  <div class="banner-visual-meta">
+                    <strong class="mono-num banner-visual-price">135.000đ</strong>
+                    <span class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">Mới 98%</span>
+                  </div>
+                </button>
               </div>
             </div>
-            <button type="button" class="banner-visual-card" data-action="open-detail" data-id="p-113">
-              <img src="./assets/products/textbooks.jpg" alt="Giáo trình Tiếng Đức Schritte International">
-              <div class="banner-visual-title">Giáo trình Tiếng Đức Schritte A1.1</div>
-              <div class="banner-visual-meta">
-                <strong class="mono-num banner-visual-price">85.000đ</strong>
-                <span class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">-53% · UGREEN</span>
-              </div>
-            </button>
+
+            <button type="button" class="carousel-arrow prev" id="carousel-prev" aria-label="Slide trước">‹</button>
+            <button type="button" class="carousel-arrow next" id="carousel-next" aria-label="Slide tiếp">›</button>
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Chọn slide banner">
+              <button type="button" class="carousel-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+            </div>
           </div>
 
           <div class="side-banners">
@@ -195,6 +244,125 @@
             </button>
           </div>
         </div>
+
+        <!-- Shopee 8-Icon Service Shortcuts Strip -->
+        <div class="service-strip" id="home-service-strip">
+          <button type="button" class="service-item" data-jump-view="market">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><path d="M8 8V6a4 4 0 0 1 8 0v2" stroke="#047857" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span>Chợ đồ cũ ULIS</span>
+          </button>
+          <button type="button" class="service-item" data-scroll-target="home-flash-section">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 5.5 13h5.5l-1 9 8.5-11H13V2Z" fill="url(#g-glass-amber)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Deal Sinh Viên</span>
+          </button>
+          <button type="button" class="service-item" data-jump-view="green">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3c4 1.2 6.8 4.6 6.8 9 0 4.5-3 7.8-6.8 8.6-3.8-.8-6.8-4.1-6.8-8.6C5.2 7.6 8 4.2 12 3Z" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.1"/></svg>
+            </span>
+            <span>Đổi Chai UGREEN</span>
+          </button>
+          <button type="button" class="service-item" data-jump-view="community">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="12" height="10" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/><rect x="9" y="10" width="12" height="10" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/></svg>
+            </span>
+            <span>Chuyển Trọ 1-1</span>
+          </button>
+          <button type="button" class="service-item" data-discover-jump="shop">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20v-9.5Z" fill="url(#g-glass-slate)" stroke="#059669" stroke-width="1.2"/><rect x="9.5" y="13" width="5" height="8.5" rx="1" fill="url(#g-glass-emerald)"/></svg>
+            </span>
+            <span>Shop 2nd-hand</span>
+          </button>
+          <button type="button" class="service-item" data-discover-jump="under100k">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6.5" width="17" height="11" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><circle cx="12" cy="12" r="2.6" fill="url(#g-glass-slate)"/></svg>
+            </span>
+            <span>Dưới 100.000đ</span>
+          </button>
+          <button type="button" class="service-item" data-jump-view="about">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><path d="m10 9 5.5 3-5.5 3V9Z" fill="url(#g-glass-emerald)"/></svg>
+            </span>
+            <span>Video Dự Án</span>
+          </button>
+          <button type="button" class="service-item" data-jump-view="feedback">
+            <span class="service-icon-tile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8.5A2.5 2.5 0 0 1 17.5 17H9l-5 4V6Z" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/></svg>
+            </span>
+            <span>Feedback ULIS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Shopee "DANH MỤC" 6-Column Bordered Grid -->
+      <div class="shopee-section">
+        <div class="shopee-section-head">
+          <h2 class="shopee-section-title">DANH MỤC</h2>
+          <button type="button" class="shopee-see-all" data-jump-view="market">Xem tất cả ›</button>
+        </div>
+        <div class="shopee-cat-grid" id="home-category-grid"></div>
+      </div>
+
+      <!-- Shopee "FLASH DEAL SINH VIÊN" with Countdown Timer -->
+      <div class="shopee-section" id="home-flash-section">
+        <div class="shopee-section-head">
+          <div class="flash-head-left">
+            <h2 class="shopee-section-title is-accent">FLASH DEAL SINH VIÊN</h2>
+            <div class="countdown-group" aria-label="Thời gian kết thúc phiên">
+              <span class="cd-box" id="flash-hh">02</span>
+              <span>:</span>
+              <span class="cd-box" id="flash-mm">45</span>
+              <span>:</span>
+              <span class="cd-box" id="flash-ss">18</span>
+            </div>
+          </div>
+          <button type="button" class="shopee-see-all" data-jump-view="market">Xem tất cả ›</button>
+        </div>
+        <div class="flash-grid" id="flash-deals-grid"></div>
+      </div>
+
+      <!-- Shopee Mall / Partner Shops Band -->
+      <div class="shopee-section">
+        <div class="shopee-section-head">
+          <h2 class="shopee-section-title is-accent">SHOP 2ND-HAND ĐỐI TÁC · XÁC THỰC ULIS</h2>
+          <button type="button" class="shopee-see-all" id="home-partner-see-all">Đăng ký gian hàng ›</button>
+        </div>
+        <div class="mall-split">
+          <div class="mall-banner-card">
+            <div>
+              <span class="kicker">Không phí sàn TMĐT cao</span>
+              <strong style="display:block;font-family:var(--font-display);font-size:1.05rem;margin-bottom:0.35rem;">Đồng hành cùng các tiệm secondhand Cầu Giấy</strong>
+              <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">Tiếp cận trực tiếp hàng nghìn sinh viên ULIS, áp dụng voucher UGREEN tăng đơn.</p>
+            </div>
+            <button type="button" class="btn btn-eco btn-sm" id="home-open-shop-portal">Mở gian hàng đối tác</button>
+          </div>
+          <div class="mall-shops-grid" id="home-mall-shops"></div>
+        </div>
+      </div>
+
+      <!-- Shopee "GỢI Ý HÔM NAY" Sticky Anchor Tabs + 5-Col High-Density Product Grid -->
+      <div id="home-discover-section">
+        <div class="discover-sticky-bar">
+          <div class="discover-tabs" id="discover-tabs" role="tablist" aria-label="Gợi ý hôm nay">
+            <button type="button" class="discover-tab-btn is-active" data-discover="all">GỢI Ý HÔM NAY</button>
+            <button type="button" class="discover-tab-btn" data-discover="student">Sinh viên ULIS</button>
+            <button type="button" class="discover-tab-btn" data-discover="shop">Shop 2nd-hand</button>
+            <button type="button" class="discover-tab-btn" data-discover="under100k">Dưới 100.000đ</button>
+            <button type="button" class="discover-tab-btn" data-discover="ugreen">Ưu đãi UGREEN</button>
+            <button type="button" class="discover-tab-btn" data-discover="swap">Pass gấp / Chuyển trọ</button>
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-muted);" id="discover-count"></span>
+        </div>
+        <div class="discover-grid-wrap">
+          <div class="shopee-5col-grid" id="home-discover-grid"></div>
+          <div style="display:flex;justify-content:center;margin-top:1.15rem;">
+            <button type="button" class="btn btn-secondary" data-jump-view="market">Xem thêm &amp; Lọc chi tiết trên Marketplace →</button>
+          </div>
+        </div>
       </div>
 
       <!-- 4 Điểm nổi bật -->
@@ -219,37 +387,6 @@
           <h4>Kết nối toàn trường</h4>
           <p>Giao lưu, trao đổi đồ cũ chuyển trọ giữa sinh viên các Khoa và ký túc xá Ngoại ngữ.</p>
         </div>
-      </div>
-
-      <!-- Khám phá nhanh + Lựa chọn nổi bật -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <strong style="font-family:var(--font-display);font-size:1rem;">Khám phá nhanh các phân khu U2HAND</strong>
-          <button type="button" class="btn btn-secondary btn-sm" data-jump-view="market">Xem toàn bộ Marketplace →</button>
-        </div>
-        <div class="three-col" style="margin-bottom:var(--space-5);">
-          <button type="button" class="surface-card" data-jump-view="market" style="padding:1rem;text-align:left;display:flex;flex-direction:column;gap:0.35rem;">
-            <span class="kicker" style="margin:0;">Marketplace</span>
-            <strong style="font-size:0.98rem;">Tìm đồ cũ theo danh mục</strong>
-            <span style="font-size:0.82rem;color:var(--text-secondary);">6 danh mục giáo trình, quần áo, đồ sinh hoạt, lọc theo tình trạng &amp; Shop 2nd-hand đối tác.</span>
-          </button>
-          <button type="button" class="surface-card" data-jump-view="green" style="padding:1rem;text-align:left;display:flex;flex-direction:column;gap:0.35rem;">
-            <span class="kicker" style="margin:0;">UGREEN</span>
-            <strong style="font-size:0.98rem;">Đổi chai nhựa lấy điểm thưởng</strong>
-            <span style="font-size:0.82rem;color:var(--text-secondary);">Theo dõi số liệu thu gom toàn trường, quy đổi ưu đãi mua sắm &amp; quà tặng xanh.</span>
-          </button>
-          <button type="button" class="surface-card" data-jump-view="community" style="padding:1rem;text-align:left;display:flex;flex-direction:column;gap:0.35rem;">
-            <span class="kicker kicker-muted" style="margin:0;">Community</span>
-            <strong style="font-size:0.98rem;">Lịch ngày hội &amp; Tuần lễ thanh lý</strong>
-            <span style="font-size:0.82rem;color:var(--text-secondary);">Thứ Tư Xanh, U2HAND Exchange Fair, ULIS Book Pass Week &amp; đổi đồ cũ lấy cây xanh.</span>
-          </button>
-        </div>
-
-        <div class="section-card-head" style="margin-top:0.5rem;">
-          <strong style="font-family:var(--font-display);font-size:1rem;">Lựa chọn nổi bật hôm nay</strong>
-          <span style="font-size:0.8rem;color:var(--text-muted);">Độ mới cao, giá tốt quanh khu vực ULIS</span>
-        </div>
-        <div class="flash-grid" id="flash-deals-grid"></div>
       </div>
 
       <!-- Form đăng ký tài khoản mua/bán (Section 1) -->
@@ -914,22 +1051,52 @@
     </section>
   </main>
 
+  <!-- Shopee-Style 4-Column Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container footer-4col">
       <div>
+        <h4 class="footer-heading">Chăm sóc sinh viên</h4>
+        <ul class="footer-link-list">
+          <li><button type="button" class="footer-link-btn" data-jump-view="about">Câu chuyện &amp; Video U2HAND</button></li>
+          <li><button type="button" class="footer-link-btn" data-jump-view="orders">Hướng dẫn đặt đơn &amp; Tạm giữ 24h</button></li>
+          <li><button type="button" class="footer-link-btn" data-jump-view="green">Quy trình đổi chai lọ UGREEN</button></li>
+          <li><button type="button" class="footer-link-btn" data-jump-view="feedback">Góp ý &amp; Phản hồi cộng đồng</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Về U2HAND ULIS</h4>
+        <ul class="footer-link-list">
+          <li><button type="button" class="footer-link-btn" data-jump-view="market">Marketplace Chợ đồ cũ</button></li>
+          <li><button type="button" class="footer-link-btn" data-jump-view="community">Ngày hội &amp; Chuyển trọ 1-1</button></li>
+          <li><button type="button" class="footer-link-btn" data-jump-view="contact">Đội ngũ Nhóm 15 CNTTTT</button></li>
+          <li><button type="button" class="footer-link-btn" id="footer-shop-link">Kênh Shop 2nd-hand Đối tác</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Thanh toán &amp; Vận chuyển</h4>
+        <div class="footer-logistics-grid">
+          <div class="footer-chip-box">VietQR Escrow</div>
+          <div class="footer-chip-box">COD Đồng kiểm</div>
+          <div class="footer-chip-box">Hẹn ULIS 0đ</div>
+          <div class="footer-chip-box">Ahamove</div>
+          <div class="footer-chip-box">GrabExpress</div>
+          <div class="footer-chip-box">GHTK</div>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Theo dõi U2HAND</h4>
         <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.5rem;">
           <img src="./assets/brand/logo-u2hand.png" alt="Logo U2HAND" style="width:28px;height:28px;border-radius:7px;background:#fff;">
-          <strong style="font-family:var(--font-display);font-size:1rem;color:var(--text-primary);">U2HAND — Trao tay đồ cũ, nối dài giá trị</strong>
+          <strong style="font-family:var(--font-display);font-size:0.92rem;color:var(--text-primary);">Trao tay đồ cũ, nối dài giá trị</strong>
         </div>
-        <p style="margin:0;max-width:44ch;">Chợ đồ cũ sinh viên &amp; mô hình UGREEN tích chai lọ nhận điểm thưởng dành cho cộng đồng sinh viên ULIS (Nhóm 15 CNTTTT).</p>
-      </div>
-      <div>
-        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">Điểm hẹn &amp; Giao nhận an toàn</strong>
-        <p style="margin:0;">Khuyến nghị giao dịch trực tiếp tại khuôn viên ULIS (Cổng chính Số 2 Phạm Văn Đồng, Sảnh A1, Cổng KTX, Thư viện) hoặc qua Ahamove, GrabExpress, GHTK.</p>
-      </div>
-      <div>
-        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">Liên hệ &amp; Thu gom UGREEN</strong>
-        <p style="margin:0;">Hotline: 0971 208 207 · Email: trandananh9@gmail.com<br>Thu gom UGREEN: Thứ 6 hàng tuần (08:00 – 17:00) tại các trạm có mái che ULIS.</p>
+        <p style="margin:0 0 0.4rem;">Hotline: <a href="tel:0971208207" class="mono-num" style="color:var(--accent-text);font-weight:700;">0971 208 207</a> · trandananh9@gmail.com</p>
+        <p style="margin:0;">
+          <a href="https://www.facebook.com/share/1AHx5CJNBa/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);font-weight:600;">Facebook U2hand ↗</a> ·
+          <a href="http://www.tiktok.com/@u2hand.ulis" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);font-weight:600;">TikTok @u2hand.ulis ↗</a>
+        </p>
       </div>
     </div>
   </footer>
@@ -1152,6 +1319,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=6"></script>
+  <script type="module" src="./js/app.js?v=7"></script>
 </body>
 </html>

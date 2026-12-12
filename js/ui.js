@@ -13,12 +13,12 @@ import {
   UGREEN_BASE_STATS,
   COMMUNITY_EVENTS,
   TEAM_MEMBERS
-} from './data.js?v=6';
+} from './data.js?v=7';
 import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js?v=6';
+} from './state.js?v=7';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -89,6 +89,141 @@ export function renderHeroSpotlight(state) {
   }).join('');
 }
 
+export function renderHomeCategoryGrid(state) {
+  const el = document.getElementById('home-category-grid');
+  if (!el) return;
+  const thumbs = {
+    textbooks: './assets/products/textbooks.jpg',
+    fashion: './assets/products/fashion-combo.jpg',
+    appliances: './assets/products/rice-cooker.jpg',
+    study: './assets/products/study-desk.jpg',
+    tech: './assets/products/headphones.jpg'
+  };
+
+  el.innerHTML = CATEGORIES.map((c) => {
+    const active = state.filters.category === c.id ? 'is-active' : '';
+    const thumbHtml = thumbs[c.id]
+      ? `<img src="${thumbs[c.id]}" alt="${escapeHtml(c.label)}" loading="lazy">`
+      : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-face)" stroke="#059669" stroke-width="1.2"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/></svg>`;
+    return `
+      <button type="button" class="shopee-cat-cell ${active}" data-home-cat="${c.id}">
+        <span class="shopee-cat-thumb">${thumbHtml}</span>
+        <span>${escapeHtml(c.label)}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+export function renderHomeMallShops(state) {
+  const el = document.getElementById('home-mall-shops');
+  if (!el) return;
+  el.innerHTML = state.shops.slice(0, 3).map((s) => `
+    <div class="surface-card" style="padding:0.9rem;display:flex;flex-direction:column;gap:0.4rem;justify-content:space-between;">
+      <div>
+        <div style="font-size:0.7rem;font-weight:700;color:var(--accent-text);text-transform:uppercase;letter-spacing:0.04em;">Shop 2nd-hand Đối tác</div>
+        <strong style="display:block;font-family:var(--font-display);font-size:0.95rem;margin:0.15rem 0;">${escapeHtml(s.name)}</strong>
+        <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(s.specialty)}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.5rem;border-top:1px solid var(--border-subtle);font-size:0.75rem;color:var(--text-muted);">
+        <span>${escapeHtml(s.area)}</span>
+        <span class="mono-num" style="color:var(--accent-text);font-weight:600;">${s.itemsCount} SP</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildProductCardHtml(item, state) {
+  const liked = state.wishlist.includes(item.id);
+  const inCart = state.cart.some((c) => c.productId === item.id);
+  const inCompare = state.compareIds.includes(item.id);
+  const discountPct = item.originalPrice && item.price > 0
+    ? Math.round((1 - item.price / item.originalPrice) * 100)
+    : 0;
+
+  let cornerTag = '';
+  if (item.sold) cornerTag = '<span class="card-corner-tag">Đã bán</span>';
+  else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag is-shop">Shop 2nd-hand</span>';
+
+  return `
+    <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
+      <div class="card-media" data-action="open-detail" data-id="${item.id}">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        ${cornerTag}
+        ${discountPct > 0 ? `<span class="card-discount-flag">-${discountPct}%</span>` : ''}
+        <button type="button"
+                class="wishlist-btn ${liked ? 'is-liked' : ''}"
+                data-action="toggle-wish"
+                data-id="${item.id}"
+                aria-label="Lưu tin yêu thích">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title" data-action="open-detail" data-id="${item.id}">${escapeHtml(item.title)}</h3>
+        ${item.ugreenEligible ? `<div class="card-ugreen-note">${escapeHtml(item.ugreenNote || 'Áp dụng ưu đãi UGREEN')}</div>` : `<div class="card-ugreen-note" style="color:var(--text-muted);">${escapeHtml(item.conditionLabel || `Mới ${item.conditionPct}%`)}</div>`}
+        <div class="card-price-row">
+          <span class="card-price">${formatVND(item.price)}</span>
+          ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
+        </div>
+        <div class="card-meta-sub">
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.area)}</span>
+          <span class="card-rating mono-num">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            ${item.rating.toFixed(1)}
+          </span>
+        </div>
+        <div class="card-actions">
+          <button type="button"
+                  class="btn ${inCart ? 'btn-soft' : 'btn-primary'} btn-sm"
+                  data-action="add-cart"
+                  data-id="${item.id}"
+                  ${item.sold ? 'disabled' : ''}>
+            ${item.sold ? 'Đã bán' : (inCart ? 'Trong giỏ' : 'Thêm giỏ')}
+          </button>
+          <button type="button"
+                  class="btn btn-secondary btn-sm"
+                  data-action="contact-seller"
+                  data-id="${item.id}">
+            Liên hệ
+          </button>
+          <button type="button"
+                  class="btn ${inCompare ? 'btn-soft' : 'btn-secondary'} btn-sm"
+                  data-action="toggle-compare"
+                  data-id="${item.id}"
+                  title="So sánh sản phẩm"
+                  aria-label="So sánh sản phẩm"
+                  style="padding-inline:0.5rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+export function renderHomeDiscoverGrid(state, discoverMode = 'all') {
+  const grid = document.getElementById('home-discover-grid');
+  const countEl = document.getElementById('discover-count');
+  if (!grid) return;
+
+  const filterMap = {
+    all: { sort: 'featured' },
+    student: { sellerType: 'student', sort: 'featured' },
+    shop: { sellerType: 'shop', sort: 'featured' },
+    under100k: { maxPrice: '100000', sort: 'price_asc' },
+    ugreen: { ugreenOnly: true, sort: 'featured' },
+    swap: { swapOnly: true, sort: 'newest' }
+  };
+
+  const list = filterAndSortProducts(state.products, filterMap[discoverMode] || filterMap.all).slice(0, 10);
+  if (countEl) {
+    countEl.textContent = `${list.length} sản phẩm gợi ý`;
+  }
+  grid.innerHTML = list.map((item) => buildProductCardHtml(item, state)).join('');
+}
+
 export function renderCategoryStrip(state) {
   const el = document.getElementById('category-strip');
   if (!el) return;
@@ -134,76 +269,7 @@ export function renderMarketGrid(state) {
     return;
   }
 
-  grid.innerHTML = list.map((item) => {
-    const liked = state.wishlist.includes(item.id);
-    const inCart = state.cart.some((c) => c.productId === item.id);
-    const inCompare = state.compareIds.includes(item.id);
-    const discountPct = item.originalPrice && item.price > 0
-      ? Math.round((1 - item.price / item.originalPrice) * 100)
-      : 0;
-
-    let cornerTag = '';
-    if (item.sold) cornerTag = '<span class="card-corner-tag">Đã bán</span>';
-    else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag is-shop">Shop 2nd-hand</span>';
-
-    return `
-      <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
-        <div class="card-media" data-action="open-detail" data-id="${item.id}">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
-          ${cornerTag}
-          ${discountPct > 0 ? `<span class="card-discount-flag">-${discountPct}%</span>` : ''}
-          <button type="button"
-                  class="wishlist-btn ${liked ? 'is-liked' : ''}"
-                  data-action="toggle-wish"
-                  data-id="${item.id}"
-                  aria-label="Lưu tin yêu thích">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
-          </button>
-        </div>
-        <div class="card-body">
-          <h3 class="card-title" data-action="open-detail" data-id="${item.id}">${escapeHtml(item.title)}</h3>
-          ${item.ugreenEligible ? `<div class="card-ugreen-note">${escapeHtml(item.ugreenNote || 'Áp dụng ưu đãi UGREEN')}</div>` : `<div class="card-ugreen-note" style="color:var(--text-muted);">${escapeHtml(item.conditionLabel || `Mới ${item.conditionPct}%`)}</div>`}
-          <div class="card-price-row">
-            <span class="card-price">${formatVND(item.price)}</span>
-            ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
-          </div>
-          <div class="card-meta-sub">
-            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.area)}</span>
-            <span class="card-rating mono-num">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-              ${item.rating.toFixed(1)}
-            </span>
-          </div>
-          <div class="card-actions">
-            <button type="button"
-                    class="btn ${inCart ? 'btn-soft' : 'btn-primary'} btn-sm"
-                    data-action="add-cart"
-                    data-id="${item.id}"
-                    ${item.sold ? 'disabled' : ''}>
-              ${item.sold ? 'Đã bán' : (inCart ? 'Trong giỏ' : 'Thêm giỏ')}
-            </button>
-            <button type="button"
-                    class="btn btn-secondary btn-sm"
-                    data-action="contact-seller"
-                    data-id="${item.id}">
-              Liên hệ
-            </button>
-            <button type="button"
-                    class="btn ${inCompare ? 'btn-soft' : 'btn-secondary'} btn-sm"
-                    data-action="toggle-compare"
-                    data-id="${item.id}"
-                    title="So sánh sản phẩm"
-                    aria-label="So sánh sản phẩm"
-                    style="padding-inline:0.5rem;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+  grid.innerHTML = list.map((item) => buildProductCardHtml(item, state)).join('');
 
   renderRecentlyViewed(state);
 }
