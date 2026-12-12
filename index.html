@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/tokens.css?v=10">
   <link rel="stylesheet" href="./css/components.css?v=10">
-  <link rel="stylesheet" href="./css/app.css?v=10">
+  <link rel="stylesheet" href="./css/app.css?v=11">
 </head>
 <body>
   <!-- Shared 3D Glass SVG Gradients -->
@@ -152,15 +152,10 @@
                     <button type="button" class="btn btn-secondary btn-sm" data-jump-view="about">Về U2HAND</button>
                   </div>
                 </div>
-                <div class="banner-video-card">
-                  <video id="hero-intro-video" controls playsinline preload="metadata" poster="./assets/video/u2hand-intro-poster.jpg">
+                <div class="hero-ambient-video" aria-hidden="true">
+                  <video id="hero-intro-video" autoplay muted loop playsinline preload="auto" poster="./assets/video/u2hand-intro-poster.jpg">
                     <source src="./assets/video/u2hand-intro.mp4" type="video/mp4">
-                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
                   </video>
-                  <div class="banner-video-caption">
-                    <span>Video giới thiệu dự án (Đan Anh)</span>
-                    <span class="mono-num">02:01</span>
-                  </div>
                 </div>
               </div>
 
@@ -1343,6 +1338,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=10"></script>
+  <script type="module" src="./js/app.js?v=11"></script>
 </body>
 </html>
