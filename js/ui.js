@@ -13,12 +13,12 @@ import {
   UGREEN_BASE_STATS,
   COMMUNITY_EVENTS,
   TEAM_MEMBERS
-} from './data.js?v=5';
+} from './data.js?v=6';
 import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js?v=5';
+} from './state.js?v=6';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -145,7 +145,6 @@ export function renderMarketGrid(state) {
     let cornerTag = '';
     if (item.sold) cornerTag = '<span class="card-corner-tag">Đã bán</span>';
     else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag is-shop">Shop 2nd-hand</span>';
-    else cornerTag = '<span class="card-corner-tag">Sinh viên ULIS</span>';
 
     return `
       <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
@@ -652,7 +651,7 @@ export function renderFeedbackView(state) {
             : `<span class="portrait-monogram">${escapeHtml(initials)}</span>`}
           <div>
             <strong style="display:block;font-size:0.94rem;">${escapeHtml(fb.name)}</strong>
-            <span class="tag tag-neutral" style="margin-top:0.18rem;">${escapeHtml(fb.faculty)}</span>
+            <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-top:0.1rem;">${escapeHtml(fb.faculty)}</span>
           </div>
         </div>
         <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.58;">“${escapeHtml(fb.quote)}”</p>
@@ -671,7 +670,7 @@ export function renderContactView(state) {
           : `<span class="team-monogram">${escapeHtml(m.initials)}</span>`}
         <div>
           <strong style="display:block;font-size:0.93rem;">${escapeHtml(m.name)}</strong>
-          <span class="tag ${m.role.includes('Trưởng') ? 'tag-eco' : 'tag-neutral'}" style="margin-top:0.25rem;">${escapeHtml(m.role)}</span>
+          <span style="display:block;font-size:0.76rem;font-weight:600;color:${m.role.includes('Trưởng') ? 'var(--accent-text)' : 'var(--text-muted)'};margin-top:0.15rem;">${escapeHtml(m.role)}</span>
         </div>
         <div style="font-size:0.78rem;color:var(--text-secondary);">
           <div class="mono-num">MSV: ${escapeHtml(m.msv)}</div>
@@ -849,11 +848,8 @@ export function renderProductDetailModal(state, productId) {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;align-items:start;">
       <div>
         <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);">
-        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.7rem;">
-          <span class="tag tag-neutral">${escapeHtml(product.conditionLabel || `Mới ${product.conditionPct}%`)}</span>
-          <span class="tag tag-neutral">${escapeHtml(product.area)}</span>
-          ${product.ugreenEligible ? `<span class="tag tag-eco">${escapeHtml(product.ugreenNote || 'Ưu đãi UGREEN')}</span>` : ''}
-          ${product.isShop2hand ? '<span class="tag tag-info">Shop 2nd-hand đối tác</span>' : '<span class="tag tag-eco">Sinh viên ULIS</span>'}
+        <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.7rem;">
+          ${escapeHtml(product.conditionLabel || `Mới ${product.conditionPct}%`)} · ${escapeHtml(product.area)} · <strong>${product.isShop2hand ? 'Shop 2nd-hand đối tác' : 'Sinh viên ULIS'}</strong>${product.ugreenEligible ? ` · <span style="color:var(--accent-text);font-weight:600;">${escapeHtml(product.ugreenNote || 'Ưu đãi UGREEN')}</span>` : ''}
         </div>
 
         <!-- In-App Negotiation Chat -->

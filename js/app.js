@@ -8,7 +8,7 @@ import {
   GREEN_BINS,
   SHIPPING_PARTNERS,
   COMMUNITY_EVENTS
-} from './data.js?v=5';
+} from './data.js?v=6';
 import {
   loadState,
   saveState,
@@ -28,7 +28,7 @@ import {
   publishProduct,
   toggleProductSold,
   addFeedback
-} from './state.js?v=5';
+} from './state.js?v=6';
 import {
   renderAccountStatus,
   renderHeroSpotlight,
@@ -48,8 +48,8 @@ import {
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js?v=5';
-import { initChatbot } from './chatbot.js?v=5';
+} from './ui.js?v=6';
+import { initChatbot } from './chatbot.js?v=6';
 
 let state = loadState();
 let currentDrawerTab = 'cart';

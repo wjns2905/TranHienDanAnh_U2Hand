@@ -376,24 +376,12 @@
 }
 
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  display: block;
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent-text);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-soft-border);
-  padding: 0.24rem 0.68rem;
-  border-radius: var(--radius-xs);
-}
-
-.hero-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-primary);
 }
 
 .main-banner-title {

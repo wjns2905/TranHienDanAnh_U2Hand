@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/tokens.css?v=5">
-  <link rel="stylesheet" href="./css/components.css?v=5">
-  <link rel="stylesheet" href="./css/app.css?v=5">
+  <link rel="stylesheet" href="./css/tokens.css?v=6">
+  <link rel="stylesheet" href="./css/components.css?v=6">
+  <link rel="stylesheet" href="./css/app.css?v=6">
 </head>
 <body>
   <!-- Shared 3D Glass SVG Gradients -->
@@ -146,7 +146,7 @@
               </svg>
             </div>
             <div>
-              <span class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>U2HAND · MORE THAN SECONDHAND · ULIS</span>
+              <span class="hero-eyebrow">U2HAND · MORE THAN SECONDHAND · ULIS</span>
               <h1 class="main-banner-title">Trao tay đồ cũ, nối dài giá trị</h1>
               <p class="main-banner-sub">U2HAND là nền tảng chợ đồ cũ dành riêng cho sinh viên ULIS, giúp bạn mua, bán và trao đổi đồ dùng đã qua sử dụng với mức giá sinh viên, đồng thời lan tỏa lối sống xanh qua chương trình đổi điểm thưởng UGREEN.</p>
               <div class="hero-cta-row">
@@ -160,7 +160,7 @@
               <div class="banner-visual-title">Giáo trình Tiếng Đức Schritte A1.1</div>
               <div class="banner-visual-meta">
                 <strong class="mono-num banner-visual-price">85.000đ</strong>
-                <span class="tag tag-eco mono-num">-53% · UGREEN</span>
+                <span class="mono-num" style="font-size:0.74rem;color:var(--text-muted);">-53% · UGREEN</span>
               </div>
             </button>
           </div>
@@ -229,17 +229,17 @@
         </div>
         <div class="three-col" style="margin-bottom:var(--space-5);">
           <button type="button" class="surface-card" data-jump-view="market" style="padding:1rem;text-align:left;display:flex;flex-direction:column;gap:0.35rem;">
-            <span class="tag tag-eco" style="width:fit-content;">Section 3 · Marketplace</span>
+            <span class="kicker" style="margin:0;">Marketplace</span>
             <strong style="font-size:0.98rem;">Tìm đồ cũ theo danh mục</strong>
             <span style="font-size:0.82rem;color:var(--text-secondary);">6 danh mục giáo trình, quần áo, đồ sinh hoạt, lọc theo tình trạng &amp; Shop 2nd-hand đối tác.</span>
           </button>
           <button type="button" class="surface-card" data-jump-view="green" style="padding:1rem;text-align:left;display:flex;flex-direction:column;gap:0.35rem;">
-            <span class="tag tag-eco" style="width:fit-content;">Section 4 · UGREEN</span>
+            <span class="kicker" style="margin:0;">UGREEN</span>
             <strong style="font-size:0.98rem;">Đổi chai nhựa lấy điểm thưởng</strong>
             <span style="font-size:0.82rem;color:var(--text-secondary);">Theo dõi số liệu thu gom toàn trường, quy đổi ưu đãi mua sắm &amp; quà tặng xanh.</span>
           </button>
           <button type="button" class="surface-card" data-jump-view="community" style="padding:1rem;text-align:left;display:flex;flex-direction:column;gap:0.35rem;">
-            <span class="tag tag-info" style="width:fit-content;">Section 5 · Community</span>
+            <span class="kicker kicker-muted" style="margin:0;">Community</span>
             <strong style="font-size:0.98rem;">Lịch ngày hội &amp; Tuần lễ thanh lý</strong>
             <span style="font-size:0.82rem;color:var(--text-secondary);">Thứ Tư Xanh, U2HAND Exchange Fair, ULIS Book Pass Week &amp; đổi đồ cũ lấy cây xanh.</span>
           </button>
@@ -256,7 +256,7 @@
       <div class="panel-box" id="home-register-card">
         <div class="section-head" style="margin-bottom:var(--space-4);">
           <div>
-            <span class="tag tag-eco" style="margin-bottom:0.4rem;">Đăng ký miễn phí · Xác thực sinh viên ULIS</span>
+            <span class="kicker">Đăng ký miễn phí · Xác thực sinh viên ULIS</span>
             <h2 class="section-title" style="margin:0;">Tạo tài khoản mua / bán trên U2HAND</h2>
             <p class="section-desc">Điền thông tin cơ bản để kích hoạt tài khoản mua bán, trao đổi đồ cũ và tích điểm UGREEN.</p>
           </div>
@@ -329,7 +329,7 @@
     <section id="view-about" class="view-section">
       <div class="section-head">
         <div>
-          <span class="tag tag-eco" style="margin-bottom:0.35rem;">ABOUT U2HAND · CÂU CHUYỆN CỦA CHÚNG MÌNH</span>
+          <span class="kicker">About U2HAND · Câu chuyện của chúng mình</span>
           <h2 class="section-title">Một món đồ cũ, một giá trị mới</h2>
           <p class="section-desc">Giá trị được trao đi, vòng đời được tiếp nối — U2HAND - More than secondhand.</p>
         </div>
@@ -373,7 +373,7 @@
             <p style="margin:0 0 0.75rem;font-size:0.88rem;color:var(--text-secondary);">
               Tiêu dùng bền vững không nhất thiết phải bắt đầu từ những điều lớn lao — đôi khi chỉ là quyết định mua lại một cuốn sách cũ, nhượng lại chiếc quạt không dùng tới hay gom vài chiếc chai nhựa đến điểm thu gom để tạo nên một vòng tuần hoàn xanh ngay tại ULIS.
             </p>
-            <div class="tag tag-eco">GIÁ TRỊ ĐƯỢC TRAO ĐI, VÒNG ĐỜI ĐƯỢC TIẾP NỐI · More than secondhand</div>
+            <p style="margin:0;font-size:0.86rem;font-weight:600;color:var(--accent-text);">GIÁ TRỊ ĐƯỢC TRAO ĐI, VÒNG ĐỜI ĐƯỢC TIẾP NỐI · More than secondhand</p>
           </div>
         </div>
 
@@ -384,16 +384,14 @@
                 <strong style="font-family:var(--font-display);font-size:0.96rem;">Video giới thiệu dự án U2HAND</strong>
                 <div style="font-size:0.76rem;color:var(--text-muted);">Trần Hiền Đan Anh phụ trách · Thời lượng 02:01 · made by UNI since 2026</div>
               </div>
-              <span class="tag tag-eco">HD 720p</span>
+              <span class="mono-num" style="font-size:0.74rem;font-weight:600;color:var(--accent-text);">720p HD</span>
             </div>
             <video controls preload="metadata" poster="./assets/video/u2hand-intro-poster.jpg">
               <source src="./assets/video/u2hand-intro.mp4" type="video/mp4">
               Trình duyệt của bạn không hỗ trợ phát video HTML5.
             </video>
-            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem;">
-              <span class="tag tag-neutral">Chợ đồ cũ &amp; Shop 2nd-hand</span>
-              <span class="tag tag-eco">UGREEN Thứ 6 hàng tuần</span>
-              <span class="tag tag-info">Ngày hội &amp; Thử thách CLB</span>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.65rem;">
+              Nội dung: Chợ đồ cũ &amp; Shop 2nd-hand · UGREEN Thứ 6 hàng tuần · Ngày hội &amp; Thử thách CLB
             </div>
           </div>
 
@@ -414,7 +412,7 @@
       <div class="panel-box" style="margin-bottom:var(--space-4);">
         <div class="section-head" style="margin-bottom:var(--space-3);">
           <div>
-            <span class="tag tag-eco" style="margin-bottom:0.35rem;">SECTION 3 · U2HAND MARKETPLACE</span>
+            <span class="kicker">Chợ đồ cũ sinh viên ULIS</span>
             <h2 class="section-title">U2HAND MARKETPLACE – CHỢ ĐỒ CŨ SINH VIÊN ULIS</h2>
             <p class="section-desc">Mua đồ chất giá hời – Pass đồ nhanh gọn chỉ trong vài bước. Kết nối sinh viên ULIS và các cửa hàng secondhand uy tín với mức giá tối ưu.</p>
           </div>
@@ -502,18 +500,18 @@
             </div>
 
             <div class="three-col" style="gap:0.85rem;margin-bottom:var(--space-4);">
-              <div class="surface-card" style="padding:0.9rem;background:var(--bg-subtle);">
-                <span class="tag tag-eco" style="margin-bottom:0.4rem;">Bước 1</span>
+              <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
+                <span class="kicker mono-num">Bước 01</span>
                 <strong style="display:block;font-size:0.9rem;margin-bottom:0.25rem;">Tạo tài khoản &amp; Chụp ảnh thật</strong>
                 <span style="font-size:0.81rem;color:var(--text-secondary);">Đăng ký tài khoản U2HAND, chụp 2–3 góc ảnh thực tế rõ nét của món đồ.</span>
               </div>
-              <div class="surface-card" style="padding:0.9rem;background:var(--bg-subtle);">
-                <span class="tag tag-eco" style="margin-bottom:0.4rem;">Bước 2</span>
+              <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
+                <span class="kicker mono-num">Bước 02</span>
                 <strong style="display:block;font-size:0.9rem;margin-bottom:0.25rem;">Đăng tin &amp; Định giá hợp lý</strong>
                 <span style="font-size:0.81rem;color:var(--text-secondary);">Điền tình trạng sử dụng, giá gốc và mức giá sinh viên (tiết kiệm 30–60% so với đồ mới).</span>
               </div>
-              <div class="surface-card" style="padding:0.9rem;background:var(--bg-subtle);">
-                <span class="tag tag-eco" style="margin-bottom:0.4rem;">Bước 3</span>
+              <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
+                <span class="kicker mono-num">Bước 03</span>
                 <strong style="display:block;font-size:0.9rem;margin-bottom:0.25rem;">Chốt đơn &amp; Giao nhận tại ULIS</strong>
                 <span style="font-size:0.81rem;color:var(--text-secondary);">Trao đổi trực tiếp với người mua hoặc gửi đối tác ship nội khu và hẹn nhận ngay tại trường.</span>
               </div>
@@ -535,7 +533,7 @@
     <section id="view-green" class="view-section">
       <div class="section-head">
         <div>
-          <span class="tag tag-eco" style="margin-bottom:0.35rem;">SECTION 4 · UGREEN</span>
+          <span class="kicker">Mô hình sống xanh ULIS</span>
           <h2 class="section-title">UGREEN – TÍCH CHAI LỌ, NHẬN ĐIỂM THƯỞNG</h2>
           <p class="section-desc">Khuyến khích thói quen phân loại và tái chế rác thải ngay trong đời sống sinh viên — biến mỗi hành động nhỏ thành đóng góp cụ thể cho khuôn viên ULIS xanh.</p>
         </div>
@@ -582,22 +580,22 @@
         </div>
         <div class="four-col">
           <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
-            <span class="tag tag-eco mono-num" style="margin-bottom:0.4rem;">01 · THU GOM</span>
+            <span class="kicker mono-num">01 · Thu gom</span>
             <strong style="display:block;font-size:0.92rem;margin-bottom:0.25rem;">Tích lũy chai lọ sạch</strong>
             <span style="font-size:0.8rem;color:var(--text-secondary);">Thu gom chai nhựa, chai thủy tinh và lọ đựng đã qua sử dụng tại phòng trọ, KTX hoặc giảng đường.</span>
           </div>
           <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
-            <span class="tag tag-eco mono-num" style="margin-bottom:0.4rem;">02 · MANG TỚI TRẠM</span>
+            <span class="kicker mono-num">02 · Mang tới trạm</span>
             <strong style="display:block;font-size:0.92rem;margin-bottom:0.25rem;">Đem tới điểm tập kết</strong>
             <span style="font-size:0.8rem;color:var(--text-secondary);">Gửi tại thùng thu gom có mái che dán nhãn U2HAND trong khuôn viên ULIS vào Thứ 6 hàng tuần.</span>
           </div>
           <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
-            <span class="tag tag-eco mono-num" style="margin-bottom:0.4rem;">03 · NHẬN ĐIỂM</span>
+            <span class="kicker mono-num">03 · Nhận điểm</span>
             <strong style="display:block;font-size:0.92rem;margin-bottom:0.25rem;">Kiểm tra &amp; cộng Điểm xanh</strong>
             <span style="font-size:0.8rem;color:var(--text-secondary);">Đội ngũ dự án kiểm tra, phân loại và quy đổi số chai lọ hợp lệ thành điểm thưởng trên hệ thống.</span>
           </div>
           <div class="surface-card" style="padding:0.95rem;background:var(--bg-subtle);">
-            <span class="tag tag-eco mono-num" style="margin-bottom:0.4rem;">04 · ĐỔI ƯU ĐÃI</span>
+            <span class="kicker mono-num">04 · Đổi ưu đãi</span>
             <strong style="display:block;font-size:0.92rem;margin-bottom:0.25rem;">Đổi voucher &amp; quà xanh</strong>
             <span style="font-size:0.8rem;color:var(--text-secondary);">Dùng điểm tích lũy để đẩy tin đăng bán, mở huy hiệu, đổi voucher hoặc nhận quà túi canvas/bình nước.</span>
           </div>
@@ -606,7 +604,7 @@
 
       <!-- Box Thống kê nổi bật: DẤU ẤN XANH CÙNG UGREEN -->
       <div class="ugreen-impact-box">
-        <span class="tag tag-eco">DẤU ẤN XANH CÙNG UGREEN</span>
+        <span class="kicker" style="margin-bottom:0;">Dấu ấn xanh cùng UGREEN</span>
         <div class="ugreen-impact-grid">
           <div class="impact-metric">
             <div class="impact-num" id="ugreen-stat-bottles">15.452+</div>
@@ -684,7 +682,7 @@
     <section id="view-community" class="view-section">
       <div class="section-head">
         <div>
-          <span class="tag tag-eco" style="margin-bottom:0.35rem;">SECTION 5 · COMMUNITY ACTIVITIES</span>
+          <span class="kicker">Sự kiện &amp; Chuyển trọ</span>
           <h2 class="section-title">Hoạt động cộng đồng sinh viên ULIS</h2>
           <p class="section-desc">U2HAND hướng tới xây dựng cộng đồng sinh viên ULIS tiết kiệm, sẻ chia thông qua các sự kiện trao đổi thực tế, tuần lễ thanh lý và chiến dịch sống xanh.</p>
         </div>
@@ -748,11 +746,11 @@
     <section id="view-feedback" class="view-section">
       <div class="section-head">
         <div>
-          <span class="tag tag-eco" style="margin-bottom:0.35rem;">SECTION 6 · FEEDBACK CỘNG ĐỒNG</span>
+          <span class="kicker">Phản hồi cộng đồng</span>
           <h2 class="section-title">Cảm nhận &amp; Góp ý từ sinh viên ULIS</h2>
           <p class="section-desc">Tổng hợp phản hồi thực tế từ sinh viên các Khoa Ngoại ngữ giúp U2HAND hoàn thiện trải nghiệm mua bán, xác thực và giao diện di động.</p>
         </div>
-        <span class="tag tag-neutral mono-num" id="feedback-total-badge">10 phản hồi thực tế</span>
+        <span class="mono-num" style="font-size:0.82rem;color:var(--text-muted);" id="feedback-total-badge">10 phản hồi thực tế</span>
       </div>
 
       <div class="feedback-grid" id="feedback-list" style="margin-bottom:var(--space-6);"></div>
@@ -793,7 +791,7 @@
     <section id="view-contact" class="view-section">
       <div class="section-head">
         <div>
-          <span class="tag tag-eco" style="margin-bottom:0.35rem;">SECTION 7 · CONTACT &amp; TEAM</span>
+          <span class="kicker">Nhóm 15 CNTTTT · ULIS</span>
           <h2 class="section-title">Đội ngũ đồng hành &amp; Thông tin liên hệ</h2>
           <p class="section-desc">Dự án Nhóm 15 CNTTTT — Đại học Ngoại ngữ, ĐHQGHN (ULIS). Liên hệ hợp tác Shop 2nd-hand, CLB và hỗ trợ sinh viên.</p>
         </div>
@@ -824,7 +822,7 @@
         <div class="panel-box" style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
           <canvas id="u2hand-qr-canvas" width="144" height="144" style="border:1px solid var(--border-subtle);border-radius:12px;background:#ffffff;flex-shrink:0;"></canvas>
           <div style="flex:1;min-width:200px;">
-            <span class="tag tag-eco" style="margin-bottom:0.45rem;">Chia sẻ cộng đồng</span>
+            <span class="kicker">Chia sẻ cộng đồng</span>
             <h3 style="margin:0 0 0.35rem;">Mã QR Chia sẻ U2HAND</h3>
             <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Quét mã QR để gửi nhanh chợ đồ cũ U2HAND tới bạn bè và các hội nhóm sinh viên quanh khu vực ULIS.</p>
           </div>
@@ -1154,6 +1152,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=5"></script>
+  <script type="module" src="./js/app.js?v=6"></script>
 </body>
 </html>
