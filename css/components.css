@@ -131,17 +131,16 @@ a {
 }
 
 .btn-secondary {
-  background: var(--glass-surface);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--bg-subtle);
   color: var(--text-primary);
   border-color: var(--border-subtle);
-  box-shadow: var(--shadow-glass-xs);
+  box-shadow: none;
 }
 
 .btn-secondary:hover {
-  background: var(--glass-surface-hover);
-  border-color: var(--border-strong);
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
+  border-color: transparent;
 }
 
 .btn-ghost {
@@ -194,18 +193,22 @@ a {
   transform: translateY(-1px);
 }
 
-/* Minimalist Typographic Status & Kicker (No puffy AI-slop pills) */
+/* Minimalist Tinted Status & Kicker Pills */
 .kicker {
-  display: block;
-  font-size: 0.72rem;
+  display: inline-block;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-text);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.42rem;
 }
 
 .kicker-muted {
+  background: var(--bg-subtle);
   color: var(--text-muted);
 }
 
@@ -213,8 +216,9 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0;
-  font-size: 0.75rem;
+  padding: 0.16rem 0.56rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -222,23 +226,33 @@ a {
 }
 
 .tag-eco {
-  color: var(--accent-text);
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
 }
 
 .tag-neutral {
-  color: var(--text-muted);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
 }
 
 .tag-warn {
+  background: var(--status-warn-bg);
   color: var(--status-warn-text);
 }
 
 .tag-info {
-  color: var(--text-secondary);
+  background: #e4f0ec;
+  color: #1b4b3e;
+}
+
+[data-theme="dark"] .tag-info {
+  background: rgba(116, 184, 162, 0.15);
+  color: #a7dcd0;
 }
 
 .tag-ink {
-  color: var(--text-primary);
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
 }
 
 /* Form Fields */
