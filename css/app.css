@@ -384,8 +384,8 @@
     grid-template-columns: 1.25fr 0.75fr;
   }
   .carousel-slide.carousel-slide-video {
-    padding: 0.9rem 1.2rem 1.75rem 1.35rem;
-    grid-template-columns: 0.64fr 1.36fr;
+    padding: 0.9rem 1.25rem 1.75rem 2.15rem;
+    grid-template-columns: 0.65fr 1.35fr;
     gap: 0.85rem;
   }
 }
@@ -577,8 +577,8 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 30px;
-  height: 44px;
+  width: 24px;
+  height: 36px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xs);
   background: var(--glass-surface-strong);
@@ -595,8 +595,8 @@
   opacity: 0.92;
 }
 
-.carousel-arrow.prev { left: 0.45rem; }
-.carousel-arrow.next { right: 0.45rem; }
+.carousel-arrow.prev { left: 0.35rem; }
+.carousel-arrow.next { right: 0.35rem; }
 
 .carousel-dots {
   position: absolute;
