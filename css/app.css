@@ -1,5 +1,5 @@
 /* ==========================================================================
-   U2hand — 3D Glass Minimalism Layout & Stylesheet
+   U2hand — 3D Glass Minimalism Layout & 7-Section Stylesheet
    ========================================================================== */
 
 /* 1. Floating Frosted Glass Header */
@@ -30,7 +30,7 @@
 .topbar-links {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.78rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -43,7 +43,7 @@
   background: none;
   border: none;
   color: var(--text-secondary);
-  padding: 0.12rem 0;
+  padding: 0.14rem 0;
   font-size: 0.76rem;
   font-weight: 500;
   white-space: nowrap;
@@ -69,14 +69,14 @@
 }
 
 .topbar-divider {
-  opacity: 0.25;
+  opacity: 0.24;
 }
 
 .header-main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-5);
+  gap: var(--space-4);
   padding: 0.45rem 0 0.78rem;
 }
 
@@ -84,23 +84,39 @@
   display: inline-flex;
   align-items: center;
   gap: 0.58rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.28rem;
-  letter-spacing: -0.03em;
   color: var(--text-primary);
   flex-shrink: 0;
 }
 
 .brand-logo {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 11px;
   object-fit: cover;
   background: #ffffff;
   padding: 2px;
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-glass-xs);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.24rem;
+  letter-spacing: -0.03em;
+}
+
+.brand-slogan {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  letter-spacing: 0.01em;
 }
 
 .header-search-wrap {
@@ -200,7 +216,7 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-shrink: 0;
 }
 
@@ -275,9 +291,9 @@
 
 @media (max-width: 639px) {
   .header-main {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
-  .brand-link span {
+  .brand-text-wrap {
     display: none;
   }
   .topbar-right-extra {
@@ -324,14 +340,13 @@
   grid-template-columns: 1fr;
   gap: 1.25rem;
   align-items: center;
-  min-height: 214px;
+  min-height: 224px;
   box-shadow:
     inset 0 1.5px 0 var(--glass-specular-top),
     inset 0 -1px 0 var(--glass-specular-bottom),
     0 14px 32px -14px rgba(5, 150, 105, 0.16);
 }
 
-/* Subtle 3D architectural glass prism silhouette in hero background */
 .hero-prism-bg {
   position: absolute;
   inset: 0;
@@ -346,7 +361,7 @@
   top: -18px;
   width: 300px;
   height: 230px;
-  opacity: 0.26;
+  opacity: 0.24;
 }
 
 .main-banner > *:not(.hero-prism-bg) {
@@ -356,7 +371,7 @@
 
 @media (min-width: 680px) {
   .main-banner {
-    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-columns: 1.38fr 0.62fr;
   }
 }
 
@@ -384,10 +399,10 @@
 .main-banner-title {
   margin: 0.55rem 0 0.4rem;
   font-family: var(--font-display);
-  font-size: clamp(1.32rem, 2.3vw, 1.78rem);
+  font-size: clamp(1.36rem, 2.4vw, 1.86rem);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--text-primary);
 }
 
@@ -395,7 +410,7 @@
   margin: 0 0 1rem;
   font-size: 0.87rem;
   color: var(--text-secondary);
-  max-width: 44ch;
+  max-width: 48ch;
 }
 
 .hero-cta-row {
@@ -476,6 +491,7 @@
   background: var(--glass-surface);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.9rem 1rem;
@@ -516,7 +532,6 @@
   color: var(--text-muted);
 }
 
-/* 3D Glass Icon Capsule */
 .promo-icon-box {
   width: 46px;
   height: 46px;
@@ -533,17 +548,70 @@
   flex-shrink: 0;
 }
 
-/* Quick Shortcut Strip (3D Glass Category Tiles) */
-.shortcut-strip {
+/* Highlights & Quick Explore Grids (Section 1 Main Page) */
+.four-col {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-  margin-top: var(--space-4);
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 600px) {
+  .four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .four-col {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.feature-tile {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-glass-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--text-primary);
+}
+
+.feature-tile-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.feature-tile h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.feature-tile p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+}
+
+/* Quick Shortcut Strip (6 Category Tiles) */
+.shortcut-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 820px) {
   .shortcut-strip {
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
@@ -556,7 +624,7 @@
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   background: transparent;
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-align: center;
@@ -623,6 +691,7 @@
   padding: var(--space-4);
   margin-bottom: var(--space-5);
   box-shadow: var(--shadow-glass-sm);
+  color: var(--text-primary);
 }
 
 .section-card-head {
@@ -688,6 +757,7 @@
   background: var(--glass-surface);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1rem;
@@ -752,12 +822,12 @@
 }
 
 .sort-pill-btn {
-  padding: 0.38rem 0.82rem;
+  padding: 0.38rem 0.78rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   background: var(--glass-surface-strong);
   color: var(--text-secondary);
-  font-size: 0.81rem;
+  font-size: 0.8rem;
   font-weight: 500;
   transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
@@ -793,7 +863,7 @@
   }
 }
 
-/* 3D Glass Product Card (Minimalist, zero badge spam) */
+/* 3D Glass Product Card */
 .product-card {
   background: var(--glass-surface);
   backdrop-filter: var(--glass-blur);
@@ -837,16 +907,15 @@
   transform: scale(1.03);
 }
 
-/* Restrained Frosted Glass Badges on Media */
 .card-corner-tag {
   position: absolute;
   top: 0.55rem;
   left: 0.55rem;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #065f46;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   font-size: 0.68rem;
   font-weight: 600;
@@ -892,7 +961,7 @@
   height: 32px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #334155;
@@ -916,14 +985,14 @@
   padding: 0.75rem 0.8rem 0.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.32rem;
   flex: 1;
 }
 
 .card-title {
   margin: 0;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.38;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -933,13 +1002,22 @@
   min-height: 2.34rem;
 }
 
+.card-ugreen-note {
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .card-price-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.35rem;
   margin-top: auto;
-  padding-top: 0.2rem;
+  padding-top: 0.18rem;
 }
 
 .card-price {
@@ -957,7 +1035,7 @@
 }
 
 .card-meta-sub {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   display: flex;
   align-items: center;
@@ -974,9 +1052,228 @@
 
 .card-actions {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.4rem;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.32rem;
   margin-top: 0.3rem;
+}
+
+/* Video Theater Frame (Section 2 About) */
+.video-glass-frame {
+  background: var(--glass-surface-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-glass-md);
+}
+
+.video-glass-frame video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  background: #0b100e;
+  display: block;
+}
+
+/* UGREEN Impact Stats Box & 4-Step Flow (Section 4) */
+.ugreen-impact-box {
+  background: var(--glass-tint-emerald);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--accent-soft-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-glass-md);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.ugreen-impact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .ugreen-impact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.impact-metric {
+  background: var(--glass-surface-strong);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-glass-xs);
+}
+
+.impact-num {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  color: var(--accent-text);
+  line-height: 1.15;
+}
+
+/* Community Event Cards (Section 5) */
+.event-card {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-glass-sm);
+  color: var(--text-primary);
+}
+
+.event-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.event-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+/* Student Feedback Cards (Section 6) */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .feedback-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.feedback-card {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  box-shadow: var(--shadow-glass-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: var(--text-primary);
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portrait-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1.5px solid var(--accent-soft-border);
+  box-shadow: var(--shadow-glass-xs);
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+}
+
+.portrait-monogram {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--glass-tint-emerald);
+  color: var(--accent-text);
+  border: 1.5px solid var(--accent-soft-border);
+  box-shadow: var(--shadow-glass-xs);
+  flex-shrink: 0;
+}
+
+/* Team Member Cards (Section 7 Contact) */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 0.9rem;
+}
+
+@media (min-width: 560px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .team-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.team-card {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-glass-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+}
+
+.team-photo {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--accent-soft-border);
+  box-shadow: var(--shadow-glass-sm);
+}
+
+.team-monogram {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  background: var(--glass-tint-emerald);
+  color: var(--accent-text);
+  border: 2px solid var(--accent-soft-border);
+  box-shadow: var(--shadow-glass-sm);
 }
 
 /* Compare Floating Glass Bar */

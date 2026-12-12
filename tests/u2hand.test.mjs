@@ -15,7 +15,9 @@ import {
   rateOrder,
   recycleBottles,
   redeemGreenReward,
-  publishProduct
+  publishProduct,
+  registerAccount,
+  addFeedback
 } from '../js/state.js';
 
 test('filterAndSortProducts filters by category, condition, shippable, and query', () => {
@@ -103,4 +105,30 @@ test('green bottle recycling and listing publish work consistently', () => {
   addToCart(state, 'p-104');
   removeFromCart(state, 'p-104');
   assert.equal(state.cart.length, 0);
+});
+
+test('account registration, feedback submission, and sellerType/ugreen filters work', () => {
+  const state = createDefaultState();
+  const reg = registerAccount(state, {
+    fullName: 'Trần Mai Anh',
+    email: 'maianh@ulis.vnu.edu.vn',
+    major: 'NN&VH Hàn Quốc',
+    role: 'Cả hai'
+  });
+  assert.equal(reg.ok, true);
+  assert.equal(reg.account.verifiedUlis, true);
+
+  const beforePts = state.greenPoints;
+  const fb = addFeedback(state, {
+    name: 'Nguyễn Thu Hà',
+    faculty: 'NN&VH Anh',
+    quote: 'Giao diện rất dễ thao tác trên điện thoại.'
+  });
+  assert.equal(fb.ok, true);
+  assert.equal(state.greenPoints, beforePts + 10);
+  assert.equal(state.feedbacks[0].name, 'Nguyễn Thu Hà');
+
+  const shopsOnly = filterAndSortProducts(state.products, { sellerType: 'shop', ugreenOnly: true });
+  assert.ok(shopsOnly.length >= 2);
+  assert.ok(shopsOnly.every((p) => p.isShop2hand && p.ugreenEligible));
 });

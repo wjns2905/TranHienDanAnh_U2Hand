@@ -1,16 +1,13 @@
-# TASK.md — U2hand (Chợ đồ cũ sinh viên)
+# TASK.md — U2HAND (Chợ đồ cũ sinh viên ULIS & UGREEN)
 
 ## Trạng thái tổng quan
-- **Dự án**: U2hand — Nền tảng thương mại điện tử đồ cũ sinh viên & Đổi chai nhựa tích Điểm xanh (Nhóm 15 ULIS)
-- **Mục tiêu**: Xây dựng website đầy đủ tính năng TMĐT phong cách Modern Minimalism, sẵn sàng host miễn phí trên GitHub Pages, bám sát tài liệu đề xuất và bảng dự toán PA2.
+- **Dự án**: U2HAND — Nền tảng TMĐT đồ cũ sinh viên ULIS & Mô hình đổi chai lọ UGREEN (Nhóm 15 CNTTTT)
+- **Mục tiêu**: Website 7 sections theo đúng tài liệu nhóm & video giới thiệu (`FINAL VID CNTTTT`), phong cách **3D Glass Minimalism**, không AI slop, sẵn sàng chạy localhost & host GitHub Pages.
 
 ## Checklist công việc
-- [x] Thu thập & lưu trữ tài liệu gốc (`De_Xuat_Du_An_U2hand.docx/.txt`, `Du_Toan_Kinh_Phi_U2hand.xlsx/.csv`) vào thư mục `tài liệu/`
-- [x] Thiết kế hệ thống Design Tokens 3 tầng (`DESIGN.md` & `css/tokens.css`) theo phong cách Modern Minimalism
-- [x] Tạo bộ asset đồ họa thương hiệu bằng Subagent (`assets/brand/logo-u2hand.png`, `assets/brand/mascot-u2bot.png`)
-- [x] Sưu tầm & kiểm chứng ảnh sản phẩm đồ cũ thực tế từ nguồn mở (`assets/products/`)
-- [x] Xây dựng cấu trúc ứng dụng web tĩnh tương thích 100% GitHub Pages (`index.html`, `css/`, `js/`, `.nojekyll`, `README.md`)
-- [x] Triển khai đầy đủ tính năng TMĐT: Tìm kiếm/Lọc, Chi tiết SP, Giỏ hàng & Hẹn giao dịch an toàn, Đăng bán, Trao đổi chuyển trọ, Điểm xanh đổi chai nhựa & BXH, Cổng Shop 2hand, Trang Dự án & QR Khảo sát, Chatbot U2Bot
-- [x] Viết test tự động (`tests/u2hand.test.mjs` & `tests/qa_browser.py`) kiểm tra logic nghiệp vụ & toàn vẹn dữ liệu
-- [x] Chạy Subagent Browser QA đa màn hình (Desktop, Tablet, Mobile; Light & Dark mode) và sửa lỗi nếu phát hiện
-- [x] Git commit toàn bộ dự án (không push)
+- [x] Phân tích toàn bộ 8 tab Google Docs (`TT BÀI TẬP CUỐI KÌ CNTTTT`) và video giới thiệu (`FINAL VID CNTTTT`, 02:01)
+- [x] Trích xuất và tối ưu 10 ảnh feedback sinh viên (`assets/feedback/`), 5 ảnh thành viên nhóm (`assets/team/`), và nén video giới thiệu bản web (`assets/video/u2hand-intro.mp4`)
+- [x] Nâng cấp Design System 3 tầng sang **3D Glass Minimalism** (`DESIGN.md`, `css/tokens.css`, `css/components.css`, `css/app.css`)
+- [x] Triển khai đầy đủ **7 sections**: Main Page (đăng ký tài khoản), About U2HAND (câu chuyện + video), Marketplace (6 danh mục + lọc đối tượng/UGREEN + popup liên hệ + hỗ trợ bán hàng/Shop 2nd-hand), UGREEN (4 thẻ tổng quan + 4 bước + box thống kê + check-in & BXH), Community Activities (4 sự kiện + đổi đồ chuyển trọ), Feedback (10 sinh viên ULIS + gửi góp ý), Contact (7 thành viên Nhóm 15 + liên hệ chung + QR + Shop Portal) & Đơn hàng/Ship
+- [x] Kiểm thử tự động (`tests/u2hand.test.mjs`) và kiểm tra trực tiếp trên trình duyệt đa kích thước, Light & Dark mode
+- [x] Git commit cục bộ (không push)

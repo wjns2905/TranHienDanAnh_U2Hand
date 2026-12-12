@@ -1,11 +1,18 @@
 /**
- * U2hand Application Controller
+ * U2hand Application Controller — 7 Sections & Interactive Marketplace
  */
 
-import { AREAS, CATEGORIES, GREEN_BINS, SHIPPING_PARTNERS } from './data.js';
+import {
+  AREAS,
+  CATEGORIES,
+  GREEN_BINS,
+  SHIPPING_PARTNERS,
+  COMMUNITY_EVENTS
+} from './data.js?v=5';
 import {
   loadState,
   saveState,
+  registerAccount,
   addToCart,
   removeFromCart,
   toggleWishlist,
@@ -19,26 +26,30 @@ import {
   recycleBottles,
   redeemGreenReward,
   publishProduct,
-  toggleProductSold
-} from './state.js';
+  toggleProductSold,
+  addFeedback
+} from './state.js?v=5';
 import {
+  renderAccountStatus,
   renderHeroSpotlight,
   renderCategoryStrip,
   renderMarketGrid,
+  renderContactSellerModal,
   renderCompareBar,
   renderCompareModal,
   renderOrdersView,
   renderShippingEstimatorResult,
-  renderSwapView,
+  renderCommunityView,
   renderGreenView,
-  renderShopsView,
+  renderFeedbackView,
+  renderContactView,
   renderHeaderCounters,
   renderCartDrawer,
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js?v=3';
-import { initChatbot } from './chatbot.js';
+} from './ui.js?v=5';
+import { initChatbot } from './chatbot.js?v=5';
 
 let state = loadState();
 let currentDrawerTab = 'cart';
@@ -55,40 +66,56 @@ function syncTheme() {
   }
 }
 
-function switchView(viewId) {
-  state.activeView = viewId;
+function switchView(viewId, scrollToTop = true) {
+  const validViews = ['home', 'about', 'market', 'green', 'community', 'feedback', 'contact', 'orders'];
+  const targetView = validViews.includes(viewId) ? viewId : 'home';
+  state.activeView = targetView;
   saveState(state);
 
   document.querySelectorAll('.nav-tab').forEach((tab) => {
-    tab.classList.toggle('is-active', tab.dataset.view === viewId);
+    tab.classList.toggle('is-active', tab.dataset.view === targetView);
   });
   document.querySelectorAll('.view-section').forEach((sec) => {
-    sec.classList.toggle('is-active', sec.id === `view-${viewId}`);
+    sec.classList.toggle('is-active', sec.id === `view-${targetView}`);
   });
 
-  if (viewId === 'swap') renderSwapView(state);
-  if (viewId === 'green') renderGreenView(state);
-  if (viewId === 'orders') {
+  if (targetView === 'home') {
+    renderAccountStatus(state);
+    renderHeroSpotlight(state);
+  }
+  if (targetView === 'market') {
+    renderCategoryStrip(state);
+    renderMarketGrid(state);
+  }
+  if (targetView === 'green') renderGreenView(state);
+  if (targetView === 'community') renderCommunityView(state);
+  if (targetView === 'feedback') renderFeedbackView(state);
+  if (targetView === 'contact') renderContactView(state);
+  if (targetView === 'orders') {
     renderOrdersView(state);
     const estArea = document.getElementById('est-area')?.value || 'KTX Ngoại ngữ (ULIS)';
     const estPartner = document.getElementById('est-partner')?.value || 'ahamove';
     renderShippingEstimatorResult(estArea, estPartner);
   }
-  if (viewId === 'shops') renderShopsView(state);
   renderCompareBar(state);
+  if (scrollToTop) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function renderAll() {
   syncTheme();
   renderHeaderCounters(state);
+  renderAccountStatus(state);
   renderHeroSpotlight(state);
   renderCategoryStrip(state);
   renderMarketGrid(state);
   renderCompareBar(state);
   renderOrdersView(state);
-  renderSwapView(state);
+  renderCommunityView(state);
   renderGreenView(state);
-  renderShopsView(state);
+  renderFeedbackView(state);
+  renderContactView(state);
   if (document.getElementById('cart-drawer')?.classList.contains('is-open')) {
     renderCartDrawer(state, currentDrawerTab, selectedCheckoutShip);
   }
@@ -101,8 +128,10 @@ function openBackdrop() {
 function closeAllOverlays() {
   document.getElementById('backdrop')?.classList.remove('is-open');
   document.getElementById('detail-modal')?.classList.remove('is-open');
+  document.getElementById('contact-seller-modal')?.classList.remove('is-open');
   document.getElementById('sell-modal')?.classList.remove('is-open');
   document.getElementById('compare-modal')?.classList.remove('is-open');
+  document.getElementById('community-modal')?.classList.remove('is-open');
   document.getElementById('cart-drawer')?.classList.remove('is-open');
 }
 
@@ -118,6 +147,7 @@ function openDrawer(tab = 'cart') {
 }
 
 function openDetailModal(productId) {
+  closeAllOverlays();
   trackRecentlyViewed(state, productId);
   saveState(state);
   renderMarketGrid(state);
@@ -126,15 +156,38 @@ function openDetailModal(productId) {
   document.getElementById('detail-modal')?.classList.add('is-open');
 }
 
+function openContactSellerModal(productId) {
+  closeAllOverlays();
+  renderContactSellerModal(state, productId);
+  openBackdrop();
+  document.getElementById('contact-seller-modal')?.classList.add('is-open');
+}
+
 function openSellModal() {
+  closeAllOverlays();
   openBackdrop();
   document.getElementById('sell-modal')?.classList.add('is-open');
 }
 
 function openCompareModal() {
+  closeAllOverlays();
   renderCompareModal(state);
   openBackdrop();
   document.getElementById('compare-modal')?.classList.add('is-open');
+}
+
+function openCommunityModal(mode = 'student') {
+  closeAllOverlays();
+  const modeInput = document.getElementById('comm-mode');
+  const titleEl = document.getElementById('community-modal-title');
+  if (modeInput) modeInput.value = mode;
+  if (titleEl) {
+    titleEl.textContent = mode === 'org'
+      ? 'Đăng ký đồng tổ chức cùng U2HAND (CLB / Đoàn thể)'
+      : 'Đăng ký tham gia sự kiện cộng đồng U2HAND';
+  }
+  openBackdrop();
+  document.getElementById('community-modal')?.classList.add('is-open');
 }
 
 function populateSelects() {
@@ -145,6 +198,7 @@ function populateSelects() {
   const binSelect = document.getElementById('bin-select');
   const estArea = document.getElementById('est-area');
   const estPartner = document.getElementById('est-partner');
+  const commEvent = document.getElementById('comm-event');
 
   if (sidebarArea) {
     sidebarArea.innerHTML = AREAS.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
@@ -162,6 +216,9 @@ function populateSelects() {
   if (binSelect) {
     binSelect.innerHTML = GREEN_BINS.map((b) => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('');
   }
+  if (commEvent) {
+    commEvent.innerHTML = COMMUNITY_EVENTS.map((ev) => `<option value="${ev.id}">${escapeHtml(ev.title)}</option>`).join('');
+  }
 }
 
 function drawQRCanvas() {
@@ -171,7 +228,7 @@ function drawQRCanvas() {
   const size = 144;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = '#141413';
+  ctx.fillStyle = '#0f172a';
   const cell = 6;
   const grid = size / cell;
   const seed = 'U2HAND-ULIS-2026-GREEN-MARKET';
@@ -197,9 +254,7 @@ function drawQRCanvas() {
 function syncSearchInputs(val) {
   state.filters.query = val;
   const h = document.getElementById('header-search-input');
-  const m = document.getElementById('mobile-search-input');
   if (h && h.value !== val) h.value = val;
-  if (m && m.value !== val) m.value = val;
   saveState(state);
   renderMarketGrid(state);
 }
@@ -211,21 +266,26 @@ function resetAllFilters() {
     area: 'Tất cả khu vực',
     maxPrice: 'all',
     minCondition: 0,
+    sellerType: 'all',
     swapOnly: false,
     shopOnly: false,
     shippableOnly: false,
+    ugreenOnly: false,
     sort: 'featured'
   };
   const h = document.getElementById('header-search-input');
-  const m = document.getElementById('mobile-search-input');
   if (h) h.value = '';
-  if (m) m.value = '';
-  document.getElementById('sidebar-area').value = 'Tất cả khu vực';
-  document.getElementById('filter-price').value = 'all';
-  document.getElementById('filter-condition').value = '0';
-  document.getElementById('filter-swap-only').checked = false;
-  document.getElementById('filter-shop-only').checked = false;
-  document.getElementById('filter-ship-only').checked = false;
+  const areaEl = document.getElementById('sidebar-area');
+  const priceEl = document.getElementById('filter-price');
+  const condEl = document.getElementById('filter-condition');
+  if (areaEl) areaEl.value = 'Tất cả khu vực';
+  if (priceEl) priceEl.value = 'all';
+  if (condEl) condEl.value = '0';
+  document.querySelectorAll('input[name="seller-type"]').forEach((r) => { r.checked = r.value === 'all'; });
+  ['filter-under-100k', 'filter-swap-only', 'filter-ugreen-only', 'filter-ship-only'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.checked = false;
+  });
   document.querySelectorAll('.sort-pill-btn').forEach((b) => {
     b.classList.toggle('is-active', b.dataset.sort === 'featured');
   });
@@ -237,6 +297,7 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
     const navBtn = e.target.closest('.nav-tab[data-view], [data-jump-view]');
     if (navBtn) {
+      e.preventDefault();
       switchView(navBtn.dataset.view || navBtn.dataset.jumpView);
       return;
     }
@@ -282,6 +343,8 @@ function bindEvents() {
       const { action, id } = actionEl.dataset;
       if (action === 'open-detail') {
         openDetailModal(id);
+      } else if (action === 'contact-seller') {
+        openContactSellerModal(id);
       } else if (action === 'toggle-wish') {
         const liked = toggleWishlist(state, id);
         saveState(state);
@@ -345,8 +408,17 @@ function bindEvents() {
         if (sw) {
           sw.status = 'Đã gửi đề nghị đổi';
           saveState(state);
-          renderSwapView(state);
+          renderCommunityView(state);
           showToast(`Đã gửi đề nghị đổi đồ tới ${sw.owner}!`);
+        }
+      } else if (action === 'join-event') {
+        if (!state.joinedEvents.includes(id)) {
+          state.joinedEvents.push(id);
+          saveState(state);
+          renderCommunityView(state);
+          showToast('Đã đăng ký tham gia sự kiện cùng cộng đồng ULIS!');
+        } else {
+          showToast('Bạn đã đăng ký sự kiện này rồi.');
         }
       }
       return;
@@ -355,12 +427,10 @@ function bindEvents() {
     if (e.target.id === 'reset-filters-btn' || e.target.id === 'sidebar-reset-btn') {
       resetAllFilters();
     }
-
     if (e.target.id === 'drawer-open-sell') {
       closeAllOverlays();
       openSellModal();
     }
-
     if (e.target.id === 'detail-boost-btn') {
       const pid = e.target.dataset.id;
       const res = redeemGreenReward(state, 'rw-boost', pid);
@@ -378,9 +448,34 @@ function bindEvents() {
     if (drawerTab) openDrawer(drawerTab.dataset.drawerTab);
   });
 
-  // Search inputs (Header + Mobile)
+  // Hero & CTA Jumps
+  document.getElementById('hero-join-btn')?.addEventListener('click', () => {
+    document.getElementById('home-register-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('reg-fullname')?.focus(), 250);
+  });
+  document.getElementById('market-sell-btn')?.addEventListener('click', openSellModal);
+  document.getElementById('guide-sell-btn')?.addEventListener('click', openSellModal);
+  document.getElementById('open-sell-btn')?.addEventListener('click', openSellModal);
+
+  const jumpToShopPortal = () => {
+    switchView('contact', false);
+    setTimeout(() => {
+      document.getElementById('shop-portal-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+  document.getElementById('market-shop-btn')?.addEventListener('click', jumpToShopPortal);
+  document.getElementById('partner-shop-cta')?.addEventListener('click', jumpToShopPortal);
+
+  document.getElementById('ugreen-join-cta')?.addEventListener('click', () => {
+    document.getElementById('ugreen-checkin-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('bottle-count')?.focus(), 250);
+  });
+
+  document.getElementById('open-event-join-btn')?.addEventListener('click', () => openCommunityModal('student'));
+  document.getElementById('open-co-org-btn')?.addEventListener('click', () => openCommunityModal('org'));
+
+  // Search inputs
   document.getElementById('header-search-input')?.addEventListener('input', (e) => syncSearchInputs(e.target.value));
-  document.getElementById('mobile-search-input')?.addEventListener('input', (e) => syncSearchInputs(e.target.value));
   document.getElementById('header-search-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     switchView('market');
@@ -388,6 +483,13 @@ function bindEvents() {
   });
 
   // Sidebar Filters
+  document.querySelectorAll('input[name="seller-type"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      state.filters.sellerType = e.target.value;
+      saveState(state);
+      renderMarketGrid(state);
+    });
+  });
   document.getElementById('sidebar-area')?.addEventListener('change', (e) => {
     state.filters.area = e.target.value;
     saveState(state);
@@ -395,6 +497,15 @@ function bindEvents() {
   });
   document.getElementById('filter-price')?.addEventListener('change', (e) => {
     state.filters.maxPrice = e.target.value;
+    const under100 = document.getElementById('filter-under-100k');
+    if (under100) under100.checked = e.target.value === '100000';
+    saveState(state);
+    renderMarketGrid(state);
+  });
+  document.getElementById('filter-under-100k')?.addEventListener('change', (e) => {
+    state.filters.maxPrice = e.target.checked ? '100000' : 'all';
+    const priceSelect = document.getElementById('filter-price');
+    if (priceSelect) priceSelect.value = state.filters.maxPrice;
     saveState(state);
     renderMarketGrid(state);
   });
@@ -403,18 +514,13 @@ function bindEvents() {
     saveState(state);
     renderMarketGrid(state);
   });
-  document.getElementById('filter-sort')?.addEventListener('change', (e) => {
-    state.filters.sort = e.target.value;
-    saveState(state);
-    renderMarketGrid(state);
-  });
   document.getElementById('filter-swap-only')?.addEventListener('change', (e) => {
     state.filters.swapOnly = e.target.checked;
     saveState(state);
     renderMarketGrid(state);
   });
-  document.getElementById('filter-shop-only')?.addEventListener('change', (e) => {
-    state.filters.shopOnly = e.target.checked;
+  document.getElementById('filter-ugreen-only')?.addEventListener('change', (e) => {
+    state.filters.ugreenOnly = e.target.checked;
     saveState(state);
     renderMarketGrid(state);
   });
@@ -424,7 +530,7 @@ function bindEvents() {
     renderMarketGrid(state);
   });
 
-  // Shipping Estimator in Orders View
+  // Shipping Estimator
   const updateEst = () => {
     renderShippingEstimatorResult(
       document.getElementById('est-area')?.value || 'KTX Ngoại ngữ (ULIS)',
@@ -444,11 +550,6 @@ function bindEvents() {
   document.getElementById('open-wish-btn')?.addEventListener('click', () => openDrawer('wishlist'));
   document.getElementById('open-points-btn')?.addEventListener('click', () => switchView('green'));
   document.getElementById('open-orders-header-btn')?.addEventListener('click', () => switchView('orders'));
-  document.getElementById('open-sell-btn')?.addEventListener('click', openSellModal);
-  document.getElementById('hero-sell-btn')?.addEventListener('click', openSellModal);
-  document.getElementById('hero-explore-btn')?.addEventListener('click', () => {
-    switchView('orders');
-  });
 
   document.getElementById('open-compare-btn')?.addEventListener('click', openCompareModal);
   document.getElementById('clear-compare-btn')?.addEventListener('click', () => {
@@ -463,7 +564,6 @@ function bindEvents() {
     if (e.key === 'Escape') closeAllOverlays();
   });
 
-  // Checkout ship partner live change inside drawer
   document.addEventListener('change', (e) => {
     if (e.target.id === 'chk-ship-partner') {
       selectedCheckoutShip = e.target.value;
@@ -471,7 +571,7 @@ function bindEvents() {
     }
   });
 
-  // Forms (Checkout, Negotiation Chat, Sell, Swap, Recycle, Shop, Survey)
+  // Upload real product photo in sell modal
   let uploadedDataUrl = '';
   document.getElementById('sell-file')?.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
@@ -484,6 +584,30 @@ function bindEvents() {
     reader.readAsDataURL(file);
   });
 
+  // Registration Form (Section 1)
+  document.getElementById('register-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = registerAccount(state, {
+      fullName: document.getElementById('reg-fullname').value,
+      dob: document.getElementById('reg-dob').value,
+      gender: document.getElementById('reg-gender').value,
+      major: document.getElementById('reg-major').value,
+      phone: document.getElementById('reg-phone').value,
+      email: document.getElementById('reg-email').value,
+      address: document.getElementById('reg-address').value,
+      role: document.getElementById('reg-role').value
+    });
+    if (res.ok) {
+      saveState(state);
+      renderAccountStatus(state);
+      renderGreenView(state);
+      showToast(`Chào mừng ${res.account.fullName} đã tham gia U2HAND!`);
+    } else {
+      showToast(res.reason);
+    }
+  });
+
+  // Delegated forms (Checkout & Negotiation Chat)
   document.addEventListener('submit', (e) => {
     if (e.target.id === 'intermediary-checkout-form') {
       e.preventDefault();
@@ -517,7 +641,6 @@ function bindEvents() {
         saveState(state);
         renderProductDetailModal(state, pid);
       }
-      return;
     }
   });
 
@@ -526,12 +649,15 @@ function bindEvents() {
     const res = publishProduct(state, {
       title: document.getElementById('sell-title').value,
       category: document.getElementById('sell-category').value,
+      sellerRole: document.getElementById('sell-role').value,
       price: document.getElementById('sell-price').value,
       originalPrice: document.getElementById('sell-original-price').value,
       conditionPct: document.getElementById('sell-condition').value,
       area: document.getElementById('sell-area').value,
       seller: document.getElementById('sell-seller').value,
+      contact: document.getElementById('sell-contact').value,
       description: document.getElementById('sell-desc').value,
+      ugreenEligible: document.getElementById('sell-ugreen').checked,
       shippable: document.getElementById('sell-shippable').checked,
       swapAccepted: document.getElementById('sell-swap').checked,
       swapWant: document.getElementById('sell-swap-want').value,
@@ -545,10 +671,35 @@ function bindEvents() {
       closeAllOverlays();
       switchView('market');
       renderAll();
-      showToast('Đăng tin thành công lên Chợ U2hand!');
+      showToast('Đăng tin thành công lên U2HAND Marketplace!');
     } else {
       showToast(res.reason);
     }
+  });
+
+  document.getElementById('community-register-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const evId = document.getElementById('comm-event').value;
+    const mode = document.getElementById('comm-mode').value;
+    const name = document.getElementById('comm-name').value.trim();
+    if (mode === 'org') {
+      state.coOrganizeRequests.push({
+        eventId: evId,
+        orgName: name,
+        unit: document.getElementById('comm-unit').value.trim(),
+        contact: document.getElementById('comm-contact').value.trim(),
+        note: document.getElementById('comm-note').value.trim(),
+        at: new Date().toISOString()
+      });
+      showToast(`Đã gửi đề nghị đồng tổ chức từ ${name}!`);
+    } else {
+      if (!state.joinedEvents.includes(evId)) state.joinedEvents.push(evId);
+      showToast(`Đã xác nhận ${name} tham gia sự kiện!`);
+    }
+    saveState(state);
+    e.target.reset();
+    closeAllOverlays();
+    renderCommunityView(state);
   });
 
   document.getElementById('swap-form')?.addEventListener('submit', (e) => {
@@ -565,7 +716,7 @@ function bindEvents() {
     });
     saveState(state);
     e.target.reset();
-    renderSwapView(state);
+    renderCommunityView(state);
     showToast('Đã đăng tin trao đổi chuyển trọ!');
   });
 
@@ -589,34 +740,36 @@ function bindEvents() {
       owner: document.getElementById('shop-owner').value.trim(),
       specialty: document.getElementById('shop-spec').value.trim(),
       area: document.getElementById('shop-area').value.trim(),
-      status: 'Đang chờ xét duyệt',
+      status: 'Đã ghi nhận hồ sơ',
       priority: false,
       itemsCount: 0
     });
     saveState(state);
     e.target.reset();
-    renderShopsView(state);
-    showToast('Đã gửi hồ sơ đăng ký Shop 2hand!');
+    renderContactView(state);
+    showToast('Đã gửi hồ sơ đăng ký Shop 2nd-hand!');
   });
 
   document.getElementById('survey-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    state.surveys.push({
-      rating: document.getElementById('survey-rating').value,
-      comment: document.getElementById('survey-comment').value.trim(),
-      at: new Date().toISOString()
+    const res = addFeedback(state, {
+      name: document.getElementById('survey-name').value,
+      faculty: document.getElementById('survey-faculty').value,
+      quote: document.getElementById('survey-comment').value
     });
-    state.greenPoints += 10;
-    state.pointHistory.unshift({
-      id: 'ph-' + Date.now(),
-      time: new Date().toLocaleDateString('vi-VN'),
-      action: 'Góp ý trải nghiệm U2hand',
-      delta: +10
-    });
-    saveState(state);
-    e.target.reset();
-    renderAll();
-    showToast('Cảm ơn bạn đã góp ý! Bạn được tặng +10 Điểm xanh.');
+    if (res.ok) {
+      state.surveys.push({
+        rating: document.getElementById('survey-rating').value,
+        comment: res.entry.quote,
+        at: new Date().toISOString()
+      });
+      saveState(state);
+      e.target.reset();
+      renderAll();
+      showToast('Cảm ơn bạn đã góp ý! Bạn được tặng +10 Điểm xanh.');
+    } else {
+      showToast(res.reason);
+    }
   });
 }
 
@@ -624,7 +777,7 @@ document.addEventListener('DOMContentLoaded', () => {
   populateSelects();
   bindEvents();
   drawQRCanvas();
-  switchView(state.activeView || 'market');
+  switchView(state.activeView || 'home', false);
   renderAll();
   initChatbot({
     getState: () => state,

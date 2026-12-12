@@ -1,5 +1,5 @@
 /**
- * U2hand Chatbot Widget (U2Bot — powered by ChatGPT-style / generated mascot)
+ * U2hand Chatbot Widget (U2Bot)
  */
 
 export function initChatbot({ getState, onNavigate, onOpenSell }) {
@@ -12,10 +12,10 @@ export function initChatbot({ getState, onNavigate, onOpenSell }) {
   const chipsEl = document.getElementById('chatbot-chips');
 
   const quickPrompts = [
-    'Đổi chai nhựa ở đâu?',
+    'Thu gom UGREEN ở đâu?',
     'Điểm xanh dùng làm gì?',
-    'Tìm đồ dưới 200k',
-    'Quy tắc giao dịch an toàn'
+    'Tìm đồ dưới 100k',
+    'Liên hệ Nhóm 15 ULIS'
   ];
 
   function appendMsg(text, who = 'bot') {
@@ -30,28 +30,28 @@ export function initChatbot({ getState, onNavigate, onOpenSell }) {
     const q = query.toLowerCase();
     const state = getState();
 
-    if (q.includes('chai') || q.includes('thùng') || q.includes('địa điểm')) {
-      return 'U2hand có 3 thùng thu gom chai nhựa tại ULIS: (1) Sân nhà A1, (2) Cổng KTX Ngoại ngữ, (3) Khu tự học Thư viện. Mỗi chai nhựa sạch được cộng +2 Điểm xanh!';
+    if (q.includes('chai') || q.includes('ugreen') || q.includes('thu gom') || q.includes('ở đâu')) {
+      return 'UGREEN tiếp nhận chai nhựa, chai thủy tinh & lọ đựng vào Thứ 6 hàng tuần (08:00–17:00) tại 3 trạm có mái che ở ULIS (Sảnh A1, Cổng KTX, Khu tự học Thư viện) và ngày hội Thứ Tư Xanh!';
     }
-    if (q.includes('điểm xanh') || q.includes('voucher') || q.includes('đổi điểm')) {
-      return `Bạn đang có ${state.greenPoints} Điểm xanh. Điểm xanh dùng để đổi quyền lợi trên U2hand như: Đẩy tin lên đầu (20đ), Mở huy hiệu Thành viên Xanh (35đ), Ưu tiên Shop 2hand (50đ) và đua Top 5 nhận quà canvas/bình nước!`;
+    if (q.includes('điểm') || q.includes('voucher') || q.includes('ưu đãi')) {
+      return `Bạn đang có ${state.greenPoints} Điểm xanh. Điểm UGREEN dùng để Đẩy tin (20đ), Mở huy hiệu Thành viên Xanh (35đ), Voucher giảm giá mua sắm (-15k) hoặc đổi quà túi canvas/bình nước!`;
     }
-    if (q.includes('200k') || q.includes('rẻ') || q.includes('dưới')) {
-      const cheap = state.products.filter((p) => p.price <= 200000).slice(0, 3);
-      return `Gợi ý đồ giá mềm <= 200k đang sẵn có: ${cheap.map((p) => `${p.title} (${p.price === 0 ? '0đ' : (p.price / 1000) + 'k'})`).join(' • ')}. Bạn bấm bộ lọc Giá tối đa 200.000đ ở Chợ để xem hết nhé!`;
+    if (q.includes('100k') || q.includes('200k') || q.includes('rẻ') || q.includes('dưới')) {
+      const cheap = state.products.filter((p) => p.price <= 100000).slice(0, 3);
+      return `Gợi ý đồ <= 100k tại ULIS: ${cheap.map((p) => `${p.title} (${p.price === 0 ? '0đ' : (p.price / 1000) + 'k'})`).join(' • ')}. Bạn vào Marketplace tích chọn "Dưới 100.000đ" nhé!`;
     }
-    if (q.includes('an toàn') || q.includes('quy tắc') || q.includes('lừa đảo')) {
-      return 'Quy tắc giao dịch an toàn U2hand: (1) Hai bên tự thỏa thuận giá trực tiếp; (2) Luôn hẹn gặp kiểm tra đồ tại nơi đông người như Sảnh A1, Cổng KTX hoặc Thư viện ULIS; (3) Không chuyển khoản đặt cọc trước khi xem hàng.';
+    if (q.includes('liên hệ') || q.includes('nhóm') || q.includes('hotline') || q.includes('sđt')) {
+      return 'Liên hệ U2HAND (Nhóm 15 ULIS): SĐT 0971 208 207 (Trần Hiền Đan Anh - Trưởng nhóm), Email: trandananh9@gmail.com, Facebook: U2hand for Ulisers, TikTok: @u2hand.ulis.';
     }
-    if (q.includes('chuyển trọ') || q.includes('đổi đồ')) {
-      onNavigate('swap');
-      return 'Mình đã mở mục "Chuyển trọ & Đổi đồ" cho bạn! Bạn có thể đăng combo đồ sắp chuyển phòng và chọn món đồ muốn đổi 1-1 không cần tốn tiền.';
+    if (q.includes('sự kiện') || q.includes('hoạt động') || q.includes('cộng đồng')) {
+      onNavigate('community');
+      return 'Mình đã mở mục Hoạt động cộng đồng! U2HAND có Thứ Tư Xanh, Exchange Fair (Sảnh B2), ULIS Book Pass Week và Đổi đồ cũ lấy cây xanh cùng CLB Ngoại ngữ Xanh.';
     }
     if (q.includes('đăng bán') || q.includes('bán đồ')) {
       onOpenSell();
-      return 'Mình đã mở biểu mẫu Đăng bán cho bạn. Bạn có thể chọn dùng 20 Điểm xanh để đẩy tin lên đầu ngay khi đăng!';
+      return 'Mình đã mở biểu mẫu Đăng bán trên U2HAND Marketplace cho bạn!';
     }
-    return 'Mình là U2Bot — Trợ lý Xanh của U2hand. Bạn có thể hỏi mình về: 3 điểm thu gom chai nhựa tại ULIS, cách dùng Điểm xanh, gợi ý đồ dưới 200k, đổi đồ chuyển trọ hoặc quy tắc giao dịch an toàn!';
+    return 'Mình là U2Bot — Trợ lý Xanh của U2HAND. Bạn có thể hỏi về lịch thu gom UGREEN Thứ 6, đồ dưới 100k, sự kiện cộng đồng ULIS hoặc thông tin liên hệ Nhóm 15!';
   }
 
   function handleSend(text) {
@@ -77,7 +77,7 @@ export function initChatbot({ getState, onNavigate, onOpenSell }) {
     const open = panel.classList.toggle('is-open');
     launcher.setAttribute('aria-expanded', String(open));
     if (open && messagesEl.children.length === 0) {
-      appendMsg('Xin chào! Mình là U2Bot. Mình có thể giúp bạn săn đồ cũ ULIS, đổi đồ chuyển trọ hoặc tích Điểm xanh từ chai nhựa.', 'bot');
+      appendMsg('Xin chào! Mình là U2Bot. Bạn muốn tìm giáo trình/đồ cũ ULIS, xem video giới thiệu hay tham gia UGREEN Thứ 6?', 'bot');
     }
     if (open) input.focus();
   });

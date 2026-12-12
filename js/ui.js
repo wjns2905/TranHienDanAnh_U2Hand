@@ -1,6 +1,5 @@
 /**
- * U2hand UI Renderers
- * Editorial Commerce Views, Shipping Partners Estimator, Escrow Tracker, Negotiation Chat, Compare
+ * U2hand UI Renderers — 7 Sections & 3D Glass Minimalism
  */
 
 import {
@@ -10,13 +9,16 @@ import {
   LEADERBOARD,
   MEETUP_SPOTS,
   SHIPPING_PARTNERS,
-  PAYMENT_METHODS
-} from './data.js';
+  PAYMENT_METHODS,
+  UGREEN_BASE_STATS,
+  COMMUNITY_EVENTS,
+  TEAM_MEMBERS
+} from './data.js?v=5';
 import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js';
+} from './state.js?v=5';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -41,6 +43,22 @@ export function showToast(message) {
   }, 2800);
 }
 
+export function renderAccountStatus(state) {
+  const el = document.getElementById('account-status-banner');
+  if (!el) return;
+  if (!state.account) {
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `
+    <div class="surface-card" style="padding:0.65rem 0.9rem;background:var(--accent-soft);border-color:var(--accent-soft-border);display:flex;align-items:center;gap:0.65rem;">
+      <span class="tag tag-eco">${state.account.verifiedUlis ? 'Đã xác thực ULIS' : 'Tài khoản đã tạo'}</span>
+      <span style="font-size:0.84rem;font-weight:600;">${escapeHtml(state.account.fullName)}</span>
+      <span style="font-size:0.78rem;color:var(--text-secondary);">(${escapeHtml(state.account.role)} · ${escapeHtml(state.account.major || 'ULIS')})</span>
+    </div>
+  `;
+}
+
 export function renderHeroSpotlight(state) {
   const el = document.getElementById('flash-deals-grid');
   if (!el) return;
@@ -58,10 +76,10 @@ export function renderHeroSpotlight(state) {
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover;">
           ${pct > 0 ? `<span class="card-discount-flag">-${pct}%</span>` : ''}
         </div>
-        <div style="padding:0.65rem;width:100%;">
+        <div style="padding:0.7rem;width:100%;">
           <div class="mono-num" style="font-weight:700;font-size:0.98rem;color:var(--accent-text);">${formatVND(item.price)}</div>
-          <div style="font-size:0.78rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0.15rem;">${escapeHtml(item.title)}</div>
-          <div style="margin-top:0.4rem;">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0.15rem;">${escapeHtml(item.title)}</div>
+          <div style="margin-top:0.42rem;">
             <div class="progress-track"><div class="progress-fill" style="width:${item.conditionPct}%;"></div></div>
             <div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.2rem;">Độ mới ${item.conditionPct}% · ${escapeHtml(item.area)}</div>
           </div>
@@ -77,12 +95,10 @@ export function renderCategoryStrip(state) {
   const icons = {
     all: '<rect x="3" y="3" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-face)" stroke="#059669" stroke-width="1.2"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/>',
     textbooks: '<rect x="5" y="3" width="13" height="16" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="7" y="5" width="13" height="16" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/><path d="M10.5 10h6M10.5 13.5h4.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>',
-    appliances: '<path d="M12 3a6.5 6.5 0 0 0-4.2 11.45c.6.52.95 1.24 1.04 2.05h6.32c.09-.81.44-1.53 1.04-2.05A6.5 6.5 0 0 0 12 3Z" fill="url(#g-glass-amber)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2"/><rect x="9" y="17.5" width="6" height="3.2" rx="1.4" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/>',
-    furniture: '<rect x="5" y="5" width="14" height="7" rx="2.2" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="3.5" y="10.5" width="17" height="6" rx="2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><path d="M6.5 16.5v4M17.5 16.5v4" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/>',
     fashion: '<path d="M15.8 3.6 20 6.2l-1.9 4.1-2.1-.9V20H8V9.4l-2.1.9L4 6.2l4.2-2.6a4 4 0 0 0 7.6 0Z" fill="url(#g-glass-face)" stroke="#059669" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 4.2a2.8 2.8 0 0 0 5 0" stroke="#047857" stroke-width="1.4" stroke-linecap="round"/>',
-    tech: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" stroke="#047857" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><rect x="16" y="13" width="4.5" height="7" rx="2.2" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/>',
-    mobility: '<circle cx="6.5" cy="16.5" r="3.8" fill="url(#g-glass-slate)" stroke="#475569" stroke-width="1.4"/><circle cx="17.5" cy="16.5" r="3.8" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2"/><path d="M6.5 16.5 10.5 9.5h4.2l2.8 7M10.5 9.5 8.5 7" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
-    free: '<rect x="4" y="10.5" width="16" height="10" rx="2.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/><rect x="3" y="6.8" width="18" height="4.2" rx="1.6" fill="url(#g-glass-slate)" stroke="#059669" stroke-width="1.2"/><path d="M12 7v13.5" stroke="#ffffff" stroke-width="1.6"/>'
+    appliances: '<path d="M12 3a6.5 6.5 0 0 0-4.2 11.45c.6.52.95 1.24 1.04 2.05h6.32c.09-.81.44-1.53 1.04-2.05A6.5 6.5 0 0 0 12 3Z" fill="url(#g-glass-amber)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2"/><rect x="9" y="17.5" width="6" height="3.2" rx="1.4" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/>',
+    study: '<rect x="5" y="5" width="14" height="7" rx="2.2" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="3.5" y="10.5" width="17" height="6" rx="2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><path d="M6.5 16.5v4M17.5 16.5v4" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/>',
+    tech: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" stroke="#047857" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><rect x="16" y="13" width="4.5" height="7" rx="2.2" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/>'
   };
 
   el.innerHTML = CATEGORIES.map((c) => {
@@ -110,7 +126,7 @@ export function renderMarketGrid(state) {
     grid.innerHTML = `
       <div class="empty-state" style="grid-column: 1 / -1;">
         <h3 style="margin:0 0 0.4rem;">Không tìm thấy món đồ phù hợp</h3>
-        <p style="margin:0 0 1rem;">Thử nới rộng bộ lọc khu vực, độ mới hoặc mức giá nhé.</p>
+        <p style="margin:0 0 1rem;">Thử nới rộng bộ lọc khu vực, đối tượng bán hoặc mức giá nhé.</p>
         <button type="button" class="btn btn-secondary" id="reset-filters-btn">Đặt lại bộ lọc</button>
       </div>
     `;
@@ -128,8 +144,8 @@ export function renderMarketGrid(state) {
 
     let cornerTag = '';
     if (item.sold) cornerTag = '<span class="card-corner-tag">Đã bán</span>';
-    else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag is-shop">Shop 2hand</span>';
-    else if (item.isBoosted) cornerTag = '<span class="card-corner-tag">Ưu tiên Xanh</span>';
+    else if (item.isShop2hand) cornerTag = '<span class="card-corner-tag is-shop">Shop 2nd-hand</span>';
+    else cornerTag = '<span class="card-corner-tag">Sinh viên ULIS</span>';
 
     return `
       <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
@@ -149,12 +165,13 @@ export function renderMarketGrid(state) {
         </div>
         <div class="card-body">
           <h3 class="card-title" data-action="open-detail" data-id="${item.id}">${escapeHtml(item.title)}</h3>
+          ${item.ugreenEligible ? `<div class="card-ugreen-note">${escapeHtml(item.ugreenNote || 'Áp dụng ưu đãi UGREEN')}</div>` : `<div class="card-ugreen-note" style="color:var(--text-muted);">${escapeHtml(item.conditionLabel || `Mới ${item.conditionPct}%`)}</div>`}
           <div class="card-price-row">
             <span class="card-price">${formatVND(item.price)}</span>
             ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
           </div>
           <div class="card-meta-sub">
-            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.area)} · ${item.shippable ? 'Ship 15k' : 'Hẹn 0đ'}</span>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.area)}</span>
             <span class="card-rating mono-num">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
               ${item.rating.toFixed(1)}
@@ -169,11 +186,18 @@ export function renderMarketGrid(state) {
               ${item.sold ? 'Đã bán' : (inCart ? 'Trong giỏ' : 'Thêm giỏ')}
             </button>
             <button type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-action="contact-seller"
+                    data-id="${item.id}">
+              Liên hệ
+            </button>
+            <button type="button"
                     class="btn ${inCompare ? 'btn-soft' : 'btn-secondary'} btn-sm"
                     data-action="toggle-compare"
                     data-id="${item.id}"
                     title="So sánh sản phẩm"
-                    aria-label="So sánh sản phẩm">
+                    aria-label="So sánh sản phẩm"
+                    style="padding-inline:0.5rem;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
             </button>
           </div>
@@ -213,6 +237,45 @@ export function renderRecentlyViewed(state) {
       </div>
     </button>
   `).join('');
+}
+
+export function renderContactSellerModal(state, productId) {
+  const body = document.getElementById('contact-seller-body');
+  const product = state.products.find((p) => p.id === productId);
+  if (!body || !product) return;
+
+  const roleLabel = product.isShop2hand ? 'Shop 2nd-hand đối tác' : 'Sinh viên ULIS';
+  body.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:0.9rem;">
+      <div class="surface-card" style="padding:0.9rem;background:var(--bg-subtle);display:flex;gap:0.85rem;align-items:center;">
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" style="width:62px;height:62px;object-fit:cover;border-radius:10px;flex-shrink:0;">
+        <div style="min-width:0;">
+          <div style="font-weight:700;font-size:0.94rem;">${escapeHtml(product.title)}</div>
+          <div class="mono-num" style="color:var(--accent-text);font-weight:700;font-size:0.95rem;">${formatVND(product.price)}</div>
+        </div>
+      </div>
+
+      <div class="surface-card" style="padding:0.9rem;display:flex;flex-direction:column;gap:0.35rem;font-size:0.86rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <strong>${escapeHtml(product.seller)}</strong>
+          <span class="tag ${product.isShop2hand ? 'tag-warn' : 'tag-eco'}">${roleLabel}</span>
+        </div>
+        <div><span style="color:var(--text-muted);">Khu vực giao nhận ưu tiên:</span> <strong>${escapeHtml(product.area)}</strong></div>
+        <div><span style="color:var(--text-muted);">Kênh liên hệ:</span> <span class="mono-num">${escapeHtml(product.sellerContact || '0971208207 · Messenger')}</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+        <a href="https://www.facebook.com/share/1AHx5CJNBa/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Nhắn tin Messenger / FB</a>
+        <a href="tel:0971208207" class="btn btn-eco btn-sm">Liên hệ Zalo / SĐT</a>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm" data-action="open-detail" data-id="${product.id}">Mở khung chat &amp; thương lượng trên web</button>
+
+      <div class="surface-card" style="padding:0.78rem;background:var(--status-warn-bg);border-color:rgba(217,119,6,0.2);font-size:0.8rem;color:var(--status-warn-text);">
+        <strong>Lưu ý an toàn giao dịch:</strong> Sinh viên nên hẹn giao nhận trực tiếp tại khuôn viên trường ULIS hoặc các điểm công cộng lân cận và kiểm tra kỹ món đồ trước khi thanh toán.
+      </div>
+    </div>
+  `;
 }
 
 export function renderCompareBar(state) {
@@ -263,8 +326,8 @@ export function renderCompareModal(state) {
             ${items.map((p) => `<td>${escapeHtml(p.area)}</td>`).join('')}
           </tr>
           <tr>
-            <td><strong>Vận chuyển</strong></td>
-            ${items.map((p) => `<td>${p.shippable ? 'Hẹn ULIS 0đ / Ship từ 15k' : 'Hẹn trực tiếp ULIS'}</td>`).join('')}
+            <td><strong>Ưu đãi UGREEN</strong></td>
+            ${items.map((p) => `<td>${escapeHtml(p.ugreenNote || 'Không áp dụng')}</td>`).join('')}
           </tr>
           <tr>
             <td><strong>Nhận đổi đồ</strong></td>
@@ -346,7 +409,7 @@ export function renderShippingEstimatorResult(area, partnerId) {
     const fee = calculateShippingFee(sp.id, area, 1);
     const active = sp.id === partnerId;
     return `
-      <div class="surface-card" style="padding:0.85rem;border-color:${active ? 'var(--text-primary)' : 'var(--border-subtle)'};">
+      <div class="surface-card" style="padding:0.85rem;border-color:${active ? 'var(--accent-primary)' : 'var(--border-subtle)'};">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
           <strong style="font-size:0.9rem;">${escapeHtml(sp.name)}</strong>
           <span class="mono-num" style="font-weight:700;color:${fee === 0 ? 'var(--accent-text)' : 'var(--text-primary)'};">${fee === 0 ? '0đ' : formatVND(fee)}</span>
@@ -356,6 +419,42 @@ export function renderShippingEstimatorResult(area, partnerId) {
       </div>
     `;
   }).join('');
+}
+
+export function renderCommunityView(state) {
+  const eventsEl = document.getElementById('community-events-grid');
+  if (eventsEl) {
+    eventsEl.innerHTML = COMMUNITY_EVENTS.map((ev) => {
+      const joined = state.joinedEvents.includes(ev.id);
+      const toneClass = ev.badgeTone === 'warn' ? 'tag-warn' : (ev.badgeTone === 'info' ? 'tag-info' : 'tag-eco');
+      return `
+        <article class="event-card">
+          <div class="event-card-media">
+            <img src="${escapeHtml(ev.image)}" alt="${escapeHtml(ev.title)}" loading="lazy">
+            <span class="card-corner-tag" style="top:0.65rem;left:0.65rem;">${escapeHtml(ev.badge)}</span>
+          </div>
+          <div class="event-card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="tag ${toneClass}">${escapeHtml(ev.badge)}</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(ev.partner)}</span>
+            </div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.02rem;line-height:1.3;">${escapeHtml(ev.title)}</h3>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--accent-text);">${escapeHtml(ev.schedule)}</div>
+            <ul style="margin:0;padding-left:1.1rem;font-size:0.83rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.3rem;">
+              ${ev.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+            </ul>
+            <div style="margin-top:auto;padding-top:0.55rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn ${joined ? 'btn-soft' : 'btn-primary'} btn-sm" data-action="join-event" data-id="${ev.id}">
+                ${joined ? 'Đã đăng ký tham gia ✓' : 'Đăng ký tham gia sự kiện'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  renderSwapView(state);
 }
 
 export function renderSwapView(state) {
@@ -394,6 +493,13 @@ export function renderGreenView(state) {
     badgeStatus.textContent = state.hasGreenBadge ? 'Đã kích hoạt Thành viên Xanh' : 'Chưa mở khóa huy hiệu';
   }
 
+  const statBottles = document.getElementById('ugreen-stat-bottles');
+  const statPoints = document.getElementById('ugreen-stat-points');
+  const statUsers = document.getElementById('ugreen-stat-users');
+  if (statBottles) statBottles.textContent = new Intl.NumberFormat('vi-VN').format(UGREEN_BASE_STATS.bottlesCollected + state.bottlesRecycled) + '+';
+  if (statPoints) statPoints.textContent = new Intl.NumberFormat('vi-VN').format(UGREEN_BASE_STATS.pointsRedeemed + state.greenPoints) + '+';
+  if (statUsers) statUsers.textContent = new Intl.NumberFormat('vi-VN').format(UGREEN_BASE_STATS.participants + (state.account ? 1 : 0)) + '+';
+
   const binsEl = document.getElementById('green-bins-list');
   if (binsEl) {
     const sortedBins = [...GREEN_BINS].sort((a, b) => b.bottlesToday - a.bottlesToday);
@@ -407,9 +513,10 @@ export function renderGreenView(state) {
             <span class="tag tag-neutral">${escapeHtml(b.code)}</span>
           </div>
           <strong style="font-size:0.92rem;">${escapeHtml(b.name)}</strong>
-          <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(b.hours)}</div>
+          <div style="font-size:0.79rem;color:var(--text-secondary);">${escapeHtml(b.hours)}</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(b.status)}</div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
-          <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">Hôm nay: ${b.bottlesToday} chai nhựa</div>
+          <div class="mono-num" style="font-size:0.8rem;color:var(--accent-text);">Hôm nay: ${b.bottlesToday} chai lọ</div>
         </div>
       `;
     }).join('');
@@ -526,7 +633,54 @@ export function renderGreenView(state) {
   }
 }
 
-export function renderShopsView(state) {
+export function renderFeedbackView(state) {
+  const listEl = document.getElementById('feedback-list');
+  const badgeEl = document.getElementById('feedback-total-badge');
+  if (!listEl) return;
+
+  if (badgeEl) {
+    badgeEl.textContent = `${state.feedbacks.length} phản hồi thực tế`;
+  }
+
+  listEl.innerHTML = state.feedbacks.map((fb) => {
+    const initials = fb.name.trim().split(/\s+/).slice(-2).map((w) => w[0]?.toUpperCase() || '').join('');
+    return `
+      <article class="feedback-card">
+        <div class="feedback-head">
+          ${fb.avatar
+            ? `<img src="${escapeHtml(fb.avatar)}" alt="${escapeHtml(fb.name)}" class="portrait-avatar" loading="lazy">`
+            : `<span class="portrait-monogram">${escapeHtml(initials)}</span>`}
+          <div>
+            <strong style="display:block;font-size:0.94rem;">${escapeHtml(fb.name)}</strong>
+            <span class="tag tag-neutral" style="margin-top:0.18rem;">${escapeHtml(fb.faculty)}</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.58;">“${escapeHtml(fb.quote)}”</p>
+      </article>
+    `;
+  }).join('');
+}
+
+export function renderContactView(state) {
+  const teamEl = document.getElementById('team-grid');
+  if (teamEl) {
+    teamEl.innerHTML = TEAM_MEMBERS.map((m) => `
+      <article class="team-card">
+        ${m.avatar
+          ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="team-photo" loading="lazy">`
+          : `<span class="team-monogram">${escapeHtml(m.initials)}</span>`}
+        <div>
+          <strong style="display:block;font-size:0.93rem;">${escapeHtml(m.name)}</strong>
+          <span class="tag ${m.role.includes('Trưởng') ? 'tag-eco' : 'tag-neutral'}" style="margin-top:0.25rem;">${escapeHtml(m.role)}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);">
+          <div class="mono-num">MSV: ${escapeHtml(m.msv)}</div>
+          <div>${escapeHtml(m.faculty)}</div>
+        </div>
+      </article>
+    `).join('');
+  }
+
   const shopsEl = document.getElementById('shops-list');
   if (!shopsEl) return;
   const sortedShops = [...state.shops].sort((a, b) => b.itemsCount - a.itemsCount);
@@ -657,7 +811,7 @@ export function renderCartDrawer(state, activeTab = 'cart', selectedShip = 'pick
       </div>
       <div class="field">
         <label for="chk-phone">SĐT / Zalo liên hệ</label>
-        <input id="chk-phone" class="input" required placeholder="VD: 0987xxxxxx">
+        <input id="chk-phone" class="input" required placeholder="VD: 0971xxxxxx">
       </div>
       <div class="field">
         <label for="chk-dest">${selectedShip === 'pickup' ? 'Điểm hẹn tại ULIS' : 'Địa chỉ phòng trọ / KTX nhận hàng'}</label>
@@ -677,7 +831,7 @@ export function renderCartDrawer(state, activeTab = 'cart', selectedShip = 'pick
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary">Đặt đơn qua trung gian U2hand</button>
+      <button type="submit" class="btn btn-primary">Đặt đơn qua trung gian U2HAND</button>
     </form>
   `;
 }
@@ -696,10 +850,10 @@ export function renderProductDetailModal(state, productId) {
       <div>
         <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);">
         <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.7rem;">
-          <span class="tag tag-neutral">Mới ${product.conditionPct}%</span>
+          <span class="tag tag-neutral">${escapeHtml(product.conditionLabel || `Mới ${product.conditionPct}%`)}</span>
           <span class="tag tag-neutral">${escapeHtml(product.area)}</span>
-          ${product.isBoosted ? '<span class="tag tag-eco">Ưu tiên Xanh</span>' : ''}
-          ${product.isShop2hand ? '<span class="tag tag-info">Shop 2hand</span>' : ''}
+          ${product.ugreenEligible ? `<span class="tag tag-eco">${escapeHtml(product.ugreenNote || 'Ưu đãi UGREEN')}</span>` : ''}
+          ${product.isShop2hand ? '<span class="tag tag-info">Shop 2nd-hand đối tác</span>' : '<span class="tag tag-eco">Sinh viên ULIS</span>'}
         </div>
 
         <!-- In-App Negotiation Chat -->
@@ -727,8 +881,8 @@ export function renderProductDetailModal(state, productId) {
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
         <h2 style="margin:0;font-family:var(--font-display);font-size:1.3rem;line-height:1.25;">${escapeHtml(product.title)}</h2>
         <div style="display:flex;align-items:baseline;gap:0.6rem;">
-          <span class="mono-num" style="font-size:1.45rem;font-weight:700;">${formatVND(product.price)}</span>
-          ${product.originalPrice ? `<span class="mono-num" style="font-size:0.88rem;color:var(--text-muted);text-decoration:line-through;">${formatVND(product.originalPrice)}</span>` : ''}
+          <span class="mono-num" style="font-size:1.45rem;font-weight:700;color:var(--accent-text);">${formatVND(product.price)}</span>
+          ${product.originalPrice ? `<span class="mono-num" style="font-size:0.88rem;color:var(--text-muted);text-decoration:line-through;">Giá gốc: ${formatVND(product.originalPrice)}</span>` : ''}
         </div>
         <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(product.description)}</p>
 
@@ -739,7 +893,6 @@ export function renderProductDetailModal(state, productId) {
           </div>
         ` : ''}
 
-        <!-- Shipping Partner Options inside Product Detail -->
         <div class="surface-card" style="padding:0.8rem;background:var(--bg-subtle);">
           <div style="font-size:0.8rem;font-weight:600;margin-bottom:0.45rem;">Tùy chọn giao nhận &amp; Đối tác ship</div>
           <div style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.81rem;">
@@ -750,12 +903,12 @@ export function renderProductDetailModal(state, productId) {
           </div>
         </div>
 
-        <div class="surface-card" style="padding:0.75rem;display:flex;justify-content:space-between;align-items:center;">
+        <div class="surface-card" style="padding:0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
           <div>
             <div style="font-weight:600;font-size:0.9rem;">${escapeHtml(product.seller)}</div>
             <div style="font-size:0.76rem;color:var(--accent-text);">${escapeHtml(product.sellerBadge)} · ★ ${product.rating.toFixed(1)}</div>
           </div>
-          <span class="tag tag-eco">Bảo vệ thanh toán 24h</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="contact-seller" data-id="${product.id}">Liên hệ người bán</button>
         </div>
 
         <div style="display:flex;gap:0.55rem;flex-wrap:wrap;padding-top:0.2rem;">

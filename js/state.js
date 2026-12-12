@@ -1,16 +1,17 @@
 /**
- * U2hand Marketplace State, Intermediary Escrow & Shipping Logic
+ * U2hand Marketplace State, Account, UGREEN, Community & Intermediary Escrow Logic
  */
 
 import {
   INITIAL_PRODUCTS,
   INITIAL_SWAPS,
   INITIAL_SHOPS,
+  INITIAL_FEEDBACKS,
   GREEN_REWARDS,
   SHIPPING_PARTNERS
-} from './data.js';
+} from './data.js?v=5';
 
-export const STORAGE_KEY = 'u2hand_app_state_v2';
+export const STORAGE_KEY = 'u2hand_app_state_v3';
 
 export function formatVND(amount) {
   if (amount === 0) return '0đ (Tặng)';
@@ -28,36 +29,42 @@ export function calculateShippingFee(partnerId, area = 'KTX Ngoại ngữ (ULIS)
 export function createDefaultState() {
   return {
     theme: 'light',
-    activeView: 'market',
+    activeView: 'home',
+    account: null,
     filters: {
       query: '',
       category: 'all',
       area: 'Tất cả khu vực',
       maxPrice: 'all',
       minCondition: 0,
+      sellerType: 'all',
       swapOnly: false,
       shopOnly: false,
       shippableOnly: false,
+      ugreenOnly: false,
       sort: 'featured'
     },
     products: structuredClone(INITIAL_PRODUCTS).map((p) => ({
       ...p,
-      shippable: p.category !== 'mobility',
+      shippable: p.id !== 'p-104',
       sold: false,
       isMine: false
     })),
     swaps: structuredClone(INITIAL_SWAPS),
     shops: structuredClone(INITIAL_SHOPS),
+    feedbacks: structuredClone(INITIAL_FEEDBACKS),
+    joinedEvents: [],
+    coOrganizeRequests: [],
     cart: [],
-    wishlist: ['p-101', 'p-106'],
+    wishlist: ['p-113', 'p-101'],
     compareIds: [],
-    recentlyViewed: ['p-101', 'p-102'],
+    recentlyViewed: ['p-113', 'p-102'],
     chats: {},
     orders: [
       {
         id: 'U2H-842190',
         trackingCode: 'GHTK-ULIS-8421',
-        createdAt: '01/12/2026, 15:20',
+        createdAt: '09/12/2026, 15:20',
         buyerName: 'Mai Anh',
         phone: '0987***412',
         deliveryMode: 'ahamove',
@@ -72,7 +79,7 @@ export function createDefaultState() {
         stepIndex: 2,
         disputeReason: '',
         ratingGiven: 0,
-        items: [{ id: 'p-102', title: 'Đèn bàn học chống cận cảm ứng 3 chế độ ánh sáng', price: 120000, seller: 'Đan Anh' }]
+        items: [{ id: 'p-102', title: 'Đèn bàn học chống cận cảm ứng 3 chế độ ánh sáng (Bản sạc USB)', price: 120000, seller: 'Đan Anh' }]
       }
     ],
     greenPoints: 65,
@@ -80,11 +87,11 @@ export function createDefaultState() {
     hasGreenBadge: true,
     unlockedPerks: ['rw-badge'],
     pointHistory: [
-      { id: 'ph-1', time: '01/12/2026', action: 'Đổi 15 chai nhựa tại Sân A1 ULIS', delta: +30 },
-      { id: 'ph-2', time: '01/12/2026', action: 'Hoàn thành góp ý trải nghiệm U2hand', delta: +20 },
-      { id: 'ph-3', time: '02/12/2026', action: 'Đổi 10 chai nhựa tại Cổng KTX', delta: +20 },
-      { id: 'ph-4', time: '02/12/2026', action: 'Mở khóa Huy hiệu Thành viên Xanh', delta: -35 },
-      { id: 'ph-5', time: '02/12/2026', action: 'Thưởng chào mừng thành viên mới', delta: +30 }
+      { id: 'ph-1', time: '08/12/2026', action: 'Đổi 15 chai nhựa tại Trạm A1 ULIS', delta: +30 },
+      { id: 'ph-2', time: '08/12/2026', action: 'Hoàn thành góp ý trải nghiệm U2hand', delta: +20 },
+      { id: 'ph-3', time: '09/12/2026', action: 'Đổi 10 chai nhựa tại Cổng KTX', delta: +20 },
+      { id: 'ph-4', time: '09/12/2026', action: 'Mở khóa Huy hiệu Thành viên Xanh', delta: -35 },
+      { id: 'ph-5', time: '09/12/2026', action: 'Thưởng chào mừng thành viên mới', delta: +30 }
     ],
     surveys: []
   };
@@ -94,17 +101,21 @@ export function filterAndSortProducts(products, filters) {
   const q = (filters.query || '').trim().toLowerCase();
   const maxPriceNum = filters.maxPrice === 'all' ? Infinity : Number(filters.maxPrice);
   const minCond = Number(filters.minCondition || 0);
+  const sellerType = filters.sellerType || 'all';
 
   const list = products.filter((item) => {
     if (filters.category && filters.category !== 'all' && item.category !== filters.category) return false;
     if (filters.area && filters.area !== 'Tất cả khu vực' && item.area !== filters.area) return false;
+    if (sellerType === 'student' && item.isShop2hand) return false;
+    if (sellerType === 'shop' && !item.isShop2hand) return false;
     if (filters.swapOnly && !item.swapAccepted) return false;
     if (filters.shopOnly && !item.isShop2hand) return false;
     if (filters.shippableOnly && !item.shippable) return false;
+    if (filters.ugreenOnly && !item.ugreenEligible) return false;
     if (item.conditionPct < minCond) return false;
     if (Number.isFinite(maxPriceNum) && item.price > maxPriceNum) return false;
     if (q) {
-      const hay = `${item.title} ${item.description} ${item.area} ${item.seller} ${item.swapWant || ''}`.toLowerCase();
+      const hay = `${item.title} ${item.description} ${item.area} ${item.seller} ${item.swapWant || ''} ${item.ugreenNote || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -132,6 +143,27 @@ export function filterAndSortProducts(products, filters) {
       });
   }
   return sorted;
+}
+
+export function registerAccount(state, payload) {
+  const fullName = (payload.fullName || '').trim();
+  const email = (payload.email || '').trim();
+  if (!fullName || !email) {
+    return { ok: false, reason: 'Vui lòng nhập đầy đủ họ tên và email.' };
+  }
+  state.account = {
+    fullName,
+    dob: payload.dob || '',
+    gender: payload.gender || 'Nữ',
+    major: (payload.major || '').trim(),
+    address: (payload.address || '').trim(),
+    phone: (payload.phone || '').trim(),
+    email,
+    role: payload.role || 'Cả hai',
+    verifiedUlis: email.toLowerCase().includes('ulis') || email.toLowerCase().includes('vnu') || Boolean(payload.msv),
+    createdAt: new Date().toISOString()
+  };
+  return { ok: true, account: state.account };
 }
 
 export function addToCart(state, productId) {
@@ -288,7 +320,7 @@ export function recycleBottles(state, bottleCount, binName) {
   state.pointHistory.unshift({
     id: 'ph-' + Date.now(),
     time: new Date().toLocaleDateString('vi-VN'),
-    action: `Đổi ${count} chai nhựa tại ${binName}`,
+    action: `Đổi ${count} chai lọ tại ${binName}`,
     delta: +earned
   });
   return { ok: true, earned };
@@ -321,6 +353,7 @@ export function redeemGreenReward(state, rewardId, targetProductId = null) {
 }
 
 export function publishProduct(state, payload) {
+  const isShop = payload.sellerRole === 'shop';
   const newItem = {
     id: 'p-' + Date.now(),
     title: payload.title.trim(),
@@ -328,14 +361,18 @@ export function publishProduct(state, payload) {
     price: Number(payload.price) || 0,
     originalPrice: Number(payload.originalPrice) || null,
     conditionPct: Number(payload.conditionPct) || 90,
+    conditionLabel: payload.conditionLabel || `Mới ${Number(payload.conditionPct) || 90}%`,
     area: payload.area,
     seller: payload.seller.trim() || 'Sinh viên ULIS',
-    sellerBadge: state.hasGreenBadge ? 'Thành viên Xanh' : 'Sinh viên xác thực',
+    sellerBadge: isShop ? 'Shop 2nd-hand đối tác' : (state.hasGreenBadge ? 'Thành viên Xanh' : 'Sinh viên ULIS'),
+    sellerContact: (payload.contact || 'Liên hệ qua U2hand').trim(),
     rating: 5.0,
-    isShop2hand: false,
+    isShop2hand: isShop,
     isBoosted: Boolean(payload.boostWithPoints && state.greenPoints >= 20),
     swapAccepted: Boolean(payload.swapAccepted),
     swapWant: (payload.swapWant || '').trim(),
+    ugreenEligible: Boolean(payload.ugreenEligible),
+    ugreenNote: payload.ugreenEligible ? 'Áp dụng giảm giá bằng điểm UGREEN' : 'Không áp dụng điểm UGREEN',
     shippable: payload.shippable !== false,
     sold: false,
     isMine: true,
@@ -366,6 +403,29 @@ export function toggleProductSold(state, productId) {
   if (!p) return false;
   p.sold = !p.sold;
   return p.sold;
+}
+
+export function addFeedback(state, payload) {
+  const name = (payload.name || '').trim();
+  const faculty = (payload.faculty || 'Sinh viên ULIS').trim();
+  const quote = (payload.quote || '').trim();
+  if (!name || !quote) return { ok: false, reason: 'Vui lòng nhập họ tên và nội dung phản hồi.' };
+  const entry = {
+    id: 'fb-' + Date.now(),
+    name,
+    faculty,
+    avatar: null,
+    quote
+  };
+  state.feedbacks.unshift(entry);
+  state.greenPoints += 10;
+  state.pointHistory.unshift({
+    id: 'ph-' + Date.now(),
+    time: new Date().toLocaleDateString('vi-VN'),
+    action: 'Đóng góp phản hồi cộng đồng U2hand',
+    delta: +10
+  });
+  return { ok: true, entry };
 }
 
 export function loadState() {
