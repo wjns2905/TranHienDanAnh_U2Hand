@@ -393,9 +393,6 @@
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000000 64%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
-  mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000000 64%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
 }
 
 .hero-ambient-video video {
@@ -403,7 +400,36 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
-  opacity: 0.94;
+  opacity: 0.95;
+  cursor: pointer;
+  -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000000 64%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000000 64%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+}
+
+.hero-sound-btn {
+  position: absolute;
+  bottom: 0.55rem;
+  right: 0.55rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.78;
+  transition: opacity var(--dur-fast), transform var(--dur-fast), background-color var(--dur-fast);
+  z-index: 2;
+}
+
+.hero-sound-btn:hover {
+  opacity: 1;
+  transform: scale(1.06);
+  background: rgba(15, 23, 42, 0.68);
 }
 
 .hero-eyebrow {
