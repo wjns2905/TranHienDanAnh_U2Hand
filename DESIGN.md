@@ -1,22 +1,22 @@
-# DESIGN.md — U2hand Warm Linen & Botanical Olive Design System
+# DESIGN.md — U2hand Crisp White, Mist Gray & Pastel Pistachio Design System
 
 ## 1. Triết lý thiết kế (Design Direction)
-- **Phong cách**: **Warm Organic Editorial + Tactile Frosted Glass** — nền kem linen ấm (`#F6F4EC`) kết hợp 3 cấp độ xanh Olive/Sage trầm tự nhiên, bề mặt kính mờ ấm với viền bắt sáng specular tinh tế và không gian âm thoáng đãng.
-- **Anti-AI-Slop**: Loại bỏ bộ màu Emerald/Slate mặc định của Tailwind, bỏ dải gradient xanh đậm lặp lại trên header & hero, tiết chế tối đa các badge màu gắt; chỉ dùng Deep Moss (`#3B472B` / `#495736`) cho các điểm nhấn có chủ đích (CTA chính, khối Community Activities, UGREEN Impact Box).
-- **Cảm hứng**: Editorial wellness/vintage craft kết hợp tinh thần sinh viên sống xanh ULIS.
+- **Phong cách**: **Clean Editorial Eco** — nền trắng tinh khiết (`#FFFFFF`), bề mặt thẻ xám sương mát (`#F2F4F1`) kết hợp mảng nhấn **Pastel Pistachio** (`#D4E6BC`), chữ mực đen sắc nét (`#111311`) và các nút CTA pill hiện đại.
+- **Anti-AI-Slop**: Loại bỏ bộ màu Emerald/Slate mặc định của Tailwind, không phủ gradient xanh đậm nặng nề lên header hay hero; giữ nhịp tương phản sáng–mát–pistachio nhẹ nhàng, thoáng mắt.
+- **Cảm hứng**: Phong cách thiết kế sinh thái đương đại (GreenWorld editorial) kết hợp tinh thần sinh viên sống xanh ULIS.
 
 ## 2. Hệ thống Token 3 tầng (`css/tokens.css`)
 ### Tầng 1: Primitive Tokens
-- Warm Neutrals & Linen: `--p-white` (`#fdfcf7`), `--p-cream-50` (`#faf8f2`), `--p-linen-100` (`#f6f4ec`), `--p-stone-150` (`#edeae0`), `--p-gray-500` (`#666b5b`), `--p-gray-600` (`#4a4f41`), `--p-gray-900` (`#1e2218`)
-- Botanical Olive & Sage: `--p-sage-50` (`#eff2e4`), `--p-sage-100` (`#d3dbb8`), `--p-olive-300` (`#b8c493`), `--p-olive-700` (`#495736`), `--p-moss-800` (`#3b472b`), `--p-moss-900` (`#2b351f`)
-- Earth Status: `--p-amber-700` (`#9a540b`), `--p-red-700` (`#993229`)
+- Crisp Neutrals: `--p-white` (`#ffffff`), `--p-mist-100` (`#f2f4f1`), `--p-gray-200` (`#e5e9e3`), `--p-gray-500` (`#5b615b`), `--p-gray-600` (`#3a403a`), `--p-gray-900` (`#111311`)
+- Fresh Pistachio & Forest: `--p-sage-50` (`#eef6e3`), `--p-sage-100` (`#d4e6bc`), `--p-olive-500` (`#4c8c58`), `--p-olive-700` (`#1e4d35`)
+- Status: `--p-amber-700` (`#9a540b`), `--p-red-700` (`#9f2922`)
 
 ### Tầng 2: Semantic Tokens (Light & Dark Mode)
-- `--bg-canvas`: nền kem linen ấm `#f6f4ec` (Light) / rêu đêm `#141811` (Dark).
-- `--header-bg`, `--header-text`, `--header-muted`: thanh điều hướng kính ấm thanh thoát, tách biệt khỏi khối hero.
-- `--glass-surface`, `--glass-surface-strong`, `--glass-tint-sage`, `--glass-tint-emerald`: phân tách rõ giữa bề mặt Sage Mist nhẹ (Hero) và khối Deep Moss đậm (điểm nhấn tương phản).
-- `--text-primary`, `--text-secondary`, `--text-muted`: đảm bảo độ tương phản WCAG AA (≥ 4.5:1) ở cả Light và Dark mode.
+- `--bg-canvas`: nền trắng `#ffffff` (Light) / carbon rừng `#101411` (Dark).
+- `--pistachio-bg`, `--pistachio-text`: mảng xanh pistachio tươi `#d4e6bc` đi cùng mực `#111311` cho pill điều hướng, điểm xanh, UGREEN card và Impact Box.
+- `--action-primary-bg`, `--action-primary-text`: nút CTA pill đen `#111311` chữ `#ffffff` (Light) / pistachio `#d4e6bc` chữ `#101411` (Dark).
+- `--text-primary`, `--text-secondary`, `--text-muted`: đảm bảo độ tương phản WCAG AA (≥ 5.7:1) ở cả Light và Dark mode.
 
 ### Tầng 3: Component Tokens & Typography
 - Fonts: `Be Vietnam Pro` + `Plus Jakarta Sans` (display & UI, hỗ trợ dấu tiếng Việt sắc nét) + `JetBrains Mono` (`tabular-nums` cho giá VNĐ & Điểm xanh).
-- Motion: `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, nâng nhẹ 3D có kiểm soát và `prefers-reduced-motion`.
+- Motion: `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, nâng nhẹ có kiểm soát và `prefers-reduced-motion`.

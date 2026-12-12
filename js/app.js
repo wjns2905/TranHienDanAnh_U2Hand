@@ -241,9 +241,9 @@ function drawQRCanvas() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const size = 144;
-  ctx.fillStyle = '#fdfcf7';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = '#1e2218';
+  ctx.fillStyle = '#111311';
   const cell = 6;
   const grid = size / cell;
   const seed = 'U2HAND-ULIS-2026-GREEN-MARKET';
