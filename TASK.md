@@ -10,4 +10,5 @@
 - [x] Nâng cấp Design System 3 tầng sang **3D Glass Minimalism** (`DESIGN.md`, `css/tokens.css`, `css/components.css`, `css/app.css`)
 - [x] Triển khai đầy đủ **7 sections**: Main Page (đăng ký tài khoản), About U2HAND (câu chuyện + video), Marketplace (6 danh mục + lọc đối tượng/UGREEN + popup liên hệ + hỗ trợ bán hàng/Shop 2nd-hand), UGREEN (4 thẻ tổng quan + 4 bước + box thống kê + check-in & BXH), Community Activities (4 sự kiện + đổi đồ chuyển trọ), Feedback (10 sinh viên ULIS + gửi góp ý), Contact (7 thành viên Nhóm 15 + liên hệ chung + QR + Shop Portal) & Đơn hàng/Ship
 - [x] Kiểm thử tự động (`tests/u2hand.test.mjs`) và kiểm tra trực tiếp trên trình duyệt đa kích thước, Light & Dark mode
+- [x] Chuyển đổi toàn bộ hệ thống màu sang **Warm Linen & Botanical Olive** (`DESIGN.md`, `css/tokens.css`, `css/components.css`, `css/app.css`, `index.html`, `js/ui.js`, `js/app.js`) đạt chuẩn tương phản WCAG AA ở cả Light & Dark mode
 - [x] Git commit cục bộ (không push)

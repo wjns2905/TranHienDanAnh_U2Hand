@@ -1,21 +1,21 @@
-# DESIGN.md — U2hand 3D Glass Minimalism Design System
+# DESIGN.md — U2hand Warm Linen & Botanical Olive Design System
 
 ## 1. Triết lý thiết kế (Design Direction)
-- **Phong cách**: **3D Glass Minimalism** — bề mặt kính mờ đa tầng (frosted translucent glass) với viền bắt sáng specular (top-left light catch), chiều sâu đổ bóng tiếp xúc thực tế và không gian âm thoáng đãng.
-- **Anti-AI-Slop**: Loại bỏ nền đặc nặng màu, pill/badge rườm rà lặp lại trên mọi card, gradient cầu vồng neon và icon nét mảnh đơn điệu; thay bằng đồ họa SVG 3D kính mờ đồng bộ và phân cấp thị giác rõ ràng.
-- **Cảm hứng**: Tactile glass của Apple / Linear kết hợp tinh thần sinh viên sống xanh ULIS.
+- **Phong cách**: **Warm Organic Editorial + Tactile Frosted Glass** — nền kem linen ấm (`#F6F4EC`) kết hợp 3 cấp độ xanh Olive/Sage trầm tự nhiên, bề mặt kính mờ ấm với viền bắt sáng specular tinh tế và không gian âm thoáng đãng.
+- **Anti-AI-Slop**: Loại bỏ bộ màu Emerald/Slate mặc định của Tailwind, bỏ dải gradient xanh đậm lặp lại trên header & hero, tiết chế tối đa các badge màu gắt; chỉ dùng Deep Moss (`#3B472B` / `#495736`) cho các điểm nhấn có chủ đích (CTA chính, khối Community Activities, UGREEN Impact Box).
+- **Cảm hứng**: Editorial wellness/vintage craft kết hợp tinh thần sinh viên sống xanh ULIS.
 
 ## 2. Hệ thống Token 3 tầng (`css/tokens.css`)
 ### Tầng 1: Primitive Tokens
-- Neutrals & Mist: `--p-white`, `--p-mist-50` (`#f4f6f5`), `--p-mist-100` (`#eaeef0`), `--p-gray-200` .. `--p-gray-900`
-- Forest Emerald: `--p-emerald-50` .. `--p-emerald-800`
-- Glass Layers: `--p-glass-light`, `--p-glass-elevated`, `--p-glass-border-light`, `--p-glass-highlight`
+- Warm Neutrals & Linen: `--p-white` (`#fdfcf7`), `--p-cream-50` (`#faf8f2`), `--p-linen-100` (`#f6f4ec`), `--p-stone-150` (`#edeae0`), `--p-gray-500` (`#666b5b`), `--p-gray-600` (`#4a4f41`), `--p-gray-900` (`#1e2218`)
+- Botanical Olive & Sage: `--p-sage-50` (`#eff2e4`), `--p-sage-100` (`#d3dbb8`), `--p-olive-300` (`#b8c493`), `--p-olive-700` (`#495736`), `--p-moss-800` (`#3b472b`), `--p-moss-900` (`#2b351f`)
+- Earth Status: `--p-amber-700` (`#9a540b`), `--p-red-700` (`#993229`)
 
 ### Tầng 2: Semantic Tokens (Light & Dark Mode)
-- `--bg-canvas`: nền sương dịu có chiều sâu ánh sáng nhẹ giúp lớp kính mờ có độ khúc xạ tự nhiên.
-- `--glass-surface`, `--glass-surface-strong`, `--glass-subtle`: các lớp bề mặt kính mờ.
-- `--glass-border`, `--glass-specular`, `--glass-shadow-3d`: hệ thống viền và đổ bóng 3D chuẩn hóa cho box, panel, modal, drawer và card.
-- `--text-primary`, `--text-secondary`, `--text-muted`: đảm bảo độ tương phản WCAG AA (≥ 4.5:1) trên bề mặt kính mờ ở cả Light và Dark mode.
+- `--bg-canvas`: nền kem linen ấm `#f6f4ec` (Light) / rêu đêm `#141811` (Dark).
+- `--header-bg`, `--header-text`, `--header-muted`: thanh điều hướng kính ấm thanh thoát, tách biệt khỏi khối hero.
+- `--glass-surface`, `--glass-surface-strong`, `--glass-tint-sage`, `--glass-tint-emerald`: phân tách rõ giữa bề mặt Sage Mist nhẹ (Hero) và khối Deep Moss đậm (điểm nhấn tương phản).
+- `--text-primary`, `--text-secondary`, `--text-muted`: đảm bảo độ tương phản WCAG AA (≥ 4.5:1) ở cả Light và Dark mode.
 
 ### Tầng 3: Component Tokens & Typography
 - Fonts: `Be Vietnam Pro` + `Plus Jakarta Sans` (display & UI, hỗ trợ dấu tiếng Việt sắc nét) + `JetBrains Mono` (`tabular-nums` cho giá VNĐ & Điểm xanh).
