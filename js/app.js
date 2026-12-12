@@ -59,6 +59,7 @@ let currentDrawerTab = 'cart';
 let selectedCheckoutShip = 'pickup';
 let currentDiscoverMode = 'all';
 let currentSlideIndex = 0;
+let syncHeroVideoPlayback = null;
 
 function syncTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -90,12 +91,9 @@ function switchView(viewId, scrollToTop = true) {
     renderHeroSpotlight(state);
     renderHomeMallShops(state);
     renderHomeDiscoverGrid(state, currentDiscoverMode);
-    if (currentSlideIndex === 0) {
-      document.getElementById('hero-intro-video')?.play().catch(() => {});
-    }
+    syncHeroVideoPlayback?.();
   } else {
-    const heroVideo = document.getElementById('hero-intro-video');
-    if (heroVideo && !heroVideo.paused) heroVideo.pause();
+    syncHeroVideoPlayback?.();
   }
   if (targetView === 'market') {
     renderCategoryStrip(state);
@@ -837,6 +835,13 @@ function initCarouselAndCountdown() {
   const soundBtn = document.getElementById('hero-sound-btn');
   const totalSlides = track ? track.querySelectorAll('.carousel-slide').length : 4;
 
+  let hasVideoPlayedOnce = false;
+  let userMuted = false;
+  let awaitingAudioUnlock = false;
+  let justUnlockedAudio = false;
+  let paused = false;
+  let autoSlideTimer = null;
+
   const syncSoundIcon = () => {
     if (!soundBtn || !heroVideo) return;
     const isMuted = heroVideo.muted || heroVideo.volume === 0;
@@ -847,66 +852,130 @@ function initCarouselAndCountdown() {
       : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
   };
 
+  const unlockEvents = ['click', 'keydown', 'touchend'];
+  const detachUnlockListeners = () => {
+    unlockEvents.forEach((evt) => {
+      document.removeEventListener(evt, handleFirstActivationUnlock, true);
+    });
+  };
+  const handleFirstActivationUnlock = async () => {
+    if (!heroVideo || userMuted) {
+      awaitingAudioUnlock = false;
+      detachUnlockListeners();
+      return;
+    }
+    heroVideo.muted = false;
+    heroVideo.volume = 1;
+    justUnlockedAudio = true;
+    setTimeout(() => { justUnlockedAudio = false; }, 250);
+    try {
+      if (currentSlideIndex === 0 && (state.activeView || 'home') === 'home') {
+        await heroVideo.play();
+      }
+      if (!heroVideo.muted) {
+        awaitingAudioUnlock = false;
+        detachUnlockListeners();
+      }
+    } catch {
+      heroVideo.muted = true;
+    }
+    syncSoundIcon();
+  };
+  const attachUnlockListeners = () => {
+    if (awaitingAudioUnlock) return;
+    awaitingAudioUnlock = true;
+    unlockEvents.forEach((evt) => {
+      document.addEventListener(evt, handleFirstActivationUnlock, true);
+    });
+  };
+
   const tryPlayWithAudio = async () => {
     if (!heroVideo) return;
-    try {
+    const shouldBePlaying = (state.activeView || 'home') === 'home' && currentSlideIndex === 0;
+    if (!shouldBePlaying) {
+      if (!heroVideo.paused) heroVideo.pause();
+      return;
+    }
+    if (heroVideo.ended && hasVideoPlayedOnce) {
+      heroVideo.currentTime = 0;
+    }
+    if (!userMuted) {
       heroVideo.muted = false;
       heroVideo.volume = 1;
+    }
+    try {
       await heroVideo.play();
+      if (!userMuted && !heroVideo.muted) {
+        awaitingAudioUnlock = false;
+        detachUnlockListeners();
+      }
       syncSoundIcon();
     } catch {
-      // Browser blocked unmuted autoplay before user gesture: start muted, unmute on first interaction
+      // Browser blocked unmuted autoplay before gesture: keep visuals moving muted and auto-unmute on first activation
       heroVideo.muted = true;
       heroVideo.play().catch(() => {});
+      attachUnlockListeners();
       syncSoundIcon();
-      const unlockAudio = () => {
-        if (!heroVideo) return;
-        heroVideo.muted = false;
-        heroVideo.volume = 1;
-        if (currentSlideIndex === 0 && state.activeView === 'home' && heroVideo.paused) {
-          heroVideo.play().catch(() => {});
-        }
-        syncSoundIcon();
-      };
-      document.addEventListener('pointerdown', unlockAudio, { once: true });
-      document.addEventListener('keydown', unlockAudio, { once: true });
     }
+  };
+
+  syncHeroVideoPlayback = () => {
+    tryPlayWithAudio();
   };
 
   const setSlide = (idx) => {
     currentSlideIndex = ((idx % totalSlides) + totalSlides) % totalSlides;
     if (track) track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlideIndex));
-    if (heroVideo) {
-      if (currentSlideIndex === 0 && state.activeView === 'home') {
-        if (heroVideo.ended) heroVideo.currentTime = 0;
-        heroVideo.play().catch(() => {});
-      } else if (!heroVideo.paused) {
-        heroVideo.pause();
-      }
+    tryPlayWithAudio();
+  };
+
+  const startAutoSlideTimer = () => {
+    if (!hasVideoPlayedOnce || autoSlideTimer) return;
+    // Auto-sliding stays completely disabled until the intro video finishes playing once
+    autoSlideTimer = setInterval(() => {
+      if (!hasVideoPlayedOnce || paused || state.activeView !== 'home') return;
+      setSlide(currentSlideIndex + 1);
+    }, 7000);
+  };
+
+  const toggleSoundIntentional = () => {
+    if (!heroVideo || justUnlockedAudio) return;
+    if (awaitingAudioUnlock && heroVideo.muted) {
+      userMuted = false;
+      heroVideo.muted = false;
+      heroVideo.volume = 1;
+      awaitingAudioUnlock = false;
+      detachUnlockListeners();
+    } else {
+      userMuted = !heroVideo.muted;
+      heroVideo.muted = userMuted;
+      if (!userMuted) heroVideo.volume = 1;
     }
+    if (heroVideo.paused && currentSlideIndex === 0 && state.activeView === 'home') {
+      heroVideo.play().catch(() => {});
+    }
+    syncSoundIcon();
   };
 
   if (heroVideo) {
     tryPlayWithAudio();
     heroVideo.addEventListener('ended', () => {
+      const firstCompletion = !hasVideoPlayedOnce;
+      hasVideoPlayedOnce = true;
+      if (firstCompletion) {
+        startAutoSlideTimer();
+      }
       if (currentSlideIndex === 0 && state.activeView === 'home') {
         setSlide(1);
       }
     });
-    heroVideo.addEventListener('click', () => {
-      heroVideo.muted = !heroVideo.muted;
-      if (heroVideo.paused) heroVideo.play().catch(() => {});
-      syncSoundIcon();
-    });
+    heroVideo.addEventListener('click', toggleSoundIntentional);
   }
 
   soundBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (!heroVideo) return;
-    heroVideo.muted = !heroVideo.muted;
-    if (heroVideo.paused) heroVideo.play().catch(() => {});
-    syncSoundIcon();
+    toggleSoundIntentional();
   });
 
   document.getElementById('carousel-prev')?.addEventListener('click', () => setSlide(currentSlideIndex - 1));
@@ -915,16 +984,9 @@ function initCarouselAndCountdown() {
     d.addEventListener('click', () => setSlide(Number(d.dataset.slide || 0)));
   });
 
-  let paused = false;
   const carousel = document.getElementById('hero-carousel');
   carousel?.addEventListener('mouseenter', () => { paused = true; });
   carousel?.addEventListener('mouseleave', () => { paused = false; });
-  setInterval(() => {
-    // Do NOT auto-advance off Slide 1 while the intro video hasn't ended yet
-    if (!paused && state.activeView === 'home' && currentSlideIndex !== 0) {
-      setSlide(currentSlideIndex + 1);
-    }
-  }, 7000);
 
   let remainingSec = 2 * 3600 + 45 * 60 + 18;
   const hhEl = document.getElementById('flash-hh');

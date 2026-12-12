@@ -384,8 +384,37 @@
     grid-template-columns: 1.25fr 0.75fr;
   }
   .carousel-slide.carousel-slide-video {
-    grid-template-columns: 0.96fr 1.04fr;
+    padding: 0.9rem 1.2rem 1.75rem 1.35rem;
+    grid-template-columns: 0.64fr 1.36fr;
+    gap: 0.85rem;
   }
+}
+
+.hero-video-copy .hero-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-video-copy .main-banner-title {
+  margin: 0.3rem 0 0.3rem;
+  font-size: clamp(1.1rem, 1.55vw, 1.34rem);
+  line-height: 1.18;
+}
+
+.hero-video-copy .main-banner-sub {
+  margin: 0 0 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  max-width: 24ch;
+}
+
+.hero-video-copy .hero-cta-row {
+  gap: 0.38rem;
+}
+
+.hero-video-copy .btn-sm {
+  padding: 0.38rem 0.68rem;
+  font-size: 0.76rem;
 }
 
 .hero-ambient-video {
