@@ -8,13 +8,34 @@
   <link rel="icon" type="image/png" href="./assets/brand/logo-u2hand.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/components.css">
-  <link rel="stylesheet" href="./css/app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css?v=3">
+  <link rel="stylesheet" href="./css/components.css?v=3">
+  <link rel="stylesheet" href="./css/app.css?v=3">
 </head>
 <body>
-  <!-- Shopee-Style 2-Row Emerald Brand Header -->
+  <!-- Shared 3D Glass SVG Gradients -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-glass-face" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.52"/>
+      </linearGradient>
+      <linearGradient id="g-glass-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+      </linearGradient>
+      <linearGradient id="g-glass-slate" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.65"/>
+      </linearGradient>
+      <linearGradient id="g-glass-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#d97706" stop-opacity="0.88"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- Floating Frosted Glass Header -->
   <header class="site-header">
     <div class="container">
       <div class="header-topbar">
@@ -105,25 +126,32 @@
   <main class="container main-content" id="market-workspace">
     <!-- VIEW 1: SHOPEE-INSPIRED MARKETPLACE -->
     <section id="view-market" class="view-section is-active">
-      <!-- 2/3 + 1/3 Banner Hero & 8 Quick Category Shortcuts -->
-      <div class="shopee-hero-band" style="border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.25rem;">
+      <!-- 3D Glass Hero Showcase & Quick Category Shortcuts -->
+      <div class="shopee-hero-band">
         <div class="hero-banner-grid">
           <div class="main-banner">
+            <div class="hero-prism-bg" aria-hidden="true">
+              <svg viewBox="0 0 340 260" fill="none">
+                <rect x="115" y="18" width="168" height="168" rx="34" transform="rotate(14 115 18)" fill="url(#g-glass-face)" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+                <rect x="64" y="64" width="136" height="136" rx="28" transform="rotate(-8 64 64)" fill="url(#g-glass-emerald)" fill-opacity="0.16" stroke="rgba(16,185,129,0.28)" stroke-width="1.2"/>
+                <circle cx="242" cy="184" r="46" fill="url(#g-glass-slate)" fill-opacity="0.35" stroke="rgba(255,255,255,0.55)"/>
+              </svg>
+            </div>
             <div>
-              <span style="display:inline-block;font-size:0.72rem;font-weight:700;background:#064e3b;color:#d1fae5;padding:0.24rem 0.7rem;border-radius:9999px;border:1px solid #10b981;">ULIS — CẦU GIẤY · TẠM GIỮ 24H</span>
-              <h1 class="main-banner-title">Chợ đồ cũ sinh viên — Mua nhanh, giao an toàn</h1>
-              <p class="main-banner-sub">Hẹn gặp tại trường 0đ hoặc ship Ahamove · GrabExpress · GHTK.</p>
-              <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm" style="background:#ffffff;color:#065f46;font-weight:700;" id="hero-sell-btn">+ Đăng bán đồ cũ</button>
-                <button type="button" class="btn btn-sm" style="background:#064e3b;color:#ffffff;border:1px solid #34d399;font-weight:600;" id="hero-explore-btn">Theo dõi đơn &amp; Ship</button>
+              <span class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>ULIS · Cầu Giấy · Tạm giữ 24h</span>
+              <h1 class="main-banner-title">Chợ đồ cũ sinh viên — Mua gọn, giao an toàn</h1>
+              <p class="main-banner-sub">Hẹn gặp trực tiếp tại trường 0đ hoặc giao qua Ahamove · GrabExpress · GHTK.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary btn-sm" id="hero-sell-btn">+ Đăng bán đồ cũ</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="hero-explore-btn">Theo dõi đơn &amp; Ship</button>
               </div>
             </div>
             <button type="button" class="banner-visual-card" data-action="open-detail" data-id="p-101">
               <img src="./assets/products/textbooks.jpg" alt="Giáo trình IELTS nổi bật">
-              <div style="font-size:0.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Combo Giáo trình IELTS</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong class="mono-num" style="color:#047857;font-size:0.86rem;">145.000đ</strong>
-                <span class="tag tag-warn" style="padding:0.1rem 0.4rem;">-62%</span>
+              <div class="banner-visual-title">Combo Giáo trình IELTS</div>
+              <div class="banner-visual-meta">
+                <strong class="mono-num banner-visual-price">145.000đ</strong>
+                <span class="tag tag-neutral mono-num">-62%</span>
               </div>
             </button>
           </div>
@@ -131,22 +159,29 @@
           <div class="side-banners">
             <button type="button" class="side-promo-card" data-jump-view="swap">
               <span class="promo-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="12" height="10" rx="3" fill="url(#g-glass-slate)" stroke="#059669" stroke-width="1.3"/>
+                  <rect x="9" y="10" width="12" height="10" rx="3" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/>
+                  <path d="M13 15h4m0 0-1.5-1.5M17 15l-1.5 1.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
               </span>
               <div>
-                <div style="font-size:0.7rem;font-weight:700;color:var(--accent-text);text-transform:uppercase;">Chuyển phòng trọ</div>
-                <div style="font-weight:700;font-size:0.94rem;">Đổi đồ 1-1 miễn phí</div>
-                <div style="font-size:0.76rem;color:var(--text-muted);">Ghép cặp bàn, quạt, nồi →</div>
+                <div class="promo-eyebrow">Chuyển phòng trọ</div>
+                <div class="promo-title">Đổi đồ 1-1 miễn phí</div>
+                <div class="promo-sub">Ghép cặp bàn, quạt, nồi trong khu vực</div>
               </div>
             </button>
             <button type="button" class="side-promo-card" data-jump-view="green">
               <span class="promo-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3c4.2 1.2 7 4.7 7 9.2 0 4.6-3.1 8-7 8.8-3.9-.8-7-4.2-7-8.8C5 7.7 7.8 4.2 12 3Z" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2"/>
+                  <path d="M12 7v10m0-6 3-2.4M12 13.5 9.2 11.4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
               </span>
               <div>
-                <div style="font-size:0.7rem;font-weight:700;color:var(--accent-text);text-transform:uppercase;">Sống xanh ULIS</div>
-                <div style="font-weight:700;font-size:0.94rem;">Đổi chai nhựa — Đua Top</div>
-                <div style="font-size:0.76rem;color:var(--text-muted);">Bục Top 3 &amp; 3 điểm thu gom →</div>
+                <div class="promo-eyebrow">Sống xanh ULIS</div>
+                <div class="promo-title">Đổi chai nhựa — Đua Top</div>
+                <div class="promo-sub">3 điểm thu gom &amp; bảng xếp hạng tháng</div>
               </div>
             </button>
           </div>
@@ -155,14 +190,13 @@
         <div class="shortcut-strip" id="category-strip" role="tablist" aria-label="Danh mục nhanh"></div>
       </div>
 
-      <!-- Flash Deals Strip -->
+      <!-- Featured Picks Strip -->
       <div class="section-card">
         <div class="section-card-head">
           <div style="display:flex;align-items:center;gap:0.6rem;">
-            <strong style="font-size:1rem;color:var(--accent-text);letter-spacing:0.01em;">DEAL SINH VIÊN HÔM NAY</strong>
-            <span class="tag tag-warn">Tiết kiệm đến 62%</span>
+            <strong style="font-family:var(--font-display);font-size:1rem;color:var(--text-primary);letter-spacing:-0.01em;">Lựa chọn nổi bật hôm nay</strong>
           </div>
-          <span style="font-size:0.8rem;color:var(--text-muted);">Tuyển chọn giá tốt nhất hôm nay</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);">Độ mới cao, giá tốt quanh khu vực ULIS</span>
         </div>
         <div class="flash-grid" id="flash-deals-grid"></div>
       </div>
@@ -492,7 +526,7 @@
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
         <strong id="detail-modal-title" style="font-family:var(--font-display);">Chi tiết sản phẩm &amp; Thương lượng</strong>
-        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="detail-modal-body" style="padding:1.25rem;"></div>
     </div>
@@ -503,7 +537,7 @@
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
         <strong id="compare-modal-title" style="font-family:var(--font-display);">So sánh sản phẩm</strong>
-        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div id="compare-modal-body" style="padding:1.25rem;"></div>
     </div>
@@ -514,7 +548,7 @@
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
         <strong id="sell-modal-title" style="font-family:var(--font-display);">Đăng bán / Chia sẻ đồ cũ</strong>
-        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <form id="sell-form" style="padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;">
         <div class="field">
@@ -594,7 +628,7 @@
   <aside class="drawer" id="cart-drawer" aria-label="Giỏ hàng và tin của tôi">
     <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
       <strong style="font-family:var(--font-display);">Giao dịch &amp; Tin của bạn</strong>
-      <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng">✕</button>
+      <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div style="display:flex;gap:0.4rem;padding:0.75rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
       <button type="button" class="btn btn-primary btn-sm" data-drawer-tab="cart">Giỏ &amp; Đặt ship</button>
@@ -619,7 +653,7 @@
           <div style="font-size:0.71rem;color:var(--accent-text);">Hỗ trợ mua bán, ship &amp; Điểm xanh</div>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="chatbot-close" aria-label="Đóng chat">✕</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="chatbot-close" aria-label="Đóng chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="chat-messages" id="chatbot-messages"></div>
     <div class="chat-quick-replies" id="chatbot-chips"></div>
@@ -630,6 +664,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=3"></script>
 </body>
 </html>

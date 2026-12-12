@@ -75,14 +75,14 @@ export function renderCategoryStrip(state) {
   const el = document.getElementById('category-strip');
   if (!el) return;
   const icons = {
-    all: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
-    textbooks: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
-    appliances: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"/>',
-    furniture: '<path d="M3 10h18v7H3z"/><path d="M5 17v4M19 17v4M6 10V5h12v5"/>',
-    fashion: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
-    tech: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
-    mobility: '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>',
-    free: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/>'
+    all: '<rect x="3" y="3" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-face)" stroke="#059669" stroke-width="1.2"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/>',
+    textbooks: '<rect x="5" y="3" width="13" height="16" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="7" y="5" width="13" height="16" rx="2.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/><path d="M10.5 10h6M10.5 13.5h4.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>',
+    appliances: '<path d="M12 3a6.5 6.5 0 0 0-4.2 11.45c.6.52.95 1.24 1.04 2.05h6.32c.09-.81.44-1.53 1.04-2.05A6.5 6.5 0 0 0 12 3Z" fill="url(#g-glass-amber)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2"/><rect x="9" y="17.5" width="6" height="3.2" rx="1.4" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/>',
+    furniture: '<rect x="5" y="5" width="14" height="7" rx="2.2" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.2"/><rect x="3.5" y="10.5" width="17" height="6" rx="2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><path d="M6.5 16.5v4M17.5 16.5v4" stroke="#047857" stroke-width="1.8" stroke-linecap="round"/>',
+    fashion: '<path d="M15.8 3.6 20 6.2l-1.9 4.1-2.1-.9V20H8V9.4l-2.1.9L4 6.2l4.2-2.6a4 4 0 0 0 7.6 0Z" fill="url(#g-glass-face)" stroke="#059669" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 4.2a2.8 2.8 0 0 0 5 0" stroke="#047857" stroke-width="1.4" stroke-linecap="round"/>',
+    tech: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" stroke="#047857" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="2.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1"/><rect x="16" y="13" width="4.5" height="7" rx="2.2" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/>',
+    mobility: '<circle cx="6.5" cy="16.5" r="3.8" fill="url(#g-glass-slate)" stroke="#475569" stroke-width="1.4"/><circle cx="17.5" cy="16.5" r="3.8" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2"/><path d="M6.5 16.5 10.5 9.5h4.2l2.8 7M10.5 9.5 8.5 7" stroke="#047857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    free: '<rect x="4" y="10.5" width="16" height="10" rx="2.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/><rect x="3" y="6.8" width="18" height="4.2" rx="1.6" fill="url(#g-glass-slate)" stroke="#059669" stroke-width="1.2"/><path d="M12 7v13.5" stroke="#ffffff" stroke-width="1.6"/>'
   };
 
   el.innerHTML = CATEGORIES.map((c) => {
@@ -90,7 +90,7 @@ export function renderCategoryStrip(state) {
     return `
       <button type="button" class="shortcut-item ${active}" data-cat="${c.id}">
         <span class="shortcut-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">${icons[c.id] || icons.all}</svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">${icons[c.id] || icons.all}</svg>
         </span>
         <span>${escapeHtml(c.label)}</span>
       </button>
@@ -149,14 +149,16 @@ export function renderMarketGrid(state) {
         </div>
         <div class="card-body">
           <h3 class="card-title" data-action="open-detail" data-id="${item.id}">${escapeHtml(item.title)}</h3>
-          <span class="card-ship-pill">${item.shippable ? 'Ship từ 15k · Hẹn 0đ' : 'Hẹn ULIS 0đ'}</span>
           <div class="card-price-row">
             <span class="card-price">${formatVND(item.price)}</span>
             ${item.originalPrice ? `<span class="card-old-price">${formatVND(item.originalPrice)}</span>` : ''}
           </div>
           <div class="card-meta-sub">
-            <span>${escapeHtml(item.area)}</span>
-            <span class="mono-num">★ ${item.rating.toFixed(1)}</span>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.area)} · ${item.shippable ? 'Ship 15k' : 'Hẹn 0đ'}</span>
+            <span class="card-rating mono-num">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              ${item.rating.toFixed(1)}
+            </span>
           </div>
           <div class="card-actions">
             <button type="button"
@@ -172,7 +174,7 @@ export function renderMarketGrid(state) {
                     data-id="${item.id}"
                     title="So sánh sản phẩm"
                     aria-label="So sánh sản phẩm">
-              ⇄
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
             </button>
           </div>
         </div>
@@ -416,18 +418,18 @@ export function renderGreenView(state) {
   const rewardsEl = document.getElementById('green-rewards-list');
   if (rewardsEl) {
     const rewardIcons = {
-      'rw-boost': '<polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/>',
-      'rw-badge': '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
-      'rw-shop': '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
-      'rw-gift': '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/>'
+      'rw-boost': '<rect x="4" y="11" width="16" height="9" rx="2.5" fill="url(#g-glass-slate)" stroke="#64748b" stroke-width="1.1"/><path d="M12 4 6.5 10.5h3.5V16h4v-5.5h3.5L12 4Z" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1" stroke-linejoin="round"/>',
+      'rw-badge': '<circle cx="12" cy="9.5" r="5.8" fill="url(#g-glass-amber)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/><path d="M8.5 14.5 7 21l5-2.5L17 21l-1.5-6.5" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.1"/>',
+      'rw-shop': '<path d="M4 10.5 12 4l8 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20v-9.5Z" fill="url(#g-glass-slate)" stroke="#059669" stroke-width="1.2"/><rect x="9.5" y="13" width="5" height="8.5" rx="1.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>',
+      'rw-gift': '<rect x="4" y="10.5" width="16" height="10" rx="2.2" fill="url(#g-glass-emerald)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/><rect x="3" y="6.8" width="18" height="4.2" rx="1.6" fill="url(#g-glass-slate)" stroke="#059669" stroke-width="1.2"/><path d="M12 7v13.5" stroke="#ffffff" stroke-width="1.6"/>'
     };
     rewardsEl.innerHTML = GREEN_REWARDS.map((r) => {
       const unlocked = state.unlockedPerks.includes(r.id) && r.id === 'rw-badge';
       return `
-        <div class="surface-card" style="padding:1rem;display:flex;gap:0.85rem;align-items:center;justify-content:space-between;box-shadow:var(--shadow-xs);">
+        <div class="surface-card" style="padding:1rem;display:flex;gap:0.85rem;align-items:center;justify-content:space-between;">
           <div style="display:flex;gap:0.8rem;align-items:center;min-width:0;">
             <span class="promo-icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${rewardIcons[r.id] || rewardIcons['rw-gift']}</svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">${rewardIcons[r.id] || rewardIcons['rw-gift']}</svg>
             </span>
             <div style="min-width:0;">
               <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">

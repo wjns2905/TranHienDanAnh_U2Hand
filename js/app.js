@@ -37,7 +37,7 @@ import {
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js';
+} from './ui.js?v=3';
 import { initChatbot } from './chatbot.js';
 
 let state = loadState();
