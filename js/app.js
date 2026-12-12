@@ -500,6 +500,7 @@ function bindEvents() {
     setTimeout(() => document.getElementById('reg-fullname')?.focus(), 250);
   });
   document.getElementById('market-sell-btn')?.addEventListener('click', openSellModal);
+  document.getElementById('slide-sell-btn')?.addEventListener('click', openSellModal);
   document.getElementById('guide-sell-btn')?.addEventListener('click', openSellModal);
   document.getElementById('open-sell-btn')?.addEventListener('click', openSellModal);
 
@@ -826,13 +827,22 @@ function bindEvents() {
 function initCarouselAndCountdown() {
   const track = document.getElementById('hero-carousel-track');
   const dots = document.querySelectorAll('#carousel-dots .carousel-dot');
-  const totalSlides = 3;
+  const heroVideo = document.getElementById('hero-intro-video');
+  const totalSlides = track ? track.querySelectorAll('.carousel-slide').length : 4;
+  let videoPlaying = false;
 
   const setSlide = (idx) => {
     currentSlideIndex = ((idx % totalSlides) + totalSlides) % totalSlides;
     if (track) track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlideIndex));
+    if (currentSlideIndex !== 0 && heroVideo && !heroVideo.paused) {
+      heroVideo.pause();
+    }
   };
+
+  heroVideo?.addEventListener('play', () => { videoPlaying = true; });
+  heroVideo?.addEventListener('pause', () => { videoPlaying = false; });
+  heroVideo?.addEventListener('ended', () => { videoPlaying = false; });
 
   document.getElementById('carousel-prev')?.addEventListener('click', () => setSlide(currentSlideIndex - 1));
   document.getElementById('carousel-next')?.addEventListener('click', () => setSlide(currentSlideIndex + 1));
@@ -845,7 +855,7 @@ function initCarouselAndCountdown() {
   carousel?.addEventListener('mouseenter', () => { paused = true; });
   carousel?.addEventListener('mouseleave', () => { paused = false; });
   setInterval(() => {
-    if (!paused && state.activeView === 'home') {
+    if (!paused && !videoPlaying && state.activeView === 'home') {
       setSlide(currentSlideIndex + 1);
     }
   }, 6000);

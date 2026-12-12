@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/tokens.css?v=8">
-  <link rel="stylesheet" href="./css/components.css?v=8">
-  <link rel="stylesheet" href="./css/app.css?v=9">
+  <link rel="stylesheet" href="./css/tokens.css?v=10">
+  <link rel="stylesheet" href="./css/components.css?v=10">
+  <link rel="stylesheet" href="./css/app.css?v=10">
 </head>
 <body>
   <!-- Shared 3D Glass SVG Gradients -->
@@ -140,16 +140,39 @@
         <div class="shopee-hero-grid">
           <div class="shopee-carousel" id="hero-carousel">
             <div class="carousel-track" id="hero-carousel-track">
-              <!-- Slide 1: Main Brand & Value Prop -->
-              <div class="carousel-slide">
+              <!-- Slide 1 (Tab 1): Video Giới Thiệu U2HAND -->
+              <div class="carousel-slide carousel-slide-video">
                 <div>
-                  <span class="hero-eyebrow">U2HAND · MORE THAN SECONDHAND · ULIS</span>
+                  <span class="hero-eyebrow">U2HAND · MADE BY UNI · SINCE 2026</span>
                   <h1 class="main-banner-title">Trao tay đồ cũ, nối dài giá trị</h1>
-                  <p class="main-banner-sub">Nền tảng chợ đồ cũ dành riêng cho sinh viên ULIS — mua, bán và trao đổi đồ dùng với mức giá sinh viên cùng chương trình tích điểm thưởng UGREEN.</p>
+                  <p class="main-banner-sub">Chợ đồ cũ sinh viên ULIS &amp; mô hình tích chai lọ UGREEN — cùng xem câu chuyện vòng tuần hoàn xanh ngay tại trường.</p>
                   <div class="hero-cta-row">
                     <button type="button" class="btn btn-primary btn-sm" id="hero-join-btn">Tham gia ngay</button>
-                    <button type="button" class="btn btn-eco btn-sm" data-jump-view="market">Khám phá Marketplace</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-jump-view="about">Video 02:01</button>
+                    <button type="button" class="btn btn-eco btn-sm" data-jump-view="market">Vào Marketplace</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-jump-view="about">Về U2HAND</button>
+                  </div>
+                </div>
+                <div class="banner-video-card">
+                  <video id="hero-intro-video" controls playsinline preload="metadata" poster="./assets/video/u2hand-intro-poster.jpg">
+                    <source src="./assets/video/u2hand-intro.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                  </video>
+                  <div class="banner-video-caption">
+                    <span>Video giới thiệu dự án (Đan Anh)</span>
+                    <span class="mono-num">02:01</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Chợ đồ cũ & Giáo trình nổi bật -->
+              <div class="carousel-slide">
+                <div>
+                  <span class="hero-eyebrow">U2HAND MARKETPLACE · GIÁ SINH VIÊN</span>
+                  <h2 class="main-banner-title">Mua đồ chất giá hời, pass nhanh gọn</h2>
+                  <p class="main-banner-sub">Giáo trình ngoại ngữ, đồ gia dụng trọ, thiết bị học tập và quần áo 2hand xác thực nội bộ sinh viên ULIS.</p>
+                  <div class="hero-cta-row">
+                    <button type="button" class="btn btn-primary btn-sm" data-jump-view="market">Khám phá Marketplace</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="slide-sell-btn">+ Đăng bán ngay</button>
                   </div>
                 </div>
                 <button type="button" class="banner-visual-card" data-action="open-detail" data-id="p-113">
@@ -162,14 +185,14 @@
                 </button>
               </div>
 
-              <!-- Slide 2: UGREEN Campaign -->
+              <!-- Slide 3: UGREEN Campaign -->
               <div class="carousel-slide">
                 <div>
                   <span class="hero-eyebrow">UGREEN · THỨ 6 HÀNG TUẦN (08:00 – 17:00)</span>
                   <h2 class="main-banner-title">Tích chai lọ, nhận điểm thưởng xanh</h2>
                   <p class="main-banner-sub">Mang chai nhựa, chai thủy tinh tới các trạm có mái che tại ULIS để đổi voucher mua sắm, đẩy tin và quà tặng túi canvas/bình nước.</p>
                   <div class="hero-cta-row">
-                    <button type="button" class="btn btn-eco btn-sm" data-jump-view="green">Check-in UGREEN</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-jump-view="green">Check-in UGREEN</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-jump-view="community">Xem Thứ Tư Xanh</button>
                   </div>
                 </div>
@@ -183,7 +206,7 @@
                 </button>
               </div>
 
-              <!-- Slide 3: Shop 2nd-hand Partners & Video -->
+              <!-- Slide 4: Shop 2nd-hand Partners -->
               <div class="carousel-slide">
                 <div>
                   <span class="hero-eyebrow">SHOP 2ND-HAND ĐỐI TÁC · KHÔNG PHÍ SÀN CAO</span>
@@ -208,9 +231,10 @@
             <button type="button" class="carousel-arrow prev" id="carousel-prev" aria-label="Slide trước">‹</button>
             <button type="button" class="carousel-arrow next" id="carousel-next" aria-label="Slide tiếp">›</button>
             <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Chọn slide banner">
-              <button type="button" class="carousel-dot is-active" data-slide="0" aria-label="Slide 1"></button>
-              <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
-              <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+              <button type="button" class="carousel-dot is-active" data-slide="0" aria-label="Slide 1: Video giới thiệu"></button>
+              <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2: Marketplace"></button>
+              <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3: UGREEN"></button>
+              <button type="button" class="carousel-dot" data-slide="3" aria-label="Slide 4: Shop đối tác"></button>
             </div>
           </div>
 
@@ -1319,6 +1343,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=8"></script>
+  <script type="module" src="./js/app.js?v=10"></script>
 </body>
 </html>
