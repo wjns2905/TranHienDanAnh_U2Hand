@@ -50,44 +50,44 @@
   --p-red-600: #c93b32;
   --p-red-700: #9f2922;
 
-  /* 2. SEMANTIC TOKENS — LIGHT MODE (Clean Editorial Eco with Tonal Depth) */
-  --bg-canvas: #f2f5ef;
-  --bg-surface: rgba(255, 255, 255, 0.94);
-  --bg-subtle: #e7ede1;
-  --bg-elevated: #ffffff;
+  /* 2. SEMANTIC TOKENS — LIGHT MODE (Rich Botanical Gradient + Pistachio Mist) */
+  --bg-canvas: #e8efe0;
+  --bg-surface: linear-gradient(155deg, rgba(247, 251, 241, 0.94) 0%, rgba(232, 241, 220, 0.92) 100%);
+  --bg-subtle: #dfead2;
+  --bg-elevated: #f5f9ef;
   --bg-overlay: rgba(17, 19, 17, 0.36);
 
-  /* Clean Flat-Glass Surfaces */
-  --glass-blur: blur(14px) saturate(110%);
-  --glass-blur-heavy: blur(20px) saturate(115%);
-  --glass-surface: rgba(255, 255, 255, 0.94);
-  --glass-surface-hover: #ffffff;
-  --glass-surface-strong: #ffffff;
-  --glass-tint-sage: #d4e6bc;
-  --glass-tint-sage-alt: #e7ede1;
-  --glass-tint-stone: #eef6e3;
-  --glass-tint-emerald: #1e4d35;
-  --glass-soft-emerald: #eef6e3;
-  --glass-tint-jade: #e3efd3;
-  --glass-tint-pine: #163b28;
-  --glass-border: rgba(255, 255, 255, 0.92);
-  --glass-border-outer: #dde4d8;
-  --glass-specular-top: rgba(255, 255, 255, 0.95);
-  --glass-specular-bottom: rgba(17, 19, 17, 0.04);
+  /* Tactile Botanical Gradients */
+  --glass-blur: blur(16px) saturate(118%);
+  --glass-blur-heavy: blur(22px) saturate(122%);
+  --glass-surface: linear-gradient(155deg, rgba(247, 251, 241, 0.94) 0%, rgba(232, 241, 220, 0.92) 100%);
+  --glass-surface-hover: linear-gradient(155deg, #f9fcf5 0%, #eaf3de 100%);
+  --glass-surface-strong: linear-gradient(155deg, #f8fbf4 0%, #ebf3e1 100%);
+  --glass-tint-sage: linear-gradient(135deg, #dcecc6 0%, #bdd99b 55%, #cce2af 100%);
+  --glass-tint-sage-alt: linear-gradient(135deg, #e7f2d8 0%, #c8e0aa 100%);
+  --glass-tint-stone: linear-gradient(135deg, #e2eed3 0%, #c4dda3 100%);
+  --glass-tint-emerald: linear-gradient(135deg, #276243 0%, #163b28 62%, #1d4d34 100%);
+  --glass-soft-emerald: linear-gradient(145deg, #f2f8ea 0%, #d9eac3 100%);
+  --glass-tint-jade: linear-gradient(135deg, #dcecc7 0%, #c1db9f 100%);
+  --glass-tint-pine: linear-gradient(135deg, #1f5238 0%, #112d1e 100%);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-outer: #d2dec7;
+  --glass-specular-top: rgba(255, 255, 255, 0.92);
+  --glass-specular-bottom: rgba(17, 19, 17, 0.05);
 
-  /* Crisp White Editorial Header */
-  --header-bg: rgba(255, 255, 255, 0.92);
+  /* Luminous Botanical Header */
+  --header-bg: linear-gradient(135deg, rgba(245, 249, 239, 0.94) 0%, rgba(226, 239, 210, 0.92) 55%, rgba(240, 246, 232, 0.94) 100%);
   --header-text: var(--p-gray-900);
   --header-muted: var(--p-gray-500);
-  --header-border: #ecefed;
+  --header-border: #d4e0ca;
 
   --text-primary: var(--p-gray-900);
   --text-secondary: var(--p-gray-600);
   --text-muted: var(--p-gray-500);
   --text-inverse: #ffffff;
 
-  --border-subtle: #e0e6dc;
-  --border-strong: #cad3c4;
+  --border-subtle: #d4e0ca;
+  --border-strong: #bccdb0;
 
   --action-primary-bg: #111311;
   --action-primary-hover: #262b26;
@@ -95,11 +95,11 @@
 
   --accent-primary: #1e4d35;
   --accent-primary-hover: #163b28;
-  --accent-soft: #eef6e3;
-  --accent-soft-border: #c3dba3;
+  --accent-soft: #e3efd4;
+  --accent-soft-border: #bdd69e;
   --accent-text: #1e4d35;
-  --pistachio-bg: #d4e6bc;
-  --pistachio-hover: #c6dda7;
+  --pistachio-bg: linear-gradient(135deg, #dcebc6 0%, #c0da9d 100%);
+  --pistachio-hover: linear-gradient(135deg, #d1e4b6 0%, #b4d28d 100%);
   --pistachio-text: #111311;
 
   --status-warn-bg: #fef6e6;
@@ -157,37 +157,37 @@
 
   /* 3. COMPONENT TOKENS */
   --header-height: 106px;
-  --card-bg: #ffffff;
+  --card-bg: linear-gradient(155deg, #f8fbf4 0%, #edf4e4 100%);
   --card-border: var(--border-subtle);
-  --input-bg: #f4f7f1;
-  --input-border: #d5ddd0;
-  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #1e4d35;
+  --input-bg: #f1f6ea;
+  --input-border: #cad8be;
+  --focus-ring: 0 0 0 2px #f5f9ef, 0 0 0 4px #1e4d35;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #101411;
-  --bg-surface: rgba(24, 30, 25, 0.88);
-  --bg-subtle: #1b221c;
-  --bg-elevated: #1e2620;
+  --bg-canvas: #0e130f;
+  --bg-surface: linear-gradient(155deg, rgba(26, 35, 27, 0.92) 0%, rgba(19, 27, 20, 0.94) 100%);
+  --bg-subtle: #1b251c;
+  --bg-elevated: #1e2820;
   --bg-overlay: rgba(6, 8, 7, 0.72);
 
-  --glass-surface: rgba(24, 30, 25, 0.88);
-  --glass-surface-hover: #212a23;
-  --glass-surface-strong: #1b221c;
-  --glass-tint-sage: #1c241e;
-  --glass-tint-sage-alt: #243326;
-  --glass-tint-stone: #1b221c;
-  --glass-tint-emerald: #243326;
-  --glass-soft-emerald: #1f2b21;
-  --glass-tint-jade: #283a2b;
-  --glass-tint-pine: #1f2c21;
+  --glass-surface: linear-gradient(155deg, rgba(26, 35, 27, 0.92) 0%, rgba(19, 27, 20, 0.94) 100%);
+  --glass-surface-hover: linear-gradient(155deg, #243126 0%, #1a241b 100%);
+  --glass-surface-strong: linear-gradient(155deg, #202b22 0%, #172018 100%);
+  --glass-tint-sage: linear-gradient(135deg, #243326 0%, #19261b 100%);
+  --glass-tint-sage-alt: linear-gradient(135deg, #2b3d2d 0%, #1f2e21 100%);
+  --glass-tint-stone: linear-gradient(135deg, #222e24 0%, #182219 100%);
+  --glass-tint-emerald: linear-gradient(135deg, #2a4932 0%, #182e1e 100%);
+  --glass-soft-emerald: linear-gradient(145deg, #243427 0%, #1a261c 100%);
+  --glass-tint-jade: linear-gradient(135deg, #2c4330 0%, #1d2f20 100%);
+  --glass-tint-pine: linear-gradient(135deg, #243e2b 0%, #152619 100%);
   --glass-border: rgba(241, 244, 239, 0.12);
   --glass-border-outer: rgba(241, 244, 239, 0.1);
   --glass-specular-top: rgba(241, 244, 239, 0.08);
   --glass-specular-bottom: rgba(0, 0, 0, 0.45);
 
-  --header-bg: rgba(16, 20, 17, 0.9);
+  --header-bg: linear-gradient(135deg, rgba(16, 22, 17, 0.94) 0%, rgba(28, 43, 30, 0.92) 100%);
   --header-text: #f1f4ef;
   --header-muted: #9ca39b;
   --header-border: rgba(241, 244, 239, 0.1);
@@ -209,8 +209,8 @@
   --accent-soft: rgba(212, 230, 188, 0.14);
   --accent-soft-border: rgba(212, 230, 188, 0.28);
   --accent-text: #d4e6bc;
-  --pistachio-bg: #263628;
-  --pistachio-hover: #304433;
+  --pistachio-bg: linear-gradient(135deg, #2e4532 0%, #203223 100%);
+  --pistachio-hover: linear-gradient(135deg, #37533c 0%, #273d2b 100%);
   --pistachio-text: #f1f4ef;
 
   --status-warn-bg: rgba(234, 179, 8, 0.14);
@@ -220,7 +220,7 @@
   --status-info-bg: rgba(241, 244, 239, 0.08);
   --status-info-text: #f1f4ef;
 
-  --card-bg: #181e19;
+  --card-bg: linear-gradient(155deg, #1b241c 0%, #141c15 100%);
   --input-bg: #181e19;
   --input-border: rgba(241, 244, 239, 0.14);
 

@@ -187,7 +187,7 @@
 }
 
 .header-search-btn {
-  background: var(--accent-primary);
+  background: linear-gradient(135deg, #255d40 0%, #173e2a 100%);
   color: var(--text-inverse);
   border: none;
   border-radius: var(--radius-pill);
@@ -197,11 +197,16 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition: filter var(--dur-fast) var(--ease-out);
 }
 
 .header-search-btn:hover {
-  background: var(--accent-primary-hover);
+  filter: brightness(1.08);
+}
+
+[data-theme="dark"] .header-search-btn {
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
 }
 
 .quick-keywords {
@@ -541,26 +546,26 @@
 }
 
 .shopee-carousel .btn-eco {
-  background: #ffffff;
+  background: linear-gradient(135deg, #f4f9ed 0%, #dfeccb 100%);
   color: #111311;
   border-color: rgba(17, 19, 17, 0.08);
 }
 
 .shopee-carousel .btn-eco:hover {
-  background: var(--accent-primary);
+  background: linear-gradient(135deg, #255d40 0%, #173e2a 100%);
   color: #ffffff;
   border-color: transparent;
 }
 
 .shopee-carousel .btn-secondary {
-  background: #ffffff;
+  background: linear-gradient(135deg, #f4f9ed 0%, #dfeccb 100%);
   color: #111311;
-  border-color: var(--border-subtle);
+  border-color: rgba(17, 19, 17, 0.08);
 }
 
 .shopee-carousel .btn-secondary:hover {
-  background: var(--pistachio-bg);
-  color: var(--pistachio-text);
+  background: linear-gradient(135deg, #255d40 0%, #173e2a 100%);
+  color: #ffffff;
   border-color: transparent;
 }
 
@@ -698,7 +703,7 @@
 }
 
 .side-promo-card {
-  background: var(--card-bg);
+  background: linear-gradient(135deg, #f3f8ec 0%, #dfeccd 100%);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -854,7 +859,7 @@
   height: 46px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background: var(--card-bg);
+  background: linear-gradient(135deg, #f4f8ee 0%, #e3edd6 100%);
   box-shadow: none;
   display: inline-flex;
   align-items: center;
@@ -863,8 +868,16 @@
 }
 
 .service-item:nth-child(odd) .service-icon-tile {
-  background: var(--accent-soft);
+  background: linear-gradient(135deg, #e2efd0 0%, #cae0ae 100%);
   border-color: transparent;
+}
+
+[data-theme="dark"] .service-icon-tile {
+  background: var(--card-bg);
+}
+
+[data-theme="dark"] .service-item:nth-child(odd) .service-icon-tile {
+  background: var(--pistachio-bg);
 }
 
 .service-item:hover .service-icon-tile {
@@ -983,7 +996,11 @@
 }
 
 #home-flash-section .shopee-section-head {
-  background: var(--accent-soft);
+  background: linear-gradient(90deg, #dcebc6 0%, #ebf4df 55%, #f6faf1 100%);
+}
+
+[data-theme="dark"] #home-flash-section .shopee-section-head {
+  background: var(--pistachio-bg);
 }
 .flash-head-left {
   display: flex;
@@ -1648,12 +1665,17 @@
 }
 
 .product-card .card-actions .btn-primary {
-  background: var(--accent-primary);
+  background: linear-gradient(135deg, #255d40 0%, #173e2a 100%);
   color: var(--text-inverse);
 }
 
 .product-card .card-actions .btn-primary:hover {
-  background: var(--accent-primary-hover);
+  filter: brightness(1.08);
+}
+
+[data-theme="dark"] .product-card .card-actions .btn-primary {
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
 }
 
 .card-actions {
@@ -2351,12 +2373,16 @@
 /* Shopee-Style 4-Column Footer */
 .site-footer {
   border-top: 3px solid var(--accent-primary);
-  background: var(--glass-surface);
+  background: linear-gradient(180deg, rgba(242, 247, 235, 0.94) 0%, rgba(226, 238, 211, 0.96) 100%);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   padding: var(--space-10) 0 var(--space-12);
   font-size: 0.82rem;
   color: var(--text-secondary);
+}
+
+[data-theme="dark"] .site-footer {
+  background: linear-gradient(180deg, rgba(20, 29, 21, 0.94) 0%, rgba(14, 19, 15, 0.98) 100%);
 }
 
 .footer-4col {
