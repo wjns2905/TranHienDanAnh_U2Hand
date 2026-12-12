@@ -13,12 +13,16 @@ import {
   UGREEN_BASE_STATS,
   COMMUNITY_EVENTS,
   TEAM_MEMBERS
-} from './data.js?v=8';
+} from './data.js?v=9';
 import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js?v=8';
+} from './state.js?v=9';
+
+const MARKET_PAGE_SIZE = 40;
+let marketVisibleLimit = MARKET_PAGE_SIZE;
+let lastMarketFilterKey = '';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -147,7 +151,7 @@ function buildProductCardHtml(item, state) {
   return `
     <article class="product-card" data-id="${item.id}" style="${item.sold ? 'opacity:0.65;' : ''}">
       <div class="card-media" data-action="open-detail" data-id="${item.id}">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         ${cornerTag}
         ${discountPct > 0 ? `<span class="card-discount-flag">-${discountPct}%</span>` : ''}
         <button type="button"
@@ -249,10 +253,22 @@ export function renderCategoryStrip(state) {
   }).join('');
 }
 
+export function loadMoreMarketProducts(state) {
+  marketVisibleLimit += MARKET_PAGE_SIZE;
+  renderMarketGrid(state);
+}
+
 export function renderMarketGrid(state) {
   const grid = document.getElementById('product-grid');
   const countEl = document.getElementById('results-count');
+  const loadMoreWrap = document.getElementById('market-load-more');
   if (!grid || !countEl) return;
+
+  const filterKey = JSON.stringify(state.filters);
+  if (filterKey !== lastMarketFilterKey) {
+    marketVisibleLimit = MARKET_PAGE_SIZE;
+    lastMarketFilterKey = filterKey;
+  }
 
   const list = filterAndSortProducts(state.products, state.filters);
   countEl.textContent = `${list.length} sản phẩm phù hợp (trên tổng ${state.products.length} tin)`;
@@ -265,11 +281,20 @@ export function renderMarketGrid(state) {
         <button type="button" class="btn btn-secondary" id="reset-filters-btn">Đặt lại bộ lọc</button>
       </div>
     `;
+    if (loadMoreWrap) loadMoreWrap.innerHTML = '';
     renderRecentlyViewed(state);
     return;
   }
 
-  grid.innerHTML = list.map((item) => buildProductCardHtml(item, state)).join('');
+  const visible = list.slice(0, marketVisibleLimit);
+  grid.innerHTML = visible.map((item) => buildProductCardHtml(item, state)).join('');
+
+  if (loadMoreWrap) {
+    const remaining = list.length - visible.length;
+    loadMoreWrap.innerHTML = remaining > 0
+      ? `<button type="button" class="btn btn-eco" id="market-load-more-btn">Xem thêm ${Math.min(MARKET_PAGE_SIZE, remaining)} món (đang hiện ${visible.length} / ${list.length} sản phẩm)</button>`
+      : `<span style="font-size:0.82rem;color:var(--text-muted);">Đã hiển thị toàn bộ ${list.length} sản phẩm phù hợp.</span>`;
+  }
 
   renderRecentlyViewed(state);
 }

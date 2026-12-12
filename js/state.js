@@ -9,9 +9,9 @@ import {
   INITIAL_FEEDBACKS,
   GREEN_REWARDS,
   SHIPPING_PARTNERS
-} from './data.js?v=8';
+} from './data.js?v=9';
 
-export const STORAGE_KEY = 'u2hand_app_state_v3';
+export const STORAGE_KEY = 'u2hand_app_state_v4';
 
 export function formatVND(amount) {
   if (amount === 0) return '0đ (Tặng)';

@@ -132,3 +132,20 @@ test('account registration, feedback submission, and sellerType/ugreen filters w
   assert.ok(shopsOnly.length >= 2);
   assert.ok(shopsOnly.every((p) => p.isShop2hand && p.ugreenEligible));
 });
+
+test('catalog has 500+ unique non-duplicate student secondhand products across all 5 categories', () => {
+  const state = createDefaultState();
+  assert.ok(state.products.length >= 515);
+  const ids = new Set(state.products.map((p) => p.id));
+  const titles = new Set(state.products.map((p) => p.title.toLowerCase()));
+  const images = new Set(state.products.map((p) => p.image));
+  assert.equal(ids.size, state.products.length);
+  assert.equal(titles.size, state.products.length);
+  // 15 initial items share 10 local assets + 500 added items each have a unique online photo
+  assert.ok(images.size >= 510);
+
+  for (const cat of ['textbooks', 'fashion', 'appliances', 'study', 'tech']) {
+    const count = state.products.filter((p) => p.category === cat).length;
+    assert.ok(count >= 100, `Category ${cat} expected >= 100 items, got ${count}`);
+  }
+});

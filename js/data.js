@@ -1,3 +1,5 @@
+import { EXTRA_PRODUCTS } from './catalog-500.js?v=9';
+
 /**
  * U2hand Marketplace, UGREEN, Community, Feedback & Team Data
  * Đồng bộ theo tài liệu Nhóm 15 ULIS & Video giới thiệu dự án
@@ -429,7 +431,8 @@ export const INITIAL_PRODUCTS = [
     image: './assets/products/bicycle.jpg',
     description: 'Phanh mới thay tháng trước, lốp còn dày, có sẵn khóa dây và baga sau. Giao xe tại cổng KTX Ngoại ngữ.',
     postedAt: '2026-11-29T16:45:00Z'
-  }
+  },
+  ...EXTRA_PRODUCTS
 ];
 
 export const INITIAL_SWAPS = [

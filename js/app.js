@@ -8,7 +8,7 @@ import {
   GREEN_BINS,
   SHIPPING_PARTNERS,
   COMMUNITY_EVENTS
-} from './data.js?v=8';
+} from './data.js?v=9';
 import {
   loadState,
   saveState,
@@ -28,7 +28,7 @@ import {
   publishProduct,
   toggleProductSold,
   addFeedback
-} from './state.js?v=8';
+} from './state.js?v=9';
 import {
   renderAccountStatus,
   renderHomeCategoryGrid,
@@ -37,6 +37,7 @@ import {
   renderHeroSpotlight,
   renderCategoryStrip,
   renderMarketGrid,
+  loadMoreMarketProducts,
   renderContactSellerModal,
   renderCompareBar,
   renderCompareModal,
@@ -51,8 +52,8 @@ import {
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js?v=8';
-import { initChatbot } from './chatbot.js?v=8';
+} from './ui.js?v=9';
+import { initChatbot } from './chatbot.js?v=9';
 
 let state = loadState();
 let currentDrawerTab = 'cart';
@@ -310,6 +311,11 @@ function resetAllFilters() {
 
 function bindEvents() {
   document.addEventListener('click', (e) => {
+    if (e.target.closest('#market-load-more-btn')) {
+      loadMoreMarketProducts(state);
+      return;
+    }
+
     const navBtn = e.target.closest('.nav-tab[data-view], [data-jump-view]');
     if (navBtn) {
       e.preventDefault();
