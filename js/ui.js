@@ -13,12 +13,12 @@ import {
   UGREEN_BASE_STATS,
   COMMUNITY_EVENTS,
   TEAM_MEMBERS
-} from './data.js?v=7';
+} from './data.js?v=8';
 import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js?v=7';
+} from './state.js?v=8';
 
 export function escapeHtml(str) {
   return String(str ?? '')
