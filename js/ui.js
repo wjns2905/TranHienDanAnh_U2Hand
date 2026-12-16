@@ -13,12 +13,12 @@ import {
   UGREEN_BASE_STATS,
   COMMUNITY_EVENTS,
   TEAM_MEMBERS
-} from './data.js?v=9';
+} from './data.js?v=10';
 import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js?v=9';
+} from './state.js?v=10';
 
 const MARKET_PAGE_SIZE = 40;
 let marketVisibleLimit = MARKET_PAGE_SIZE;

@@ -9,7 +9,7 @@ import {
   INITIAL_FEEDBACKS,
   GREEN_REWARDS,
   SHIPPING_PARTNERS
-} from './data.js?v=9';
+} from './data.js?v=10';
 
 export const STORAGE_KEY = 'u2hand_app_state_v4';
 

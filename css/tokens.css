@@ -110,6 +110,7 @@
   --status-info-text: var(--p-gray-900);
 
   /* Typography */
+  --font-brand: 'Unbounded', 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -156,7 +157,7 @@
   --dur-base: 220ms;
 
   /* 3. COMPONENT TOKENS */
-  --header-height: 106px;
+  --header-height: 122px;
   --card-bg: linear-gradient(155deg, #f8fbf4 0%, #edf4e4 100%);
   --card-border: var(--border-subtle);
   --input-bg: #f1f6ea;

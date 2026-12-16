@@ -535,9 +535,9 @@ export const GREEN_REWARDS = [
 export const LEADERBOARD = [
   { rank: 1, name: 'Đan Anh', faculty: 'NN&VH Hàn Quốc', bottles: 142, points: 284, badge: 'Top 1 Xanh' },
   { rank: 2, name: 'Ngọc Anh Trần', faculty: 'NN&VH Anh', bottles: 118, points: 236, badge: 'Top 2 Xanh' },
-  { rank: 3, name: 'Mai Anh', faculty: 'NN&VH Hàn Quốc', bottles: 105, points: 210, badge: 'Top 3 Xanh' },
+  { rank: 3, name: 'Mai Anh', faculty: 'NN&VH Anh', bottles: 105, points: 210, badge: 'Top 3 Xanh' },
   { rank: 4, name: 'Kiều Anh', faculty: 'NN&VH Anh', bottles: 89, points: 178, badge: 'Top 4 Xanh' },
-  { rank: 5, name: 'Minh Anh', faculty: 'ULIS', bottles: 74, points: 148, badge: 'Top 5 Xanh' }
+  { rank: 5, name: 'Minh Anh', faculty: 'NN&VH Đức', bottles: 74, points: 148, badge: 'Top 5 Xanh' }
 ];
 
 export const INITIAL_SHOPS = [
@@ -716,7 +716,7 @@ export const TEAM_MEMBERS = [
     name: 'Trần Mai Anh',
     role: 'Thành viên Nhóm 15',
     msv: '25040458',
-    faculty: 'Sinh viên ULIS',
+    faculty: 'NN&VH Anh',
     avatar: './assets/team/team-mai-anh.jpg',
     initials: 'MA'
   },
@@ -725,7 +725,7 @@ export const TEAM_MEMBERS = [
     name: 'Trần Minh Anh',
     role: 'Thành viên Nhóm 15',
     msv: '23041222',
-    faculty: 'Sinh viên ULIS',
+    faculty: 'NN&VH Đức',
     avatar: null,
     initials: 'MA'
   },
