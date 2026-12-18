@@ -8,7 +8,7 @@ import {
   GREEN_BINS,
   SHIPPING_PARTNERS,
   COMMUNITY_EVENTS
-} from './data.js?v=10';
+} from './data.js?v=11';
 import {
   TESTER_ACCOUNT,
   loadState,
@@ -31,7 +31,7 @@ import {
   publishProduct,
   toggleProductSold,
   addFeedback
-} from './state.js?v=11';
+} from './state.js?v=12';
 import {
   renderAccountStatus,
   renderHomeCategoryGrid,
@@ -55,7 +55,7 @@ import {
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js?v=12';
+} from './ui.js?v=13';
 import { initChatbot } from './chatbot.js?v=9';
 
 let state = loadState();

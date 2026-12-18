@@ -744,7 +744,7 @@ export const TEAM_MEMBERS = [
     role: 'Thành viên Nhóm 15',
     msv: '25040460',
     faculty: 'NN&VH Anh',
-    avatar: null,
+    avatar: './assets/team/team-kieu-anh.jpg',
     initials: 'KA'
   },
   {
