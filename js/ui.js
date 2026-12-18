@@ -537,26 +537,25 @@ export function renderShippingEstimatorResult(area, partnerId) {
 export function renderCommunityView(state) {
   const eventsEl = document.getElementById('community-events-grid');
   if (eventsEl) {
-    eventsEl.innerHTML = COMMUNITY_EVENTS.map((ev) => {
+    eventsEl.innerHTML = COMMUNITY_EVENTS.map((ev, idx) => {
       const joined = state.joinedEvents.includes(ev.id);
       const toneClass = ev.badgeTone === 'warn' ? 'tag-warn' : (ev.badgeTone === 'info' ? 'tag-info' : 'tag-eco');
       return `
         <article class="event-card">
           <div class="event-card-media">
             <img src="${escapeHtml(ev.image)}" alt="${escapeHtml(ev.title)}" loading="lazy">
-            <span class="card-corner-tag" style="top:0.65rem;left:0.65rem;">${escapeHtml(ev.badge)}</span>
+            <div class="event-media-scrim"></div>
+            <span class="tag ${toneClass}" style="position:absolute;top:0.75rem;left:0.75rem;">${escapeHtml(ev.badge)}</span>
+            <span class="event-num-pill mono-num">#0${idx + 1}</span>
           </div>
           <div class="event-card-body">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-              <span class="tag ${toneClass}">${escapeHtml(ev.badge)}</span>
-              <span style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(ev.partner)}</span>
-            </div>
-            <h3 style="margin:0;font-family:var(--font-display);font-size:1.02rem;line-height:1.3;">${escapeHtml(ev.title)}</h3>
-            <div style="font-size:0.8rem;font-weight:600;color:var(--accent-text);">${escapeHtml(ev.schedule)}</div>
-            <ul style="margin:0;padding-left:1.1rem;font-size:0.83rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.3rem;">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);">${escapeHtml(ev.partner)}</div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.05rem;line-height:1.32;">${escapeHtml(ev.title)}</h3>
+            <div class="event-schedule-pill">${escapeHtml(ev.schedule)}</div>
+            <ul style="margin:0;padding-left:1.1rem;font-size:0.83rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:0.32rem;">
               ${ev.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
             </ul>
-            <div style="margin-top:auto;padding-top:0.55rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <div style="margin-top:auto;padding-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
               <button type="button" class="btn ${joined ? 'btn-soft' : 'btn-primary'} btn-sm" data-action="join-event" data-id="${ev.id}">
                 ${joined ? 'Đã đăng ký tham gia ✓' : 'Đăng ký tham gia sự kiện'}
               </button>
@@ -574,23 +573,26 @@ export function renderSwapView(state) {
   const listEl = document.getElementById('swap-list');
   if (!listEl) return;
   listEl.innerHTML = state.swaps.map((sw) => `
-    <article class="panel-box" style="display:flex;flex-direction:column;gap:0.6rem;">
+    <article class="panel-box swap-card" style="display:flex;flex-direction:column;gap:0.7rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-        <span class="tag tag-eco">${escapeHtml(sw.status)}</span>
-        <span class="mono-num" style="font-size:0.78rem;color:var(--text-muted);">Chuyển trọ: ${escapeHtml(sw.moveDate)}</span>
+        <span class="tag ${sw.status.includes('Đã') ? 'tag-info' : 'tag-eco'}">${escapeHtml(sw.status)}</span>
+        <span class="tag tag-neutral mono-num">Chuyển trọ: ${escapeHtml(sw.moveDate)}</span>
       </div>
-      <div>
-        <div style="font-size:0.76rem;color:var(--text-muted);">Đồ hiện có</div>
-        <h4 style="margin:0.15rem 0 0;font-family:var(--font-display);font-size:0.98rem;">${escapeHtml(sw.haveItem)}</h4>
-      </div>
-      <div>
-        <div style="font-size:0.76rem;color:var(--text-muted);">Muốn đổi lấy</div>
-        <div style="font-weight:600;color:var(--accent-text);">${escapeHtml(sw.wantItem)}</div>
+      <div class="swap-pair-box">
+        <div class="swap-side">
+          <span class="swap-side-label">Đồ hiện có</span>
+          <strong>${escapeHtml(sw.haveItem)}</strong>
+        </div>
+        <span class="swap-arrow-badge" aria-hidden="true">⇄</span>
+        <div class="swap-side is-want">
+          <span class="swap-side-label">Muốn đổi lấy</span>
+          <strong>${escapeHtml(sw.wantItem)}</strong>
+        </div>
       </div>
       <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(sw.note)}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.55rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-secondary);">
-        <span>${escapeHtml(sw.owner)} · ${escapeHtml(sw.area)}</span>
-        <button type="button" class="btn btn-secondary btn-sm" data-action="propose-swap" data-id="${sw.id}">Đề nghị đổi</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.6rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-secondary);">
+        <span><strong>${escapeHtml(sw.owner)}</strong> · ${escapeHtml(sw.area)}</span>
+        <button type="button" class="btn btn-eco btn-sm" data-action="propose-swap" data-id="${sw.id}">Đề nghị đổi</button>
       </div>
     </article>
   `).join('');
@@ -755,20 +757,25 @@ export function renderFeedbackView(state) {
     badgeEl.textContent = `${state.feedbacks.length} phản hồi thực tế`;
   }
 
-  listEl.innerHTML = state.feedbacks.map((fb) => {
+  listEl.innerHTML = state.feedbacks.map((fb, idx) => {
     const initials = fb.name.trim().split(/\s+/).slice(-2).map((w) => w[0]?.toUpperCase() || '').join('');
+    const tagTone = idx % 2 === 0 ? 'tag-eco' : 'tag-info';
     return `
-      <article class="feedback-card">
+      <article class="feedback-card ${idx === 0 ? 'is-featured' : ''}">
         <div class="feedback-head">
           ${fb.avatar
             ? `<img src="${escapeHtml(fb.avatar)}" alt="${escapeHtml(fb.name)}" class="portrait-avatar" loading="lazy">`
             : `<span class="portrait-monogram">${escapeHtml(initials)}</span>`}
-          <div>
-            <strong style="display:block;font-size:0.94rem;">${escapeHtml(fb.name)}</strong>
-            <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-top:0.1rem;">${escapeHtml(fb.faculty)}</span>
+          <div style="min-width:0;flex:1;">
+            <strong style="display:block;font-size:0.95rem;">${escapeHtml(fb.name)}</strong>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-top:0.2rem;">
+              <span class="tag ${tagTone}">${escapeHtml(fb.faculty)}</span>
+              <span class="feedback-stars" aria-label="Đánh giá 5 sao">★★★★★</span>
+            </div>
           </div>
+          <span class="feedback-quote-glyph" aria-hidden="true">”</span>
         </div>
-        <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.58;">“${escapeHtml(fb.quote)}”</p>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);line-height:1.6;">“${escapeHtml(fb.quote)}”</p>
       </article>
     `;
   }).join('');
@@ -777,28 +784,32 @@ export function renderFeedbackView(state) {
 export function renderContactView(state) {
   const teamEl = document.getElementById('team-grid');
   if (teamEl) {
-    teamEl.innerHTML = TEAM_MEMBERS.map((m) => `
-      <article class="team-card">
-        ${m.avatar
-          ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="team-photo" loading="lazy">`
-          : `<span class="team-monogram">${escapeHtml(m.initials)}</span>`}
-        <div>
-          <strong style="display:block;font-size:0.93rem;">${escapeHtml(m.name)}</strong>
-          <span style="display:block;font-size:0.76rem;font-weight:600;color:${m.role.includes('Trưởng') ? 'var(--accent-text)' : 'var(--text-muted)'};margin-top:0.15rem;">${escapeHtml(m.role)}</span>
-        </div>
-        <div style="font-size:0.78rem;color:var(--text-secondary);">
-          <div class="mono-num">MSV: ${escapeHtml(m.msv)}</div>
-          <div>${escapeHtml(m.faculty)}</div>
-        </div>
-      </article>
-    `).join('');
+    teamEl.innerHTML = TEAM_MEMBERS.map((m) => {
+      const isLeader = m.role.includes('Trưởng');
+      return `
+        <article class="team-card ${isLeader ? 'is-leader' : ''}">
+          <div class="team-card-banner"></div>
+          ${m.avatar
+            ? `<img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" class="team-photo" loading="lazy">`
+            : `<span class="team-monogram">${escapeHtml(m.initials)}</span>`}
+          <div>
+            <strong style="display:block;font-size:0.95rem;">${escapeHtml(m.name)}</strong>
+            <span class="tag ${isLeader ? 'tag-ink' : 'tag-neutral'}" style="margin-top:0.25rem;">${escapeHtml(m.role)}</span>
+          </div>
+          <div class="team-meta-strip">
+            <span class="mono-num">MSV: ${escapeHtml(m.msv)}</span>
+            <span class="tag tag-eco">${escapeHtml(m.faculty)}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
   }
 
   const shopsEl = document.getElementById('shops-list');
   if (!shopsEl) return;
   const sortedShops = [...state.shops].sort((a, b) => b.itemsCount - a.itemsCount);
   shopsEl.innerHTML = sortedShops.map((s, idx) => `
-    <div class="panel-box" style="display:flex;flex-direction:column;gap:0.5rem;">
+    <div class="panel-box shop-portal-card" style="display:flex;flex-direction:column;gap:0.5rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
         <div style="display:flex;align-items:center;gap:0.55rem;">
           <span class="tag ${idx === 0 ? 'tag-ink' : 'tag-neutral'} mono-num">#${idx + 1}</span>
@@ -808,8 +819,8 @@ export function renderContactView(state) {
       </div>
       <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(s.specialty)}</div>
       <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);padding-top:0.45rem;border-top:1px solid var(--border-subtle);">
-        <span>Chủ shop: ${escapeHtml(s.owner)} · ${escapeHtml(s.area)}</span>
-        <span class="mono-num">${s.itemsCount} sản phẩm</span>
+        <span>Chủ shop: <strong>${escapeHtml(s.owner)}</strong> · ${escapeHtml(s.area)}</span>
+        <span class="tag tag-eco mono-num">${s.itemsCount} sản phẩm</span>
       </div>
     </div>
   `).join('');
