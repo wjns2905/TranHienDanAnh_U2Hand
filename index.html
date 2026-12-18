@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/tokens.css?v=19">
   <link rel="stylesheet" href="./css/components.css?v=18">
-  <link rel="stylesheet" href="./css/app.css?v=24">
+  <link rel="stylesheet" href="./css/app.css?v=25">
 </head>
 <body>
   <!-- Shared 3D Glass SVG Gradients (Crisp Mist & Pastel Pistachio) -->
@@ -1181,7 +1181,7 @@
       <div style="padding:1.15rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:0.9rem;">
         <div id="auth-gate-notice" class="auth-gate-notice" style="display:none;">
           <strong>Bạn cần đăng nhập để đăng bán đồ cũ</strong>
-          <span>Hãy bấm <strong>Đăng nhập</strong> bằng tài khoản Tester bên dưới hoặc chuyển sang tab <strong>Đăng ký</strong> — biểu mẫu đăng tin sẽ tự mở ngay sau đó.</span>
+          <span>Hãy bấm <strong>Đăng nhập</strong> (tài khoản Tester đã điền sẵn) hoặc chuyển sang tab <strong>Đăng ký</strong> — biểu mẫu đăng tin sẽ tự mở ngay sau đó.</span>
         </div>
 
         <div class="auth-tabs" role="tablist" aria-label="Chuyển đổi Đăng nhập và Đăng ký">
@@ -1191,20 +1191,7 @@
 
         <!-- Tab 1: Login -->
         <div id="auth-login-panel">
-          <div class="tester-demo-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-              <span class="tag tag-ink">Tài khoản Tester Demo</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="fill-tester-btn" style="min-height:28px;padding:0.2rem 0.65rem;font-size:0.75rem;">Điền lại Tester</button>
-            </div>
-            <div class="tester-demo-creds">
-              <div><span>Email:</span> <code class="mono-num">tester@ulis.vnu.edu.vn</code></div>
-              <div><span>Mật khẩu:</span> <code class="mono-num">u2hand2026</code></div>
-              <div><span>Hồ sơ:</span> <strong>Trần Mai Anh (Tester Demo) · NN&amp;VH Anh</strong></div>
-            </div>
-            <div style="font-size:0.76rem;color:var(--text-secondary);">Đã điền sẵn bên dưới — bạn chỉ cần bấm nút <strong>Đăng nhập</strong> để trải nghiệm ngay!</div>
-          </div>
-
-          <form id="auth-login-form" style="display:flex;flex-direction:column;gap:0.78rem;margin-top:0.85rem;">
+          <form id="auth-login-form" style="display:flex;flex-direction:column;gap:0.78rem;">
             <div class="field">
               <label for="login-email">Email sinh viên / Tester</label>
               <input id="login-email" type="email" class="input" required value="tester@ulis.vnu.edu.vn" placeholder="VD: tester@ulis.vnu.edu.vn">
@@ -1448,6 +1435,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=18"></script>
+  <script type="module" src="./js/app.js?v=19"></script>
 </body>
 </html>

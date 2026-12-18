@@ -403,12 +403,6 @@ function bindEvents() {
       return;
     }
 
-    if (e.target.closest('#fill-tester-btn')) {
-      fillTesterLoginInputs();
-      showToast('Đã điền sẵn tài khoản Tester demo!');
-      return;
-    }
-
     if (e.target.closest('#market-load-more-btn')) {
       loadMoreMarketProducts(state);
       return;
