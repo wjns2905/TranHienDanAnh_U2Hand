@@ -2493,3 +2493,124 @@
   text-align: center;
   box-shadow: var(--shadow-glass-xs);
 }
+
+/* Header Auth Controls & Auth Modal */
+.header-auth-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.topbar-auth-btn {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-soft-border);
+  font-weight: 600;
+}
+
+.topbar-auth-btn:hover {
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
+}
+
+.header-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mobile-auth-btn {
+  display: inline-flex;
+}
+
+@media (min-width: 640px) {
+  .mobile-auth-btn {
+    display: none;
+  }
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.28rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.auth-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.auth-tab-btn.is-active {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.auth-gate-notice {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--status-warn-bg);
+  border: 1px solid rgba(184, 111, 20, 0.28);
+  color: var(--status-warn-text);
+  font-size: 0.81rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.tester-demo-card {
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--pistachio-bg);
+  color: var(--pistachio-text);
+  border: 1px solid var(--accent-soft-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tester-demo-creds {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.tester-demo-creds code {
+  background: rgba(255, 255, 255, 0.75);
+  color: #111311;
+  padding: 0.1rem 0.42rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .tester-demo-creds code {
+  background: rgba(16, 20, 17, 0.75);
+  color: #f1f4ef;
+}
+
+.auth-inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+}

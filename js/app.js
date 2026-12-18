@@ -10,9 +10,12 @@ import {
   COMMUNITY_EVENTS
 } from './data.js?v=10';
 import {
+  TESTER_ACCOUNT,
   loadState,
   saveState,
   registerAccount,
+  loginAccount,
+  logoutAccount,
   addToCart,
   removeFromCart,
   toggleWishlist,
@@ -28,7 +31,7 @@ import {
   publishProduct,
   toggleProductSold,
   addFeedback
-} from './state.js?v=10';
+} from './state.js?v=11';
 import {
   renderAccountStatus,
   renderHomeCategoryGrid,
@@ -52,7 +55,7 @@ import {
   renderProductDetailModal,
   showToast,
   escapeHtml
-} from './ui.js?v=10';
+} from './ui.js?v=11';
 import { initChatbot } from './chatbot.js?v=9';
 
 let state = loadState();
@@ -61,6 +64,7 @@ let selectedCheckoutShip = 'pickup';
 let currentDiscoverMode = 'all';
 let currentSlideIndex = 0;
 let syncHeroVideoPlayback = null;
+let pendingPostAuthAction = null;
 
 function syncTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -142,13 +146,46 @@ function openBackdrop() {
 }
 
 function closeAllOverlays() {
+  pendingPostAuthAction = null;
   document.getElementById('backdrop')?.classList.remove('is-open');
   document.getElementById('detail-modal')?.classList.remove('is-open');
   document.getElementById('contact-seller-modal')?.classList.remove('is-open');
+  document.getElementById('auth-modal')?.classList.remove('is-open');
   document.getElementById('sell-modal')?.classList.remove('is-open');
   document.getElementById('compare-modal')?.classList.remove('is-open');
   document.getElementById('community-modal')?.classList.remove('is-open');
   document.getElementById('cart-drawer')?.classList.remove('is-open');
+}
+
+function setAuthModalTab(tab = 'login') {
+  const isLogin = tab === 'login';
+  document.getElementById('auth-tab-login')?.classList.toggle('is-active', isLogin);
+  document.getElementById('auth-tab-register')?.classList.toggle('is-active', !isLogin);
+  document.getElementById('auth-tab-login')?.setAttribute('aria-selected', String(isLogin));
+  document.getElementById('auth-tab-register')?.setAttribute('aria-selected', String(!isLogin));
+  const loginPanel = document.getElementById('auth-login-panel');
+  const regPanel = document.getElementById('auth-register-panel');
+  if (loginPanel) loginPanel.style.display = isLogin ? 'block' : 'none';
+  if (regPanel) regPanel.style.display = isLogin ? 'none' : 'block';
+}
+
+function fillTesterLoginInputs() {
+  const emailEl = document.getElementById('login-email');
+  const passEl = document.getElementById('login-password');
+  if (emailEl) emailEl.value = TESTER_ACCOUNT.email;
+  if (passEl) passEl.value = TESTER_ACCOUNT.password;
+}
+
+function openAuthModal(tab = 'login', { gateReason = '' } = {}) {
+  const nextPending = gateReason === 'sell' ? 'openSell' : null;
+  closeAllOverlays();
+  pendingPostAuthAction = nextPending;
+  const notice = document.getElementById('auth-gate-notice');
+  if (notice) notice.style.display = gateReason === 'sell' ? 'flex' : 'none';
+  setAuthModalTab(tab);
+  fillTesterLoginInputs();
+  openBackdrop();
+  document.getElementById('auth-modal')?.classList.add('is-open');
 }
 
 function openDrawer(tab = 'cart') {
@@ -180,7 +217,19 @@ function openContactSellerModal(productId) {
 }
 
 function openSellModal() {
+  if (!state.account) {
+    openAuthModal('login', { gateReason: 'sell' });
+    return;
+  }
   closeAllOverlays();
+  const sellerInput = document.getElementById('sell-seller');
+  const contactInput = document.getElementById('sell-contact');
+  if (sellerInput && !sellerInput.value.trim()) {
+    sellerInput.value = state.account.fullName;
+  }
+  if (contactInput && !contactInput.value.trim()) {
+    contactInput.value = state.account.phone || state.account.email || state.account.address || '';
+  }
   openBackdrop();
   document.getElementById('sell-modal')?.classList.add('is-open');
 }
@@ -311,6 +360,55 @@ function resetAllFilters() {
 
 function bindEvents() {
   document.addEventListener('click', (e) => {
+    if (e.target.closest('#open-auth-btn') || e.target.closest('#home-open-login-btn')) {
+      openAuthModal('login');
+      return;
+    }
+
+    if (e.target.closest('#open-auth-mobile-btn')) {
+      if (state.account) {
+        logoutAccount(state);
+        saveState(state);
+        renderAccountStatus(state);
+        renderGreenView(state);
+        showToast('Đã đăng xuất tài khoản.');
+      } else {
+        openAuthModal('login');
+      }
+      return;
+    }
+
+    if (e.target.closest('#logout-btn') || e.target.closest('[data-action="logout-account"]')) {
+      logoutAccount(state);
+      saveState(state);
+      renderAccountStatus(state);
+      renderGreenView(state);
+      showToast('Đã đăng xuất tài khoản.');
+      return;
+    }
+
+    const authTabBtn = e.target.closest('[data-auth-tab]');
+    if (authTabBtn) {
+      setAuthModalTab(authTabBtn.dataset.authTab);
+      return;
+    }
+
+    if (e.target.closest('#switch-to-register-btn')) {
+      setAuthModalTab('register');
+      return;
+    }
+
+    if (e.target.closest('#switch-to-login-btn')) {
+      setAuthModalTab('login');
+      return;
+    }
+
+    if (e.target.closest('#fill-tester-btn')) {
+      fillTesterLoginInputs();
+      showToast('Đã điền sẵn tài khoản Tester demo!');
+      return;
+    }
+
     if (e.target.closest('#market-load-more-btn')) {
       loadMoreMarketProducts(state);
       return;
@@ -656,6 +754,7 @@ function bindEvents() {
       phone: document.getElementById('reg-phone').value,
       email: document.getElementById('reg-email').value,
       address: document.getElementById('reg-address').value,
+      password: document.getElementById('reg-password').value,
       role: document.getElementById('reg-role').value
     });
     if (res.ok) {
@@ -663,6 +762,52 @@ function bindEvents() {
       renderAccountStatus(state);
       renderGreenView(state);
       showToast(`Chào mừng ${res.account.fullName} đã tham gia U2HAND!`);
+    } else {
+      showToast(res.reason);
+    }
+  });
+
+  // Pop-up Auth Modal Forms (Login & Register)
+  const completeAuthSuccess = (msg) => {
+    saveState(state);
+    renderAccountStatus(state);
+    renderGreenView(state);
+    const shouldOpenSell = pendingPostAuthAction === 'openSell';
+    pendingPostAuthAction = null;
+    closeAllOverlays();
+    showToast(msg);
+    if (shouldOpenSell) {
+      setTimeout(() => openSellModal(), 120);
+    }
+  };
+
+  document.getElementById('auth-login-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = loginAccount(state, {
+      email: document.getElementById('login-email').value,
+      password: document.getElementById('login-password').value
+    });
+    if (res.ok) {
+      completeAuthSuccess(`Đăng nhập thành công: ${res.account.fullName}`);
+    } else {
+      showToast(res.reason);
+    }
+  });
+
+  document.getElementById('auth-register-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const res = registerAccount(state, {
+      fullName: document.getElementById('auth-reg-fullname').value,
+      major: document.getElementById('auth-reg-major').value,
+      phone: document.getElementById('auth-reg-phone').value,
+      email: document.getElementById('auth-reg-email').value,
+      address: document.getElementById('auth-reg-address').value,
+      password: document.getElementById('auth-reg-password').value,
+      role: document.getElementById('auth-reg-role').value
+    });
+    if (res.ok) {
+      e.target.reset();
+      completeAuthSuccess(`Đăng ký thành công! Chào mừng ${res.account.fullName}`);
     } else {
       showToast(res.reason);
     }

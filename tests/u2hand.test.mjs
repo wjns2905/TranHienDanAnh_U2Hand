@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  TESTER_ACCOUNT,
   createDefaultState,
   calculateShippingFee,
   filterAndSortProducts,
@@ -17,6 +18,8 @@ import {
   redeemGreenReward,
   publishProduct,
   registerAccount,
+  loginAccount,
+  logoutAccount,
   addFeedback
 } from '../js/state.js';
 
@@ -148,4 +151,42 @@ test('catalog has 500+ unique non-duplicate student secondhand products across a
     const count = state.products.filter((p) => p.category === cat).length;
     assert.ok(count >= 100, `Category ${cat} expected >= 100 items, got ${count}`);
   }
+});
+
+test('tester login, custom registration login, password check, and logout work', () => {
+  const state = createDefaultState();
+  assert.equal(state.account, null);
+
+  // Wrong password rejected
+  const bad = loginAccount(state, { email: TESTER_ACCOUNT.email, password: 'wrong' });
+  assert.equal(bad.ok, false);
+  assert.equal(state.account, null);
+
+  // 1-click Tester demo login
+  const testerRes = loginAccount(state, { email: TESTER_ACCOUNT.email, password: TESTER_ACCOUNT.password });
+  assert.equal(testerRes.ok, true);
+  assert.equal(state.account.isTester, true);
+  assert.equal(state.account.verifiedUlis, true);
+
+  // Logout
+  logoutAccount(state);
+  assert.equal(state.account, null);
+
+  // Register custom account, logout, then login again with its credentials
+  const reg = registerAccount(state, {
+    fullName: 'Trần Minh Anh',
+    email: 'minhanh@ulis.vnu.edu.vn',
+    major: 'NN&VH Đức',
+    password: 'secret123',
+    role: 'Người bán'
+  });
+  assert.equal(reg.ok, true);
+  assert.equal(state.account.fullName, 'Trần Minh Anh');
+
+  logoutAccount(state);
+  assert.equal(state.account, null);
+
+  const loginCustom = loginAccount(state, { email: 'minhanh@ulis.vnu.edu.vn', password: 'secret123' });
+  assert.equal(loginCustom.ok, true);
+  assert.equal(state.account.major, 'NN&VH Đức');
 });

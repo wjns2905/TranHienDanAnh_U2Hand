@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/tokens.css?v=19">
   <link rel="stylesheet" href="./css/components.css?v=18">
-  <link rel="stylesheet" href="./css/app.css?v=23">
+  <link rel="stylesheet" href="./css/app.css?v=24">
 </head>
 <body>
   <!-- Shared 3D Glass SVG Gradients (Crisp Mist & Pastel Pistachio) -->
@@ -57,7 +57,9 @@
         </nav>
         <div class="topbar-links topbar-right-extra">
           <button type="button" class="topbar-link nav-tab" data-view="orders">Đơn hàng &amp; Ship</button>
-          <span class="topbar-divider">|</span>
+          <span id="header-auth-controls" class="header-auth-controls">
+            <button type="button" class="topbar-link topbar-auth-btn" id="open-auth-btn">Đăng nhập / Đăng ký</button>
+          </span>
           <button type="button" class="topbar-link" id="open-sell-btn">+ Đăng bán đồ cũ</button>
         </div>
       </div>
@@ -120,6 +122,13 @@
               <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
             </svg>
             <span class="count-badge" id="cart-count">0</span>
+          </button>
+
+          <button type="button" class="header-icon-btn mobile-auth-btn" id="open-auth-mobile-btn" aria-label="Đăng nhập hoặc tài khoản" title="Tài khoản / Đăng nhập">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
           </button>
 
           <button type="button" class="header-icon-btn" id="theme-toggle" aria-label="Đổi giao diện Sáng/Tối">
@@ -463,7 +472,10 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;justify-content:space-between;">
             <span style="font-size:0.8rem;color:var(--text-muted);">Thông tin chỉ lưu cục bộ trên trình duyệt phục vụ trải nghiệm demo nền tảng.</span>
-            <button type="submit" class="btn btn-primary">Đăng ký miễn phí ngay</button>
+            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+              <button type="button" class="btn btn-eco btn-sm" id="home-open-login-btn">Đăng nhập / Dùng Tester</button>
+              <button type="submit" class="btn btn-primary">Đăng ký miễn phí ngay</button>
+            </div>
           </div>
         </form>
       </div>
@@ -1155,6 +1167,112 @@
     </div>
   </div>
 
+  <!-- Auth (Login / Register) Pop-up Modal -->
+  <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-panel" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);">
+        <div>
+          <strong id="auth-modal-title" style="font-family:var(--font-display);font-size:1.05rem;display:block;">Tài khoản sinh viên U2HAND</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Đăng nhập hoặc đăng ký nhanh để đăng bán &amp; trao đổi đồ cũ</span>
+        </div>
+        <button type="button" class="btn-icon" data-close-overlay aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+
+      <div style="padding:1.15rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:0.9rem;">
+        <div id="auth-gate-notice" class="auth-gate-notice" style="display:none;">
+          <strong>Bạn cần đăng nhập để đăng bán đồ cũ</strong>
+          <span>Hãy bấm <strong>Đăng nhập</strong> bằng tài khoản Tester bên dưới hoặc chuyển sang tab <strong>Đăng ký</strong> — biểu mẫu đăng tin sẽ tự mở ngay sau đó.</span>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Chuyển đổi Đăng nhập và Đăng ký">
+          <button type="button" class="auth-tab-btn is-active" id="auth-tab-login" data-auth-tab="login" role="tab" aria-selected="true">Đăng nhập</button>
+          <button type="button" class="auth-tab-btn" id="auth-tab-register" data-auth-tab="register" role="tab" aria-selected="false">Đăng ký tài khoản</button>
+        </div>
+
+        <!-- Tab 1: Login -->
+        <div id="auth-login-panel">
+          <div class="tester-demo-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+              <span class="tag tag-ink">Tài khoản Tester Demo</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="fill-tester-btn" style="min-height:28px;padding:0.2rem 0.65rem;font-size:0.75rem;">Điền lại Tester</button>
+            </div>
+            <div class="tester-demo-creds">
+              <div><span>Email:</span> <code class="mono-num">tester@ulis.vnu.edu.vn</code></div>
+              <div><span>Mật khẩu:</span> <code class="mono-num">u2hand2026</code></div>
+              <div><span>Hồ sơ:</span> <strong>Trần Mai Anh (Tester Demo) · NN&amp;VH Anh</strong></div>
+            </div>
+            <div style="font-size:0.76rem;color:var(--text-secondary);">Đã điền sẵn bên dưới — bạn chỉ cần bấm nút <strong>Đăng nhập</strong> để trải nghiệm ngay!</div>
+          </div>
+
+          <form id="auth-login-form" style="display:flex;flex-direction:column;gap:0.78rem;margin-top:0.85rem;">
+            <div class="field">
+              <label for="login-email">Email sinh viên / Tester</label>
+              <input id="login-email" type="email" class="input" required value="tester@ulis.vnu.edu.vn" placeholder="VD: tester@ulis.vnu.edu.vn">
+            </div>
+            <div class="field">
+              <label for="login-password">Mật khẩu</label>
+              <input id="login-password" type="password" class="input" required minlength="4" value="u2hand2026" placeholder="Nhập mật khẩu">
+            </div>
+            <button type="submit" class="btn btn-primary" id="auth-login-submit-btn" style="width:100%;">Đăng nhập</button>
+            <div style="text-align:center;font-size:0.81rem;color:var(--text-secondary);">
+              Chưa có tài khoản riêng?
+              <button type="button" class="auth-inline-link" id="switch-to-register-btn">Đăng ký ngay</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Register -->
+        <div id="auth-register-panel" style="display:none;">
+          <form id="auth-register-form" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div class="two-col" style="gap:0.65rem;">
+              <div class="field">
+                <label for="auth-reg-fullname">Họ và tên</label>
+                <input id="auth-reg-fullname" class="input" required placeholder="VD: Trần Mai Anh">
+              </div>
+              <div class="field">
+                <label for="auth-reg-major">Ngành / Khoa</label>
+                <input id="auth-reg-major" class="input" required placeholder="VD: NN&VH Anh">
+              </div>
+            </div>
+            <div class="two-col" style="gap:0.65rem;">
+              <div class="field">
+                <label for="auth-reg-phone">Số điện thoại</label>
+                <input id="auth-reg-phone" type="tel" class="input" required placeholder="VD: 0971xxxxxx">
+              </div>
+              <div class="field">
+                <label for="auth-reg-email">Email (ưu tiên Email ULIS)</label>
+                <input id="auth-reg-email" type="email" class="input" required placeholder="VD: maianh@ulis.vnu.edu.vn">
+              </div>
+            </div>
+            <div class="two-col" style="gap:0.65rem;">
+              <div class="field">
+                <label for="auth-reg-address">Địa chỉ / KTX</label>
+                <input id="auth-reg-address" class="input" required placeholder="VD: KTX Ngoại ngữ ULIS">
+              </div>
+              <div class="field">
+                <label for="auth-reg-password">Mật khẩu</label>
+                <input id="auth-reg-password" type="password" class="input" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+              </div>
+            </div>
+            <div class="field">
+              <label for="auth-reg-role">Vai trò tài khoản</label>
+              <select id="auth-reg-role" class="select">
+                <option value="Cả hai">Cả hai (Người mua &amp; Người bán)</option>
+                <option value="Người bán">Người bán</option>
+                <option value="Người mua">Người mua</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="auth-register-submit-btn" style="width:100%;">Đăng ký &amp; Tiếp tục</button>
+            <div style="text-align:center;font-size:0.81rem;color:var(--text-secondary);">
+              Đã có tài khoản hoặc muốn thử nhanh?
+              <button type="button" class="auth-inline-link" id="switch-to-login-btn">Quay lại Đăng nhập</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sell Item Modal (Mục 4 Section 3) -->
   <div class="modal" id="sell-modal" role="dialog" aria-modal="true" aria-labelledby="sell-modal-title">
     <div class="modal-panel">
@@ -1330,6 +1448,6 @@
   </section>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=17"></script>
+  <script type="module" src="./js/app.js?v=18"></script>
 </body>
 </html>

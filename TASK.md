@@ -12,4 +12,5 @@
 - [x] Kiểm thử tự động (`tests/u2hand.test.mjs`) và kiểm tra trực tiếp trên trình duyệt đa kích thước, Light & Dark mode
 - [x] Chuyển đổi toàn bộ hệ thống màu sang **Crisp White, Mist Gray & Pastel Pistachio** (phong cách GreenWorld) (`DESIGN.md`, `css/tokens.css`, `css/components.css`, `css/app.css`, `index.html`, `js/ui.js`, `js/app.js`) đạt chuẩn tương phản WCAG AA ở cả Light & Dark mode
 - [x] Bổ sung 500 sản phẩm đồ cũ sinh viên Việt Nam không trùng lặp (100 món/danh mục, tổng 515 sản phẩm với ảnh thực tế đã kiểm chứng HTTP 200 & phân trang 40 món/lần) (`js/catalog-500.js`, `js/data.js`, `js/state.js`, `js/ui.js`, `js/app.js`, `tests/u2hand.test.mjs`)
+- [x] Bổ sung hệ thống **Đăng nhập / Đăng ký dạng Pop-up** (`#auth-modal`), **tài khoản Tester demo điền sẵn 1 bấm** (`tester@ulis.vnu.edu.vn` / `u2hand2026`), và **chặn đăng bán khi chưa đăng nhập** để tự chuyển sang pop-up rồi mở tiếp form đăng bán sau khi hoàn tất (`index.html`, `css/app.css`, `js/state.js`, `js/ui.js`, `js/app.js`, `tests/u2hand.test.mjs`)
 - [x] Git commit cục bộ (không push)

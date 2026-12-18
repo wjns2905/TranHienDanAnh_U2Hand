@@ -18,7 +18,7 @@ import {
   formatVND,
   filterAndSortProducts,
   calculateShippingFee
-} from './state.js?v=10';
+} from './state.js?v=11';
 
 const MARKET_PAGE_SIZE = 40;
 let marketVisibleLimit = MARKET_PAGE_SIZE;
@@ -49,18 +49,41 @@ export function showToast(message) {
 
 export function renderAccountStatus(state) {
   const el = document.getElementById('account-status-banner');
-  if (!el) return;
-  if (!state.account) {
-    el.innerHTML = '';
-    return;
+  if (el) {
+    if (!state.account) {
+      el.innerHTML = '';
+    } else {
+      el.innerHTML = `
+        <div class="surface-card" style="padding:0.65rem 0.9rem;background:var(--accent-soft);border-color:var(--accent-soft-border);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span class="tag tag-eco">${state.account.verifiedUlis ? 'Đã xác thực ULIS' : 'Tài khoản đã tạo'}</span>
+          <span style="font-size:0.84rem;font-weight:600;">${escapeHtml(state.account.fullName)}</span>
+          <span style="font-size:0.78rem;color:var(--text-secondary);">(${escapeHtml(state.account.role)} · ${escapeHtml(state.account.major || 'ULIS')})</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="logout-account" style="min-height:28px;padding:0.18rem 0.65rem;font-size:0.75rem;">Đăng xuất</button>
+        </div>
+      `;
+    }
   }
-  el.innerHTML = `
-    <div class="surface-card" style="padding:0.65rem 0.9rem;background:var(--accent-soft);border-color:var(--accent-soft-border);display:flex;align-items:center;gap:0.65rem;">
-      <span class="tag tag-eco">${state.account.verifiedUlis ? 'Đã xác thực ULIS' : 'Tài khoản đã tạo'}</span>
-      <span style="font-size:0.84rem;font-weight:600;">${escapeHtml(state.account.fullName)}</span>
-      <span style="font-size:0.78rem;color:var(--text-secondary);">(${escapeHtml(state.account.role)} · ${escapeHtml(state.account.major || 'ULIS')})</span>
-    </div>
-  `;
+
+  const headerAuth = document.getElementById('header-auth-controls');
+  if (headerAuth) {
+    if (!state.account) {
+      headerAuth.innerHTML = `<button type="button" class="topbar-link topbar-auth-btn" id="open-auth-btn">Đăng nhập / Đăng ký</button>`;
+    } else {
+      headerAuth.innerHTML = `
+        <span class="header-user-pill" title="${escapeHtml(state.account.email)}">
+          <span>${escapeHtml(state.account.fullName)}</span>
+        </span>
+        <button type="button" class="topbar-link" id="logout-btn">Đăng xuất</button>
+      `;
+    }
+  }
+
+  const mobileAuthBtn = document.getElementById('open-auth-mobile-btn');
+  if (mobileAuthBtn) {
+    mobileAuthBtn.title = state.account ? `${state.account.fullName} (Bấm để xem/đăng xuất)` : 'Đăng nhập / Đăng ký';
+    mobileAuthBtn.style.background = state.account ? 'var(--pistachio-bg)' : '';
+    mobileAuthBtn.style.color = state.account ? 'var(--pistachio-text)' : '';
+  }
 }
 
 export function renderHeroSpotlight(state) {

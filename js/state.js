@@ -13,6 +13,20 @@ import {
 
 export const STORAGE_KEY = 'u2hand_app_state_v4';
 
+export const TESTER_ACCOUNT = {
+  fullName: 'Trần Mai Anh (Tester Demo)',
+  dob: '2006-05-15',
+  gender: 'Nữ',
+  major: 'NN&VH Anh',
+  address: 'KTX Ngoại ngữ, Số 2 Phạm Văn Đồng',
+  phone: '0971208207',
+  email: 'tester@ulis.vnu.edu.vn',
+  password: 'u2hand2026',
+  role: 'Cả hai',
+  verifiedUlis: true,
+  isTester: true
+};
+
 export function formatVND(amount) {
   if (amount === 0) return '0đ (Tặng)';
   return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
@@ -31,6 +45,7 @@ export function createDefaultState() {
     theme: 'light',
     activeView: 'home',
     account: null,
+    accounts: [{ ...TESTER_ACCOUNT, createdAt: '2026-12-01T08:00:00Z' }],
     filters: {
       query: '',
       category: 'all',
@@ -148,10 +163,14 @@ export function filterAndSortProducts(products, filters) {
 export function registerAccount(state, payload) {
   const fullName = (payload.fullName || '').trim();
   const email = (payload.email || '').trim();
+  const password = payload.password !== undefined ? String(payload.password) : TESTER_ACCOUNT.password;
   if (!fullName || !email) {
     return { ok: false, reason: 'Vui lòng nhập đầy đủ họ tên và email.' };
   }
-  state.account = {
+  if (payload.password !== undefined && password.length < 6) {
+    return { ok: false, reason: 'Mật khẩu cần tối thiểu 6 ký tự.' };
+  }
+  const newAccount = {
     fullName,
     dob: payload.dob || '',
     gender: payload.gender || 'Nữ',
@@ -159,11 +178,52 @@ export function registerAccount(state, payload) {
     address: (payload.address || '').trim(),
     phone: (payload.phone || '').trim(),
     email,
+    password,
     role: payload.role || 'Cả hai',
     verifiedUlis: email.toLowerCase().includes('ulis') || email.toLowerCase().includes('vnu') || Boolean(payload.msv),
+    isTester: false,
     createdAt: new Date().toISOString()
   };
+  if (!Array.isArray(state.accounts)) {
+    state.accounts = [{ ...TESTER_ACCOUNT, createdAt: '2026-12-01T08:00:00Z' }];
+  }
+  const idx = state.accounts.findIndex((a) => a.email.toLowerCase() === email.toLowerCase());
+  if (idx >= 0) {
+    state.accounts[idx] = newAccount;
+  } else {
+    state.accounts.unshift(newAccount);
+  }
+  state.account = newAccount;
   return { ok: true, account: state.account };
+}
+
+export function loginAccount(state, payload = {}) {
+  const email = (payload.email || '').trim().toLowerCase();
+  const password = String(payload.password ?? '');
+  if (!email) {
+    return { ok: false, reason: 'Vui lòng nhập email để đăng nhập.' };
+  }
+  const list = Array.isArray(state.accounts) && state.accounts.length > 0
+    ? state.accounts
+    : [{ ...TESTER_ACCOUNT, createdAt: '2026-12-01T08:00:00Z' }];
+
+  let found = list.find((a) => a.email.toLowerCase() === email);
+  if (!found && email === TESTER_ACCOUNT.email.toLowerCase()) {
+    found = { ...TESTER_ACCOUNT, createdAt: '2026-12-01T08:00:00Z' };
+  }
+  if (!found) {
+    return { ok: false, reason: 'Email chưa được đăng ký. Hãy chuyển sang tab Đăng ký hoặc dùng tài khoản Tester.' };
+  }
+  if (found.password && password !== found.password) {
+    return { ok: false, reason: 'Mật khẩu chưa đúng (Tài khoản Tester demo: u2hand2026).' };
+  }
+  state.account = { ...found };
+  return { ok: true, account: state.account };
+}
+
+export function logoutAccount(state) {
+  state.account = null;
+  return { ok: true };
 }
 
 export function addToCart(state, productId) {
@@ -433,7 +493,11 @@ export function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
-    return { ...createDefaultState(), ...parsed };
+    const merged = { ...createDefaultState(), ...parsed };
+    if (!Array.isArray(merged.accounts) || !merged.accounts.some((a) => a.email?.toLowerCase() === TESTER_ACCOUNT.email)) {
+      merged.accounts = [{ ...TESTER_ACCOUNT, createdAt: '2026-12-01T08:00:00Z' }, ...(Array.isArray(merged.accounts) ? merged.accounts : [])];
+    }
+    return merged;
   } catch {
     return createDefaultState();
   }
